@@ -234,10 +234,10 @@
 
     <style>
         :root {
-            --brand: #1D4533;
-            --brand-dark: #0f2818;
-            --brand-light: #f0fdf4;
-            --brand-glow: rgba(29, 69, 51, 0.25);
+            --brand: #079b6d;
+            --brand-dark: #067c58;
+            --brand-light: #e9f8f3;
+            --brand-glow: rgba(7, 155, 109, 0.25);
             --slate-50: #FBFBFA;
             --slate-100: #f1f5f9;
             --slate-200: #e2e8f0;
@@ -404,7 +404,7 @@
             border-radius: var(--radius-sm);
             transition: all var(--transition);
             background: var(--brand);
-            box-shadow: 0 2px 8px rgba(29, 69, 51, 0.2);
+            box-shadow: 0 2px 8px rgba(7, 155, 109, 0.2);
             border: none;
             flex-shrink: 0;
         }
@@ -412,7 +412,7 @@
         .back-home-link:hover {
             background: var(--brand-dark);
             transform: translateY(-1px);
-            box-shadow: 0 4px 16px rgba(29, 69, 51, 0.3);
+            box-shadow: 0 4px 16px rgba(7, 155, 109, 0.3);
         }
 
         .track-search {
@@ -525,14 +525,14 @@
             display: inline-flex;
             align-items: center;
             gap: 0.35rem;
-            box-shadow: 0 2px 8px rgba(29, 69, 51, 0.2);
+            box-shadow: 0 2px 8px rgba(7, 155, 109, 0.2);
             white-space: nowrap;
         }
 
         .btn-search:hover:not(:disabled) {
             background: var(--brand-dark);
             transform: translateY(-1px);
-            box-shadow: 0 4px 16px rgba(29, 69, 51, 0.3);
+            box-shadow: 0 4px 16px rgba(7, 155, 109, 0.3);
         }
 
         .btn-search:disabled {

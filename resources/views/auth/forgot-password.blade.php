@@ -16,10 +16,10 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
     <style>
         :root {
-            --brand: #1D4533;
-            --brand-dark: #0f2818;
-            --brand-light: #f0fdf4;
-            --brand-glow: rgba(29, 69, 51, 0.25);
+            --brand: #079b6d;
+            --brand-dark: #067c58;
+            --brand-light: #e9f8f3;
+            --brand-glow: rgba(7, 155, 109, 0.25);
             --slate-50: #FBFBFA;
             --slate-100: #f1f5f9;
             --slate-200: #e2e8f0;
@@ -80,7 +80,7 @@
             background: var(--white);
             border-radius: var(--radius);
             padding: 2rem;
-            box-shadow: 0 8px 32px rgba(29, 69, 51, 0.12), 0 2px 8px rgba(29, 69, 51, 0.08);
+            box-shadow: 0 8px 32px rgba(7, 155, 109, 0.12), 0 2px 8px rgba(7, 155, 109, 0.08);
             width: 100%;
             max-width: 440px;
             position: relative;
@@ -273,7 +273,7 @@
             justify-content: center;
             gap: 0.5rem;
             white-space: nowrap;
-            box-shadow: 0 2px 8px rgba(29, 69, 51, 0.25);
+            box-shadow: 0 2px 8px rgba(7, 155, 109, 0.25);
             width: 100%;
             min-height: 44px;
         }
@@ -281,7 +281,7 @@
         .btn-submit:hover:not(:disabled) {
             background: var(--brand-dark);
             transform: translateY(-1px);
-            box-shadow: 0 6px 20px rgba(29, 69, 51, 0.3);
+            box-shadow: 0 6px 20px rgba(7, 155, 109, 0.3);
         }
 
         .btn-submit:active:not(:disabled) {

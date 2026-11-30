@@ -19,10 +19,10 @@
     <style>
         /* ─── Design Variables ─── */
         :root {
-            --brand: #1D4533;
-            --brand-dark: #0f2818;
-            --brand-light: #f0fdf4;
-            --brand-glow: rgba(29, 69, 51, 0.25);
+            --brand: #079b6d;
+            --brand-dark: #067c58;
+            --brand-light: #e9f8f3;
+            --brand-glow: rgba(7, 155, 109, 0.25);
             --slate-50: #FBFBFA;
             --slate-100: #f1f5f9;
             --slate-200: #e2e8f0;
