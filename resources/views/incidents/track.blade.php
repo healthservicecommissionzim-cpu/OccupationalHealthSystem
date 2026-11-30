@@ -53,7 +53,6 @@
                                     name="reference_number" 
                                     placeholder="e.g., HSC-2024-001234"
                                     required
-                                    autofocus
                                     autocomplete="off"
                                 >
                                 <button type="submit" class="btn-search" id="searchBtn">

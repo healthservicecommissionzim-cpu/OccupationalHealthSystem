@@ -868,7 +868,6 @@
                             name="email"
                             value="{{ old('email') }}"
                             required
-                            autofocus
                             autocomplete="email"
                             placeholder="you@example.com"
                             aria-describedby="email-error"
