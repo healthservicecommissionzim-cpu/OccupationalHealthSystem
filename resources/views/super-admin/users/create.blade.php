@@ -172,7 +172,7 @@
                         <div class="form-group">
                             <label class="form-label">Organization</label>
                             <select name="organization_id" class="form-select">
-                                <option value="">-- Select Organization --</option>
+                                <option value="">-- Select Organization (Optional) --</option>
                                 @foreach($organizations as $org)
                                     <option value="{{ $org->id }}" {{ old('organization_id') == $org->id ? 'selected' : '' }}>
                                         {{ $org->name }}
@@ -187,7 +187,7 @@
                         <div class="form-group">
                             <label class="form-label">Department</label>
                             <select name="department_id" class="form-select">
-                                <option value="">-- Select Department --</option>
+                                <option value="">-- Select Department (Optional) --</option>
                                 @foreach($departments as $dept)
                                     <option value="{{ $dept->id }}" {{ old('department_id') == $dept->id ? 'selected' : '' }}>
                                         {{ $dept->name }}
@@ -202,7 +202,7 @@
                         <div class="form-group">
                             <label class="form-label">Designation</label>
                             <select name="designation_id" class="form-select">
-                                <option value="">-- Select Designation --</option>
+                                <option value="">-- Select Designation (Optional) --</option>
                                 @foreach($designations as $designation)
                                     <option value="{{ $designation->id }}" {{ old('designation_id') == $designation->id ? 'selected' : '' }}>
                                         {{ $designation->name }}
@@ -217,7 +217,7 @@
                         <div class="form-group">
                             <label class="form-label">Province</label>
                             <select name="province_id" id="province_id" class="form-select">
-                                <option value="">-- Select Province --</option>
+                                <option value="">-- Select Province (Optional) --</option>
                                 @foreach($provinces as $province)
                                     <option value="{{ $province->id }}" {{ old('province_id') == $province->id ? 'selected' : '' }}>
                                         {{ $province->name }}
@@ -232,7 +232,7 @@
                         <div class="form-group">
                             <label class="form-label">District</label>
                             <select name="district_id" id="district_id" class="form-select">
-                                <option value="">-- Select District --</option>
+                                <option value="">-- Select District (Optional) --</option>
                                 @foreach($districts as $district)
                                     <option value="{{ $district->id }}" data-province="{{ $district->province_id }}" {{ old('district_id') == $district->id ? 'selected' : '' }}>
                                         {{ $district->name }}
@@ -247,7 +247,7 @@
                         <div class="form-group">
                             <label class="form-label">Facility Type</label>
                             <select name="facility_type_id" class="form-select">
-                                <option value="">-- Select Facility Type --</option>
+                                <option value="">-- Select Facility Type (Optional) --</option>
                                 @foreach($facilityTypes as $type)
                                     <option value="{{ $type->id }}" {{ old('facility_type_id') == $type->id ? 'selected' : '' }}>
                                         {{ $type->name }}
@@ -262,7 +262,7 @@
                         <div class="form-group full">
                             <label class="form-label">Facility</label>
                             <select name="facility_id" class="form-select">
-                                <option value="">-- Select Facility --</option>
+                                <option value="">-- Select Facility (Optional) --</option>
                                 @foreach($facilities as $facility)
                                     <option value="{{ $facility->id }}" {{ old('facility_id') == $facility->id ? 'selected' : '' }}>
                                         {{ $facility->name }}

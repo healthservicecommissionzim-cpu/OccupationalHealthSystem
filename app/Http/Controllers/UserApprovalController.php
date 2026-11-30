@@ -778,7 +778,7 @@ class UserApprovalController extends Controller
             'role_id' => 'required|exists:roles,id',
         ]);
 
-        // Generate secure random password (8 characters: uppercase, lowercase, numbers, symbols)
+        // Generate secure random password (10 characters: uppercase, lowercase, numbers, symbols)
         $temporaryPassword = $this->generateSecurePassword();
 
         DB::beginTransaction();
