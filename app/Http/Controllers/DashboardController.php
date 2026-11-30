@@ -3629,8 +3629,6 @@ class DashboardController extends Controller
             'statistics' => $statistics,
         ]);
     }
-}
-
 
     public function deleteDepartment(\App\Models\Department $department)
     {
@@ -3678,3 +3676,4 @@ class DashboardController extends Controller
             ], 500);
         }
     }
+}
