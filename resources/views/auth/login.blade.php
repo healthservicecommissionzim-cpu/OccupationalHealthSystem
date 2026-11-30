@@ -873,7 +873,7 @@
                             placeholder="••••••••"
                             aria-describedby="password-error"
                         />
-                        <span class="input-icon"><i class="fa-regular fa-lock"></i></span>
+                        <span class="input-icon"><i class="fa-solid fa-key"></i></span>
                         <button
                             type="button"
                             class="toggle-password-btn"
