@@ -800,6 +800,26 @@
             color: var(--slate-600);
         }
 
+        /* Tablet (641px-768px) */
+        @media (min-width: 641px) and (max-width: 768px) {
+            html, body {
+                height: 100%;
+                overflow-x: hidden;
+                position: fixed;
+                width: 100%;
+            }
+
+            body {
+                overflow-y: auto;
+                -webkit-overflow-scrolling: touch;
+                padding: 1.5rem 1rem;
+            }
+
+            .track-container {
+                min-height: auto;
+            }
+        }
+
         @media (max-width: 640px) {
             html, body {
                 height: 100%;

@@ -68,6 +68,26 @@
             margin: 2rem auto 0; 
         }
         
+        /* Tablet (641px-768px) */
+        @media (min-width: 641px) and (max-width: 768px) {
+            html, body {
+                height: 100%;
+                overflow-x: hidden;
+                position: fixed;
+                width: 100%;
+            }
+
+            body {
+                overflow-y: auto;
+                -webkit-overflow-scrolling: touch;
+                padding: 1.5rem 1rem;
+            }
+
+            .container {
+                min-height: auto;
+            }
+        }
+        
         /* Let responsive stylesheet handle base sizing */
         @media (max-width: 640px) {
             .container {

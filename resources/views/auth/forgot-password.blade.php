@@ -417,8 +417,22 @@
 
         /* Tablet (501px-768px) */
         @media (min-width: 501px) and (max-width: 768px) {
+            html, body {
+                height: 100%;
+                overflow-x: hidden;
+                position: fixed;
+                width: 100%;
+            }
+
+            body {
+                overflow-y: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
             main {
                 padding: 2rem 1.5rem;
+                min-height: auto;
+                overflow-y: visible;
             }
 
             .card {

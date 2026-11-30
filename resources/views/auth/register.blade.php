@@ -674,6 +674,27 @@
         }
 
         /* ─── Responsive ─── */
+        
+        /* Tablet (481px-768px) */
+        @media (min-width: 481px) and (max-width: 768px) {
+            html, body {
+                height: 100%;
+                overflow-x: hidden;
+                position: fixed;
+                width: 100%;
+            }
+
+            body {
+                overflow-y: auto;
+                -webkit-overflow-scrolling: touch;
+                padding: 1.5rem 1rem;
+            }
+
+            .register-container {
+                min-height: auto;
+            }
+        }
+
         @media (max-width: 480px) {
             .register-container {
                 padding: 1.25rem 1rem;
