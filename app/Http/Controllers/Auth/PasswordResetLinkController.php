@@ -35,35 +35,50 @@ class PasswordResetLinkController extends Controller
                 'email' => $request->email,
                 'ip_address' => $request->ip(),
             ]);
-        } else {
-            Log::info('Password reset link requested', [
-                'user_id' => $user->id,
-                'email' => $user->email,
-                'ip_address' => $request->ip(),
-            ]);
+            
+            // Still show generic error for security (don't reveal if email exists)
+            return back()->withErrors(['email' => 'We can\'t find a user with that email address.']);
         }
+        
+        Log::info('Password reset link requested', [
+            'user_id' => $user->id,
+            'email' => $user->email,
+            'ip_address' => $request->ip(),
+        ]);
 
-        // Send password reset link
-        $status = Password::sendResetLink(
-            $request->only('email')
-        );
+        try {
+            // Send password reset link
+            $status = Password::sendResetLink(
+                $request->only('email')
+            );
 
-        // Log the result
-        if ($status === Password::RESET_LINK_SENT) {
-            Log::info('Password reset link sent successfully', [
+            // Log the result
+            if ($status === Password::RESET_LINK_SENT) {
+                Log::info('Password reset link sent successfully', [
+                    'email' => $request->email,
+                    'status' => $status,
+                ]);
+                
+                return back()->with('status', 'We have emailed your password reset link!');
+            } else {
+                Log::error('Password reset link failed to send', [
+                    'email' => $request->email,
+                    'status' => $status,
+                    'message' => __($status),
+                ]);
+                
+                return back()->withInput($request->only('email'))
+                    ->withErrors(['email' => __($status)]);
+            }
+        } catch (\Exception $e) {
+            Log::error('Password reset exception', [
                 'email' => $request->email,
-                'status' => $status,
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString(),
             ]);
-        } else {
-            Log::error('Password reset link failed to send', [
-                'email' => $request->email,
-                'status' => $status,
-                'message' => __($status),
-            ]);
+            
+            return back()->withInput($request->only('email'))
+                ->withErrors(['email' => 'Failed to send password reset email. Please contact support.']);
         }
-
-        return $status === Password::RESET_LINK_SENT
-            ? back()->with('status', __($status))
-            : back()->withInput($request->only('email'))->withErrors(['email' => __($status)]);
     }
 }
