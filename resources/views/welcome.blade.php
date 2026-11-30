@@ -463,7 +463,7 @@
             .features {
                 grid-template-columns: repeat(2, 1fr);
                 gap: 1.5rem;
-                padding: 1.5rem 3% 1.5rem;
+                padding: 1rem 3% 1rem !important;
             }
         }
         
@@ -665,8 +665,8 @@
         /* Tablet: Reduce ticker margins */
         @media (min-width: 501px) and (max-width: 768px) {
             .ticker {
-                margin: 1.5rem 0;
-                padding: 1rem 3%;
+                margin: 1rem 0 !important;
+                padding: 0.75rem 3% !important;
             }
         }
         
@@ -834,7 +834,7 @@
         /* Tablet: Reduce footer padding */
         @media (min-width: 501px) and (max-width: 768px) {
             footer {
-                padding: 1.5rem 3%;
+                padding: 1rem 3% !important;
             }
         }
         
