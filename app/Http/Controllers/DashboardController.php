@@ -3631,3 +3631,50 @@ class DashboardController extends Controller
     }
 }
 
+
+    public function deleteDepartment(\App\Models\Department $department)
+    {
+        try {
+            // Check if department has users
+            $usersCount = \App\Models\User::where('department_id', $department->id)->count();
+            
+            if ($usersCount > 0) {
+                return response()->json([
+                    'success' => false, 
+                    'message' => "Cannot delete department. {$usersCount} user(s) are assigned to this department."
+                ], 400);
+            }
+
+            $departmentName = $department->name;
+            $department->delete();
+
+            // Log audit
+            \App\Services\ForensicAuditService::log([
+                'action' => 'DEPARTMENT_DELETED',
+                'resource_type' => 'Department',
+                'resource_path' => '/system/departments',
+                'auditable_type' => 'App\\Models\\Department',
+                'auditable_id' => $department->id,
+                'affected_entity' => $departmentName,
+                'component' => 'DashboardController@deleteDepartment',
+                'http_code' => 200,
+                'status' => 'SUCCESS',
+                'classification' => 'SYSTEM_CONFIGURATION',
+            ]);
+
+            return response()->json([
+                'success' => true, 
+                'message' => 'Department deleted successfully'
+            ]);
+        } catch (\Exception $e) {
+            \Log::error('Failed to delete department', [
+                'department_id' => $department->id,
+                'error' => $e->getMessage()
+            ]);
+
+            return response()->json([
+                'success' => false, 
+                'message' => 'Failed to delete department: ' . $e->getMessage()
+            ], 500);
+        }
+    }

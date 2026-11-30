@@ -280,6 +280,7 @@ Route::middleware(['auth', 'approval_status', 'prevent_back', 'must_change_passw
         Route::get('/departments', [DashboardController::class, 'manageDepartments'])->name('departments');
         Route::post('/departments', [DashboardController::class, 'storeDepartment'])->name('departments.store');
         Route::put('/departments/{department}', [DashboardController::class, 'updateDepartment'])->name('departments.update');
+        Route::delete('/departments/{department}', [DashboardController::class, 'deleteDepartment'])->name('departments.delete');
         Route::get('/designations', [DashboardController::class, 'manageDesignations'])->name('designations');
         Route::post('/designations', [DashboardController::class, 'storeDesignation'])->name('designations.store');
         Route::put('/designations/{designation}', [DashboardController::class, 'updateDesignation'])->name('designations.update');

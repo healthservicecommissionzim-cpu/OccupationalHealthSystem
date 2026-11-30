@@ -176,6 +176,51 @@
             </div>
         </div>
 
+        <!-- Delete Confirmation Modal -->
+        <div id="deleteModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header" style="background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);">
+                    <h2><i class="fa-solid fa-exclamation-triangle"></i> Delete Department</h2>
+                    <button class="modal-close" onclick="closeDeleteModal()">
+                        <i class="fa-solid fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div style="background: #fee2e2; border: 1px solid #fecaca; border-radius: 8px; padding: 16px; margin-bottom: 20px;">
+                        <p style="font-size: 13px; color: #991b1b; margin: 0;">
+                            <i class="fa-solid fa-exclamation-circle" style="margin-right: 8px;"></i>
+                            <strong>Warning:</strong> This action cannot be undone.
+                        </p>
+                    </div>
+                    
+                    <p style="font-size: 13px; color: #4e596c; margin-bottom: 16px;">
+                        Are you sure you want to delete the department <strong id="deleteDeptName" style="color: #101a31;"></strong>?
+                    </p>
+                    
+                    <p id="usersWarning" style="font-size: 12px; color: #f59e0b; background: #fff8e7; padding: 12px; border-radius: 6px; display: none; margin-bottom: 16px;">
+                        <i class="fa-solid fa-users" style="margin-right: 6px;"></i>
+                        <strong><span id="usersCount"></span> user(s)</strong> are currently assigned to this department.
+                    </p>
+
+                    <form id="deleteForm" method="POST">
+                        @csrf
+                        @method('DELETE')
+
+                        <div class="form-actions" style="border-top: none; margin-top: 0; padding-top: 0;">
+                            <button type="button" class="btn btn-secondary-modal" onclick="closeDeleteModal()">
+                                <i class="fa-solid fa-times"></i>
+                                Cancel
+                            </button>
+                            <button type="submit" class="btn" style="background: #ef4444; color: white; box-shadow: 0 2px 4px rgba(0,0,0,0.08);">
+                                <i class="fa-solid fa-trash"></i>
+                                Delete Department
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
         <!-- Header -->
         <div class="header">
             <div class="head">
@@ -212,7 +257,7 @@
                             <th style="width: 50px; text-align: center;">#</th>
                             <th>Department Name</th>
                             <th style="width: 80px; text-align: center;">Users</th>
-                            <th style="width: 100px; text-align: center;">Action</th>
+                            <th style="width: 150px; text-align: center;">Actions</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -222,7 +267,14 @@
                                 <td><span class="dept-name">{{ $dept->name }}</span></td>
                                 <td style="text-align: center;">{{ $dept->users_count }}</td>
                                 <td style="text-align: center;">
-                                    <button class="action-btn" onclick="openEditModal({{ $dept->id }}, '{{ $dept->name }}')" title="Edit Department"><i class="fa-solid fa-edit"></i> Edit</button>
+                                    <div style="display: flex; gap: 8px; justify-content: center;">
+                                        <button class="action-btn" onclick="openEditModal({{ $dept->id }}, '{{ $dept->name }}')" title="Edit Department">
+                                            <i class="fa-solid fa-edit"></i> Edit
+                                        </button>
+                                        <button class="action-btn" style="background: #ef4444;" onclick="confirmDelete({{ $dept->id }}, '{{ $dept->name }}', {{ $dept->users_count }})" title="Delete Department">
+                                            <i class="fa-solid fa-trash"></i> Delete
+                                        </button>
+                                    </div>
                                 </td>
                             </tr>
                         @empty
@@ -290,14 +342,23 @@
                 submitAddForm();
             });
 
+            document.getElementById('deleteForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                submitDeleteForm();
+            });
+
             window.addEventListener('click', function(e) {
                 const editModal = document.getElementById('editModal');
                 const addModal = document.getElementById('addModal');
+                const deleteModal = document.getElementById('deleteModal');
                 if (e.target === editModal) {
                     closeEditModal();
                 }
                 if (e.target === addModal) {
                     closeAddModal();
+                }
+                if (e.target === deleteModal) {
+                    closeDeleteModal();
                 }
             });
         });
@@ -322,6 +383,27 @@
 
         function closeAddModal() {
             document.getElementById('addModal').style.display = 'none';
+        }
+
+        function confirmDelete(deptId, name, usersCount) {
+            currentDepartmentId = deptId;
+            document.getElementById('deleteDeptName').textContent = name;
+            document.getElementById('deleteForm').action = `/system/departments/${deptId}`;
+            
+            // Show warning if department has users
+            if (usersCount > 0) {
+                document.getElementById('usersCount').textContent = usersCount;
+                document.getElementById('usersWarning').style.display = 'block';
+            } else {
+                document.getElementById('usersWarning').style.display = 'none';
+            }
+            
+            document.getElementById('deleteModal').style.display = 'flex';
+        }
+
+        function closeDeleteModal() {
+            document.getElementById('deleteModal').style.display = 'none';
+            currentDepartmentId = null;
         }
 
         function submitEditForm() {
@@ -417,6 +499,49 @@
             .catch(error => {
                 console.error('Error:', error);
                 showMessage(error.message || 'Error saving department', 'error');
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalText;
+            });
+        }
+
+        function submitDeleteForm() {
+            const submitBtn = document.querySelector('#deleteForm button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            const deptId = currentDepartmentId;
+
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Deleting...';
+
+            fetch(`/system/departments/${deptId}`, {
+                method: 'POST',
+                headers: {
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                },
+                body: JSON.stringify({
+                    _method: 'DELETE',
+                })
+            })
+            .then(response => {
+                if (!response.ok) {
+                    return response.json().then(data => {
+                        const errorMessage = data.message || 'Failed to delete department';
+                        throw new Error(errorMessage);
+                    }).catch(e => {
+                        throw new Error(e.message || 'Server error');
+                    });
+                }
+                return response.json();
+            })
+            .then(data => {
+                showMessage(data.message || 'Department deleted successfully!', 'success');
+                closeDeleteModal();
+                setTimeout(() => location.reload(), 1500);
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                showMessage(error.message || 'Error deleting department', 'error');
                 submitBtn.disabled = false;
                 submitBtn.innerHTML = originalText;
             });
