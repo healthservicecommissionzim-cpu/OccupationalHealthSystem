@@ -109,6 +109,8 @@ Route::middleware(['auth', 'role:super_admin', 'prevent_back'])->group(function 
     Route::get('/user-approval/audit-logs', [UserApprovalController::class, 'auditLogs'])->name('user-approval.audit_logs');
     Route::get('/user-approval/pending', [UserApprovalController::class, 'pending'])->name('user-approval.pending');
     Route::get('/user-approval/users', [UserApprovalController::class, 'index'])->name('user-approval.index');
+    Route::get('/user-approval/create', [UserApprovalController::class, 'create'])->name('user-approval.create');
+    Route::post('/user-approval/store', [UserApprovalController::class, 'store'])->name('user-approval.store');
     Route::get('/user-approval/{user}', [UserApprovalController::class, 'show'])->name('user-approval.show');
     Route::put('/user-approval/{user}', [UserApprovalController::class, 'show']); // Handle stray PUT requests
     Route::post('/user-approval/{user}/approve', [UserApprovalController::class, 'approve'])->name('user-approval.approve');

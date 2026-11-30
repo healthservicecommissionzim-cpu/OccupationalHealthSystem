@@ -122,7 +122,12 @@
                     <span class="case">Total: {{ $users->total() }} users</span>
                 </div>
             </div>
-            <a href="{{ route('dashboards.super_admin') }}" class="back"><i class="fa-solid fa-arrow-left"></i> Back to Dashboard</a>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <a href="{{ route('user-approval.create') }}" class="action-btn" style="background: #079b6d;">
+                    <i class="fa-solid fa-user-plus"></i> Create New User
+                </a>
+                <a href="{{ route('dashboards.super_admin') }}" class="back"><i class="fa-solid fa-arrow-left"></i> Back to Dashboard</a>
+            </div>
         </div>
 
         <!-- Alerts -->

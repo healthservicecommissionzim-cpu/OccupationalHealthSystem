@@ -734,6 +734,143 @@ class UserApprovalController extends Controller
     }
 
     /**
+     * Show create new user form.
+     */
+    public function create()
+    {
+        $organizations = Organization::orderBy('name')->get();
+        $departments = Department::orderBy('name')->get();
+        $designations = Designation::orderBy('name')->get();
+        $provinces = Province::orderBy('name')->get();
+        $districts = District::with('province')->orderBy('name')->get();
+        $facilityTypes = FacilityType::orderBy('name')->get();
+        $facilities = Facility::orderBy('name')->get();
+        $roles = Role::where('name', '!=', 'super_admin')->orderBy('display_name')->get();
+
+        return view('super-admin.users.create', compact(
+            'organizations',
+            'departments',
+            'designations',
+            'provinces',
+            'districts',
+            'facilityTypes',
+            'facilities',
+            'roles'
+        ));
+    }
+
+    /**
+     * Store newly created user.
+     */
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|max:255|unique:users,email',
+            'phone_number' => 'nullable|string|max:20',
+            'password' => 'required|string|min:8|confirmed',
+            'organization_id' => 'nullable|exists:organizations,id',
+            'department_id' => 'nullable|exists:departments,id',
+            'designation_id' => 'nullable|exists:designations,id',
+            'province_id' => 'nullable|exists:provinces,id',
+            'district_id' => 'nullable|exists:districts,id',
+            'facility_type_id' => 'nullable|exists:facility_types,id',
+            'facility_id' => 'nullable|exists:facilities,id',
+            'role_id' => 'required|exists:roles,id',
+        ]);
+
+        DB::beginTransaction();
+        try {
+            // Create user with approved status
+            $user = User::create([
+                'name' => $validated['name'],
+                'email' => $validated['email'],
+                'phone_number' => $validated['phone_number'] ?? null,
+                'password' => \Hash::make($validated['password']),
+                'organization_id' => $validated['organization_id'] ?? null,
+                'department_id' => $validated['department_id'] ?? null,
+                'designation_id' => $validated['designation_id'] ?? null,
+                'province_id' => $validated['province_id'] ?? null,
+                'district_id' => $validated['district_id'] ?? null,
+                'facility_type_id' => $validated['facility_type_id'] ?? null,
+                'facility_id' => $validated['facility_id'] ?? null,
+                'status' => 'approved',
+                'approved_by' => auth()->id(),
+                'approved_at' => now(),
+            ]);
+
+            // Assign role to user
+            $role = Role::find($validated['role_id']);
+            $user->roles()->attach($role->id);
+
+            // Log role assignment
+            RoleAssignment::create([
+                'user_id' => $user->id,
+                'role_id' => $role->id,
+                'assigned_by' => auth()->id(),
+            ]);
+
+            DB::commit();
+
+            // Log forensic audit
+            \App\Services\ForensicAuditService::log([
+                'action' => 'USER_CREATED_BY_ADMIN',
+                'resource_type' => 'User',
+                'resource_path' => "/user-approval/create",
+                'auditable_type' => 'App\\Models\\User',
+                'auditable_id' => $user->id,
+                'affected_entity' => "{$user->name} ({$user->email})",
+                'component' => 'UserApprovalController@store',
+                'http_code' => 201,
+                'status' => 'SUCCESS',
+                'classification' => 'SECURITY_SENSITIVE',
+                'data_after' => [
+                    'user_id' => $user->id,
+                    'name' => $user->name,
+                    'email' => $user->email,
+                    'role' => $role->name,
+                    'status' => 'approved',
+                    'created_by' => auth()->user()->name,
+                ],
+            ]);
+
+            // Send welcome notification email
+            $user->notify(new UserApprovedNotification($user, $role));
+
+            // Send SMS notification
+            try {
+                $smsService = new SMSService();
+                $firstName = $user->name ? explode(' ', $user->name)[0] : 'User';
+                $surname = $user->name ? (isset(explode(' ', $user->name)[1]) ? explode(' ', $user->name)[1] : '') : '';
+                $smsService->sendApprovalNotification($user->phone_number, $firstName, $surname);
+                Log::info('Welcome SMS sent to new user', ['user_id' => $user->id, 'email' => $user->email]);
+            } catch (\Exception $e) {
+                Log::error('Failed to send welcome SMS', ['user_id' => $user->id, 'error' => $e->getMessage()]);
+            }
+
+            return redirect()->route('user-approval.index')
+                ->with('success', "User {$user->name} created successfully and assigned {$role->display_name} role.");
+        } catch (\Exception $e) {
+            DB::rollback();
+
+            // Log failure
+            \App\Services\ForensicAuditService::log([
+                'action' => 'USER_CREATION_FAILED',
+                'resource_type' => 'User',
+                'resource_path' => "/user-approval/create",
+                'component' => 'UserApprovalController@store',
+                'http_code' => 500,
+                'error_message' => $e->getMessage(),
+                'classification' => 'SECURITY_SENSITIVE',
+            ]);
+
+            return redirect()->route('user-approval.create')
+                ->withInput()
+                ->with('error', 'An error occurred while creating the user: ' . $e->getMessage());
+        }
+    }
+
+    /**
      * Get audit detail information via AJAX.
      */
     public function getAuditDetail(Request $request)
