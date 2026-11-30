@@ -38,7 +38,7 @@ Route::get('/refresh-csrf', function () {
 });
 
 Route::get('/resources', function () {
-    return view('resources');
+    return redirect()->route('welcome')->with('info', 'Resources page coming soon! We are working on bringing you comprehensive safety resources and documentation.');
 })->name('resources');
 
 Route::get('/safety-protocols', function () {

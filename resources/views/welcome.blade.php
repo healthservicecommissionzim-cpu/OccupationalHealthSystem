@@ -2373,5 +2373,13 @@
             display: none !important;
         }
     </style>
+
+    @if(session('info'))
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            alert('{{ session("info") }}');
+        });
+    </script>
+    @endif
 </body>
 </html>
