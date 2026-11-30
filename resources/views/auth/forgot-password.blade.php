@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
     <meta name="csrf-token" content="{{ csrf_token() }}" />
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate, private, max-age=0" />
     <meta http-equiv="Pragma" content="no-cache" />
@@ -46,16 +46,23 @@
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
+        html {
+            overflow-x: hidden;
+        }
+
         body {
             font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
             background: #f5f5f5;
             min-height: 100vh;
+            height: 100vh;
             display: flex;
             flex-direction: column;
             padding: 0;
             margin: 0;
             position: relative;
             overflow-x: hidden;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
         }
 
         /* ═══════════════════════════════════════MAIN LAYOUT════════════════════════════════════════ */
@@ -65,6 +72,8 @@
             align-items: center;
             justify-content: center;
             padding: 2rem 1.5rem;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
         }
 
         .card {
@@ -73,7 +82,7 @@
             padding: 2rem;
             box-shadow: 0 8px 32px rgba(29, 69, 51, 0.12), 0 2px 8px rgba(29, 69, 51, 0.08);
             width: 100%;
-            max-width: 600px;
+            max-width: 440px;
             position: relative;
             overflow: hidden;
             border-top: 5px solid var(--brand);
@@ -314,8 +323,22 @@
         
         /* Mobile (320px-500px) */
         @media (max-width: 500px) {
+            html, body {
+                height: 100%;
+                overflow-x: hidden;
+                position: fixed;
+                width: 100%;
+            }
+
+            body {
+                overflow-y: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
             main {
                 padding: 1rem 0.5rem;
+                min-height: auto;
+                overflow-y: visible;
             }
 
             .card {
@@ -464,7 +487,7 @@
             }
 
             .card {
-                max-width: 600px;
+                max-width: 440px;
             }
         }
     </style>
@@ -521,7 +544,6 @@
                             name="email"
                             value="{{ old('email') }}"
                             required
-                            autofocus
                             autocomplete="email"
                             placeholder="you@example.com"
                             aria-describedby="email-error"
@@ -583,14 +605,6 @@
                     if (emailInput) {
                         emailInput.setAttribute('autocomplete', 'email');
                     }
-                }
-            });
-
-            // Focus email on load
-            document.addEventListener('DOMContentLoaded', () => {
-                const emailInput = document.getElementById('email');
-                if (emailInput) {
-                    setTimeout(() => emailInput.focus(), 100);
                 }
             });
         })();
