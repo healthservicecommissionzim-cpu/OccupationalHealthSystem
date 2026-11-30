@@ -839,9 +839,23 @@ class UserApprovalController extends Controller
             ]);
 
             // Send email notification with temporary password
-            $user->notify(new \App\Notifications\AdminCreatedAccountNotification($user, $role, $temporaryPassword));
+            $emailSent = false;
+            try {
+                $user->notify(new \App\Notifications\AdminCreatedAccountNotification($user, $role, $temporaryPassword));
+                $emailSent = true;
+                Log::info('Account creation email sent', [
+                    'user_id' => $user->id,
+                    'email' => $user->email,
+                ]);
+            } catch (\Exception $e) {
+                Log::error('Failed to send account creation email', [
+                    'user_id' => $user->id,
+                    'error' => $e->getMessage(),
+                ]);
+            }
 
             // Send SMS notification with temporary password
+            $smsSent = false;
             if ($user->phone_number) {
                 try {
                     $smsService = new SMSService();
@@ -851,6 +865,7 @@ class UserApprovalController extends Controller
                                "Login at injury.hsc.org.zw and change your password immediately.";
                     
                     $smsService->sendSMS($user->phone_number, $message);
+                    $smsSent = true;
                     Log::info('Account creation SMS sent', [
                         'user_id' => $user->id, 
                         'email' => $user->email,
@@ -864,9 +879,20 @@ class UserApprovalController extends Controller
                 }
             }
 
+            // Determine success message based on what was sent
+            $successMessage = "User {$user->name} created successfully. ";
+            if ($emailSent && $smsSent) {
+                $successMessage .= "Login credentials sent via email and SMS.";
+            } elseif ($emailSent) {
+                $successMessage .= "Login credentials sent via email. SMS delivery failed.";
+            } elseif ($smsSent) {
+                $successMessage .= "Login credentials sent via SMS. Email delivery failed.";
+            } else {
+                $successMessage .= "⚠️ Credential delivery failed. Please manually share the login details:\n\nEmail: {$user->email}\nTemporary Password: {$temporaryPassword}";
+            }
+
             return redirect()->route('user-approval.index')
-                ->with('success', "User {$user->name} created successfully. Login credentials have been sent via email" . 
-                       ($user->phone_number ? ' and SMS' : '') . ".");
+                ->with('success', $successMessage);
         } catch (\Exception $e) {
             DB::rollback();
 
