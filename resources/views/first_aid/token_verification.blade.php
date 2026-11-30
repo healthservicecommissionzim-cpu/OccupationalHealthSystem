@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
     <meta name="csrf-token" content="{{ csrf_token() }}" />
     <title>HSC-OHS | First Aid Access - Token Verification</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -37,14 +37,22 @@
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
+        html {
+            overflow-x: hidden;
+        }
+
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             background: linear-gradient(135deg, #f0f2f5 0%, #e5e7eb 100%);
             min-height: 100vh;
+            height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
             padding: 2rem 1rem;
+            overflow-x: hidden;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
         }
 
         .container { width: 100%; max-width: 440px; }
@@ -268,7 +276,23 @@
         }
 
         @media (max-width: 480px) {
-            .container { max-width: 100%; }
+            html, body {
+                height: 100%;
+                overflow-x: hidden;
+                position: fixed;
+                width: 100%;
+            }
+
+            body {
+                overflow-y: auto;
+                -webkit-overflow-scrolling: touch;
+                padding: 1rem 0.5rem;
+            }
+
+            .container { 
+                max-width: 100%;
+                min-height: auto;
+            }
             .card { border-radius: 8px; }
             .header { padding: 1rem 1.5rem; }
             .body { padding: 1.25rem 1.5rem; }
@@ -322,7 +346,7 @@
 
                     <div class="form-group">
                         <div class="token-input-wrapper">
-                            <input type="text" class="token-box" id="digit1" maxlength="1" inputmode="numeric" pattern="[0-9]" required autofocus>
+                            <input type="text" class="token-box" id="digit1" maxlength="1" inputmode="numeric" pattern="[0-9]" required>
                             <input type="text" class="token-box" id="digit2" maxlength="1" inputmode="numeric" pattern="[0-9]" required>
                             <input type="text" class="token-box" id="digit3" maxlength="1" inputmode="numeric" pattern="[0-9]" required>
                             <input type="text" class="token-box" id="digit4" maxlength="1" inputmode="numeric" pattern="[0-9]" required>
@@ -428,9 +452,6 @@
                 }, 600);
             }
         }
-
-        // Focus first input on load
-        document.getElementById('digit1').focus();
     </script>
 </body>
 </html>
