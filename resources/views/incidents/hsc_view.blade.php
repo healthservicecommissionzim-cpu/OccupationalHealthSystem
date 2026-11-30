@@ -36,6 +36,29 @@
             border-color: #079b6d;
         }
         .back-btn i { font-size: 14px; }
+        .export-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.7rem 1.5rem;
+            background: #079b6d;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 650;
+            border: 1px solid #079b6d;
+            transition: all 0.2s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+        }
+        .export-btn:hover {
+            background: #067c58;
+            border-color: #067c58;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(7, 155, 109, 0.3);
+        }
+        .export-btn i { font-size: 14px; }
+        .header-buttons { display: flex; gap: 10px; align-items: center; }
         .card { background: white; border: 1px solid #e1e7ee; border-radius: 14px; box-shadow: 0 8px 25px rgba(16,26,49,.06); overflow: hidden; margin-bottom: 2rem; }
         .card-header { padding: 1.5rem 1.75rem; border-bottom: 1px solid #e1e7ee; background: #f8fafb; }
         .card-header h3 { font-size: 12px; font-weight: 750; color: #101a31; text-transform: uppercase; letter-spacing: .55px; margin: 0; display: flex; align-items: center; gap: 10px; }
@@ -101,9 +124,14 @@
                     <p>{{ $incident->reference_number }}</p>
                 </div>
             </div>
-            <a href="{{ route('dashboards.hsc_conditions') }}" class="back-btn">
-                <i class="fa-solid fa-arrow-left"></i> Back to Dashboard
-            </a>
+            <div class="header-buttons">
+                <a href="{{ route('incidents.hsc_download_pdf', $incident->id) }}" class="export-btn">
+                    <i class="fa-solid fa-file-pdf"></i> Export to PDF
+                </a>
+                <a href="{{ route('dashboards.hsc_conditions') }}" class="back-btn">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Dashboard
+                </a>
+            </div>
         </div>
 
         <!-- Incident Details Card -->

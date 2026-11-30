@@ -2371,6 +2371,42 @@ class IncidentController extends Controller
     }
 
     /**
+     * Download HSC incident view as PDF (same format as public track page).
+     */
+    public function hscDownloadPdf(Incident $incident)
+    {
+        $user = auth()->user();
+
+        // Verify HSC role
+        if (!$user->hasRole('hsc_conditions')) {
+            abort(403, 'Access denied. You must have HSC Conditions Officer role to download this PDF.');
+        }
+
+        // Load all relationships needed for PDF
+        $incident->load([
+            'designation',
+            'department',
+            'facility',
+            'facilityType',
+            'district',
+            'province',
+            'supervisorDesignation',
+            'incidentType',
+            'attachments',
+            'firstAidRecords'
+        ]);
+
+        // Generate PDF using the same view as public track page
+        $pdf = Pdf::loadView('incidents.pdf', ['incident' => $incident])
+            ->setOption('margin-top', 10)
+            ->setOption('margin-right', 10)
+            ->setOption('margin-bottom', 10)
+            ->setOption('margin-left', 10);
+
+        return $pdf->download('HSC_Incident_' . $incident->reference_number . '.pdf');
+    }
+
+    /**
      * Phase 1: Show case dossier with all prior workflow details.
      */
     public function hrCaseDossier(Incident $incident)
