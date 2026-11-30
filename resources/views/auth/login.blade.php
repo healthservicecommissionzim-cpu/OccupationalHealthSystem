@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
     <meta name="csrf-token" content="{{ csrf_token() }}" />
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate, private, max-age=0" />
     <meta http-equiv="Pragma" content="no-cache" />
@@ -42,11 +42,17 @@
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
             background: #f5f5f5;
             min-height: 100vh;
+            height: 100vh;
             display: flex;
             flex-direction: column;
             padding: 0;
             margin: 0;
             position: relative;
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
+
+        html {
             overflow-x: hidden;
         }
 
@@ -141,6 +147,8 @@
             align-items: center;
             justify-content: center;
             padding: 2rem 1.5rem;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
         }
 
         /* ═══════════════════════════════════════FOOTER════════════════════════════════════════ */
@@ -610,6 +618,18 @@
 
         /* Mobile (320px-500px) - Tight spacing, single column, smaller fonts */
         @media (max-width: 500px) {
+            html, body {
+                height: 100%;
+                overflow-x: hidden;
+                position: fixed;
+                width: 100%;
+            }
+
+            body {
+                overflow-y: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
             header {
                 padding: 1rem 2%;
             }
@@ -632,6 +652,8 @@
 
             main {
                 padding: 1rem 0.5rem;
+                min-height: auto;
+                overflow-y: visible;
             }
 
             footer {
