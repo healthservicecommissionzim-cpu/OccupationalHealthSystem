@@ -399,6 +399,36 @@
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mt-4">
+        <!-- Departments -->
+        <div class="bg-white rounded-xl border border-border shadow-sm p-4 hover:shadow-md transition-all">
+            <div class="flex items-center gap-3 mb-3">
+                <div class="w-11 h-11 bg-indigo-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <i class="fa-solid fa-building text-indigo-600 text-lg"></i>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <h3 class="text-[12px] font-bold text-navy">Departments</h3>
+                    <p class="text-[10px] text-slate-500">Organizational units management</p>
+                </div>
+            </div>
+            <div class="space-y-1.5 mb-3">
+                <div class="flex justify-between items-center py-1.5 border-b border-slate-100">
+                    <span class="text-[10px] text-slate-600">Total Departments</span>
+                    <span class="text-[11px] font-bold text-brand">{{ \App\Models\Department::count() }}</span>
+                </div>
+                <div class="flex justify-between items-center py-1.5 border-b border-slate-100">
+                    <span class="text-[10px] text-slate-600">Organizations</span>
+                    <span class="text-[11px] font-bold text-brand">{{ \App\Models\Organization::count() }}</span>
+                </div>
+                <div class="flex justify-between items-center py-1.5">
+                    <span class="text-[10px] text-slate-600">Designations</span>
+                    <span class="text-[11px] font-bold text-brand">{{ \App\Models\Designation::count() }}</span>
+                </div>
+            </div>
+            <button class="w-full py-1.5 bg-indigo-600 text-white rounded-lg text-[10px] font-bold hover:bg-indigo-700 transition-colors" onclick="window.location.href='{{ route('system.departments') }}'">
+                <i class="fa-solid fa-pen-to-square mr-1"></i> Manage
+            </button>
+        </div>
+
         <!-- Dashboard Routing -->
         <div class="bg-white rounded-xl border border-border shadow-sm p-4 hover:shadow-md transition-all">
             <div class="flex items-center gap-3 mb-3">
