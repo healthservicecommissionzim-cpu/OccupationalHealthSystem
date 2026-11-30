@@ -602,7 +602,7 @@
         <div class="info-banner-content">
             <h3>Need a Resource Not Listed Here?</h3>
             <p>Can't find what you're looking for? Contact our support team and we'll help you locate the specific documentation, form, or guideline you need.</p>
-            <a href="{{ route('support.tickets.create') }}" class="btn-contact">
+            <a href="{{ route('support.create_ticket') }}" class="btn-contact">
                 <i class="fas fa-envelope"></i> Contact Support
             </a>
         </div>
