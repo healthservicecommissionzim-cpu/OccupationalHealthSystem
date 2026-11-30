@@ -108,6 +108,31 @@
             th, td { padding: 10px 8px; }
             th:nth-child(3), td:nth-child(3) { display: none; }
         }
+
+        /* Modal */
+        .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.6); display: none; align-items: center; justify-content: center; z-index: 9999; }
+        .modal-overlay.show { display: flex; }
+        .modal { background: white; border-radius: 16px; max-width: 600px; width: 90%; max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3); }
+        .modal-header { background: linear-gradient(135deg, #079b6d 0%, #067c58 100%); color: white; padding: 24px; display: flex; align-items: center; gap: 16px; }
+        .modal-icon { width: 56px; height: 56px; background: rgba(255, 255, 255, 0.2); border-radius: 50%; display: grid; place-items: center; font-size: 24px; }
+        .modal-title { font-size: 20px; font-weight: 750; margin: 0; }
+        .modal-body { padding: 28px; }
+        .credentials-box { background: #f8fafb; border: 1px solid #e4e9ee; border-radius: 10px; padding: 20px; margin: 16px 0; }
+        .credential-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #e4e9ee; }
+        .credential-row:last-child { border-bottom: none; }
+        .credential-label { font-size: 11px; font-weight: 700; color: #8a95a5; text-transform: uppercase; letter-spacing: 0.5px; }
+        .credential-value { font-size: 14px; font-weight: 600; color: #101a31; word-break: break-all; }
+        .copy-btn { padding: 6px 12px; background: #079b6d; color: white; border: none; border-radius: 6px; font-size: 11px; font-weight: 650; cursor: pointer; transition: all 0.2s; margin-left: 10px; }
+        .copy-btn:hover { background: #067c58; }
+        .copy-btn.copied { background: #22c55e; }
+        .info-box { background: #fff8e7; border: 1px solid #f5e5c0; border-radius: 10px; padding: 16px; margin: 16px 0; }
+        .info-box i { color: #f59e0b; margin-right: 10px; }
+        .info-box p { margin: 0; font-size: 12px; color: #c67a00; line-height: 1.6; }
+        .modal-footer { padding: 20px 28px; border-top: 1px solid #e4e9ee; display: flex; justify-content: flex-end; gap: 10px; }
+        .btn-close { padding: 10px 20px; background: white; border: 1px solid #e4e9ee; border-radius: 8px; font-size: 13px; font-weight: 650; cursor: pointer; transition: all 0.2s; }
+        .btn-close:hover { background: #f8fafb; }
+        .btn-primary { padding: 10px 20px; background: #079b6d; color: white; border: none; border-radius: 8px; font-size: 13px; font-weight: 650; cursor: pointer; transition: all 0.2s; }
+        .btn-primary:hover { background: #067c58; }
     </style>
 </head>
 <body>
@@ -240,7 +265,153 @@
         </div>
     </div>
 
+    <!-- Success Modal -->
+    <div class="modal-overlay" id="successModal">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-icon">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <div>
+                    <h2 class="modal-title">User Account Created Successfully!</h2>
+                </div>
+            </div>
+            <div class="modal-body">
+                <p style="font-size: 14px; color: #4e596c; margin-bottom: 20px;">
+                    The user account has been created and credentials have been auto-generated. 
+                    @if(session('email_sent') && session('sms_sent'))
+                        Login credentials have been sent via email and SMS.
+                    @elseif(session('email_sent'))
+                        Login credentials have been sent via email. SMS delivery failed.
+                    @elseif(session('sms_sent'))
+                        Login credentials have been sent via SMS. Email delivery failed.
+                    @else
+                        ⚠️ Automatic delivery failed. Please manually share the credentials below with the user.
+                    @endif
+                </p>
+
+                @if(session('user_credentials'))
+                    <div class="credentials-box">
+                        <h3 style="font-size: 13px; font-weight: 750; color: #101a31; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 0.5px;">
+                            <i class="fa-solid fa-key"></i> Login Credentials
+                        </h3>
+                        
+                        <div class="credential-row">
+                            <div>
+                                <div class="credential-label">User Name</div>
+                                <div class="credential-value" id="userName">{{ session('user_credentials')['name'] ?? '' }}</div>
+                            </div>
+                        </div>
+
+                        <div class="credential-row">
+                            <div>
+                                <div class="credential-label">Email Address</div>
+                                <div class="credential-value" id="userEmail">{{ session('user_credentials')['email'] ?? '' }}</div>
+                            </div>
+                            <button class="copy-btn" onclick="copyToClipboard('userEmail', this)">
+                                <i class="fa-solid fa-copy"></i> Copy
+                            </button>
+                        </div>
+
+                        <div class="credential-row">
+                            <div>
+                                <div class="credential-label">Temporary Password</div>
+                                <div class="credential-value" id="userPassword">{{ session('user_credentials')['password'] ?? '' }}</div>
+                            </div>
+                            <button class="copy-btn" onclick="copyToClipboard('userPassword', this)">
+                                <i class="fa-solid fa-copy"></i> Copy
+                            </button>
+                        </div>
+
+                        <div class="credential-row">
+                            <div>
+                                <div class="credential-label">Phone Number</div>
+                                <div class="credential-value">{{ session('user_credentials')['phone'] ?? 'Not provided' }}</div>
+                            </div>
+                        </div>
+
+                        <div class="credential-row">
+                            <div>
+                                <div class="credential-label">Role Assigned</div>
+                                <div class="credential-value">{{ session('user_credentials')['role'] ?? '' }}</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <i class="fa-solid fa-info-circle"></i>
+                        <p>
+                            <strong>Important:</strong> The user must change this temporary password on their first login. 
+                            They will not be able to access the system until they set a new password.
+                        </p>
+                    </div>
+                @endif
+            </div>
+            <div class="modal-footer">
+                <button class="btn-close" onclick="closeModal()">Close</button>
+                <button class="btn-primary" onclick="copyAllCredentials()">
+                    <i class="fa-solid fa-copy"></i> Copy All Details
+                </button>
+            </div>
+        </div>
+    </div>
+
     <script>
+        // Show modal on page load if credentials exist
+        document.addEventListener('DOMContentLoaded', function() {
+            @if(session('user_credentials'))
+                document.getElementById('successModal').classList.add('show');
+            @endif
+        });
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('successModal').classList.remove('show');
+        }
+
+        // Copy to clipboard
+        function copyToClipboard(elementId, button) {
+            const element = document.getElementById(elementId);
+            const text = element.textContent;
+            
+            navigator.clipboard.writeText(text).then(function() {
+                // Change button text
+                const originalHTML = button.innerHTML;
+                button.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
+                button.classList.add('copied');
+                
+                // Reset after 2 seconds
+                setTimeout(function() {
+                    button.innerHTML = originalHTML;
+                    button.classList.remove('copied');
+                }, 2000);
+            }).catch(function(err) {
+                alert('Failed to copy: ' + err);
+            });
+        }
+
+        // Copy all credentials
+        function copyAllCredentials() {
+            const name = document.getElementById('userName').textContent;
+            const email = document.getElementById('userEmail').textContent;
+            const password = document.getElementById('userPassword').textContent;
+            
+            const text = `HSC-OHS Account Created\n\nName: ${name}\nEmail: ${email}\nTemporary Password: ${password}\n\nLogin at: injury.hsc.org.zw\n\nIMPORTANT: User must change password on first login.`;
+            
+            navigator.clipboard.writeText(text).then(function() {
+                alert('All credentials copied to clipboard!');
+            }).catch(function(err) {
+                alert('Failed to copy: ' + err);
+            });
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('successModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
         // Search and Filter
         function filterTable() {
             const searchTerm = document.getElementById('tableSearch').value.toLowerCase();

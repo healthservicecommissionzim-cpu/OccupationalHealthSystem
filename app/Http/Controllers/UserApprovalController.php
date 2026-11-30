@@ -889,19 +889,19 @@ class UserApprovalController extends Controller
             }
 
             // Determine success message based on what was sent
-            $successMessage = "User {$user->name} created successfully. ";
-            if ($emailSent && $smsSent) {
-                $successMessage .= "Login credentials sent via email and SMS.";
-            } elseif ($emailSent) {
-                $successMessage .= "Login credentials sent via email. SMS delivery failed.";
-            } elseif ($smsSent) {
-                $successMessage .= "Login credentials sent via SMS. Email delivery failed.";
-            } else {
-                $successMessage .= "⚠️ Credential delivery failed. Please manually share the login details:\n\nEmail: {$user->email}\nTemporary Password: {$temporaryPassword}";
-            }
+            $successMessage = "User {$user->name} created successfully!";
 
             return redirect()->route('user-approval.index')
-                ->with('success', $successMessage);
+                ->with('success', $successMessage)
+                ->with('user_credentials', [
+                    'name' => $user->name,
+                    'email' => $user->email,
+                    'password' => $temporaryPassword,
+                    'phone' => $user->phone_number,
+                    'role' => $role->display_name ?? $role->name,
+                ])
+                ->with('email_sent', $emailSent)
+                ->with('sms_sent', $smsSent);
         } catch (\Exception $e) {
             DB::rollback();
 
