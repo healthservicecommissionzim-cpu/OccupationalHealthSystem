@@ -1,9 +1,124 @@
-@extends('layouts.public')
-
-@section('title', 'Resources & Compliance Hub')
-
-@section('content')
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>HSC-OHS | Resources & Compliance Hub - Zimbabwe Healthcare Workers</title>
+    <meta name="description" content="Access comprehensive occupational health resources, compliance guidelines, clinical protocols, and wellness toolkits for Zimbabwe's healthcare workforce.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        color: #0f172a;
+        overflow-x: hidden;
+        background: #ffffff;
+    }
+
+    /* Header */
+    header {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(12px);
+        padding: 1rem 4%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid rgba(0,0,0,0.05);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        text-decoration: none;
+    }
+
+    .logo img {
+        height: 32px;
+    }
+
+    .logo-text {
+        font-weight: 800;
+        font-size: 1rem;
+        color: #1d4533;
+        letter-spacing: -0.02em;
+    }
+
+    nav {
+        display: flex;
+        gap: 2rem;
+        align-items: center;
+    }
+
+    nav a {
+        text-decoration: none;
+        color: #475569;
+        font-weight: 500;
+        font-size: 0.95rem;
+        transition: color 0.3s;
+    }
+
+    nav a:hover {
+        color: #1d4533;
+    }
+
+    .nav-buttons {
+        display: flex;
+        gap: 0.75rem;
+    }
+
+    .btn {
+        padding: 0.6rem 1.5rem;
+        border-radius: 8px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: all 0.3s;
+        font-size: 0.9rem;
+        border: none;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .btn-primary {
+        background: #1d4533;
+        color: white;
+        box-shadow: 0 4px 12px rgba(29, 69, 51, 0.2);
+    }
+
+    .btn-primary:hover {
+        background: #163b28;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(29, 69, 51, 0.3);
+    }
+
+    @media (max-width: 768px) {
+        nav {
+            display: none;
+        }
+        
+        .nav-buttons {
+            display: none;
+        }
+        
+        header {
+            padding: 1rem 2%;
+        }
+    }
+
     .resources-hero {
         background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
         padding: 4rem 2rem;
@@ -333,6 +448,24 @@
         }
     }
 </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <a href="{{ route('welcome') }}" class="logo">
+            <img src="{{ asset('images/hsc-logo.png') }}" alt="HSC Logo">
+            <span class="logo-text">HEALTH SERVICE COMMISSION</span>
+        </a>
+        <nav>
+            <a href="{{ route('welcome') }}">Home</a>
+            <a href="{{ route('resources') }}">Resources</a>
+            <a href="{{ route('safety_protocols') }}">Safety Protocols</a>
+        </nav>
+        <div class="nav-buttons">
+            <a href="{{ route('login') }}" class="btn btn-primary">Log In</a>
+            <a href="{{ route('register') }}" class="btn btn-primary">Register</a>
+        </div>
+    </header>
 
 <!-- Hero Section -->
 <section class="resources-hero">
@@ -648,4 +781,19 @@
         });
     });
 </script>
-@endsection
+
+<!-- Footer -->
+<footer style="background: #1d4533; color: rgba(255, 255, 255, 0.9); padding: 2rem 4%; margin-top: 4rem;">
+    <div style="max-width: 1200px; margin: 0 auto; text-align: center;">
+        <h3 style="color: white; margin-bottom: 0.5rem; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.05em;">Health Service Commission</h3>
+        <p style="font-size: 0.8rem; color: rgba(255, 255, 255, 0.8); line-height: 1.6; margin-bottom: 1rem;">
+            Occupational Health & Safety Management System
+        </p>
+        <div style="border-top: 1px solid rgba(255, 255, 255, 0.2); padding-top: 1.5rem; font-size: 0.8rem;">
+            &copy; {{ date('Y') }} Health Service Commission, Zimbabwe. All rights reserved.
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>
