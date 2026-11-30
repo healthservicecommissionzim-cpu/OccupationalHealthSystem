@@ -864,13 +864,22 @@ class UserApprovalController extends Controller
                                "Temporary Password: {$temporaryPassword}\n\n" .
                                "Login at injury.hsc.org.zw and change your password immediately.";
                     
-                    $smsService->sendSMS($user->phone_number, $message);
-                    $smsSent = true;
-                    Log::info('Account creation SMS sent', [
-                        'user_id' => $user->id, 
-                        'email' => $user->email,
-                        'phone' => $user->phone_number
-                    ]);
+                    $smsSent = $smsService->send(
+                        $user->phone_number, 
+                        $message,
+                        'ACCOUNT_CREATION',
+                        $user->id,
+                        'App\\Models\\User',
+                        $user->id
+                    );
+                    
+                    if ($smsSent) {
+                        Log::info('Account creation SMS sent', [
+                            'user_id' => $user->id, 
+                            'email' => $user->email,
+                            'phone' => $user->phone_number
+                        ]);
+                    }
                 } catch (\Exception $e) {
                     Log::error('Failed to send account creation SMS', [
                         'user_id' => $user->id, 
