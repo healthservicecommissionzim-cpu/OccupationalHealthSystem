@@ -25,6 +25,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'approval_status' => \App\Http\Middleware\CheckApprovalStatus::class,
             'permission' => \App\Http\Middleware\CheckPermission::class,
             'witness.management.access' => \App\Http\Middleware\CheckWitnessManagementAccess::class,
+            'must_change_password' => \App\Http\Middleware\CheckMustChangePassword::class,
         ]);
 
         // Configure throttle middleware for better rate limiting

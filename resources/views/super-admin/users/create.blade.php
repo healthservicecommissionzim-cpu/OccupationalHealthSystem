@@ -146,36 +146,17 @@
                         <div class="form-group">
                             <label class="form-label">Phone Number</label>
                             <input type="text" name="phone_number" class="form-input" value="{{ old('phone_number') }}" placeholder="e.g. 0771234567" />
+                            <span class="form-hint">Required for SMS notification with login credentials</span>
                             @error('phone_number')
                                 <span class="form-error">{{ $message }}</span>
                             @enderror
                         </div>
+                    </div>
 
-                        <div class="form-group">
-                            <label class="form-label">Password <span class="required">*</span></label>
-                            <div class="password-wrapper">
-                                <input type="password" id="password" name="password" class="form-input" placeholder="Min. 8 characters" required />
-                                <span class="password-toggle" onclick="togglePassword('password')">
-                                    <i class="fa-solid fa-eye" id="password-icon"></i>
-                                </span>
-                            </div>
-                            <span class="form-hint">Minimum 8 characters</span>
-                            @error('password')
-                                <span class="form-error">{{ $message }}</span>
-                            @enderror
-                        </div>
-
-                        <div class="form-group">
-                            <label class="form-label">Confirm Password <span class="required">*</span></label>
-                            <div class="password-wrapper">
-                                <input type="password" id="password_confirmation" name="password_confirmation" class="form-input" placeholder="Re-enter password" required />
-                                <span class="password-toggle" onclick="togglePassword('password_confirmation')">
-                                    <i class="fa-solid fa-eye" id="password_confirmation-icon"></i>
-                                </span>
-                            </div>
-                            @error('password_confirmation')
-                                <span class="form-error">{{ $message }}</span>
-                            @enderror
+                    <div class="alert" style="background: #fff8e7; color: #c67a00; border: 1px solid #f5e5c0; margin-top: 16px;">
+                        <i class="fa-solid fa-info-circle"></i>
+                        <div>
+                            <strong>Auto-Generated Password:</strong> A secure temporary password will be automatically generated and sent to the user via email and SMS. The user must change this password on their first login.
                         </div>
                     </div>
                 </div>
@@ -333,22 +314,6 @@
     </div>
 
     <script>
-        // Password toggle
-        function togglePassword(fieldId) {
-            const field = document.getElementById(fieldId);
-            const icon = document.getElementById(fieldId + '-icon');
-            
-            if (field.type === 'password') {
-                field.type = 'text';
-                icon.classList.remove('fa-eye');
-                icon.classList.add('fa-eye-slash');
-            } else {
-                field.type = 'password';
-                icon.classList.remove('fa-eye-slash');
-                icon.classList.add('fa-eye');
-            }
-        }
-
         // Filter districts by province
         document.getElementById('province_id').addEventListener('change', function() {
             const provinceId = this.value;

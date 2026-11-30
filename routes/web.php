@@ -10,6 +10,7 @@ use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\UserApprovalController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ReturnToWorkController;
+use App\Http\Controllers\PasswordChangeController;
 
 /*
 |--------------------------------------------------------------------------
@@ -66,6 +67,12 @@ Route::get('/first-aid/{record}/download-pdf', [FirstAidController::class, 'down
 
 // ─── Public Support Request Route ──────────────────────────────────────
 Route::post('/support/public-request', [\App\Http\Controllers\SupportController::class, 'storePublicRequest'])->name('support.public_request');
+
+// ─── Password Change Routes (authenticated but not protected by must_change_password) ───
+Route::middleware(['auth'])->group(function () {
+    Route::get('/password/change', [PasswordChangeController::class, 'showChangeForm'])->name('password.change.form');
+    Route::post('/password/change', [PasswordChangeController::class, 'updatePassword'])->name('password.change.update');
+});
 
 // ─── Chatbot Routes ────────────────────────────────────────────────────────
 Route::post('/chat/send', [\App\Http\Controllers\ChatController::class, 'sendMessage'])->name('chat.send');
@@ -137,8 +144,8 @@ Route::middleware(['auth', 'prevent_back'])->group(function () {
     Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
 });
 
-// ─── Protected Routes (requires authentication + approval) ──────────────
-Route::middleware(['auth', 'approval_status', 'prevent_back'])->group(function () {
+// ─── Protected Routes (requires authentication + approval + password change check) ──────────────
+Route::middleware(['auth', 'approval_status', 'prevent_back', 'must_change_password'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard')->middleware('permission:view_dashboard');
 
     Route::get('/dashboards/supervisor', [DashboardController::class, 'supervisor'])->name('dashboards.supervisor')->middleware('role:supervisor', 'permission:view_dashboard');

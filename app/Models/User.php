@@ -31,6 +31,8 @@ class User extends Authenticatable
         'facility_type_id',
         'facility_id',
         'password',
+        'must_change_password',
+        'password_changed_at',
         'status',
         'registration_type',
         'account_status',

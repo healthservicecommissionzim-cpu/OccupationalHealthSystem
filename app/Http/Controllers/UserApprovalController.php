@@ -768,7 +768,6 @@ class UserApprovalController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'required|email|max:255|unique:users,email',
             'phone_number' => 'nullable|string|max:20',
-            'password' => 'required|string|min:8|confirmed',
             'organization_id' => 'nullable|exists:organizations,id',
             'department_id' => 'nullable|exists:departments,id',
             'designation_id' => 'nullable|exists:designations,id',
@@ -779,14 +778,18 @@ class UserApprovalController extends Controller
             'role_id' => 'required|exists:roles,id',
         ]);
 
+        // Generate secure random password (8 characters: uppercase, lowercase, numbers, symbols)
+        $temporaryPassword = $this->generateSecurePassword();
+
         DB::beginTransaction();
         try {
-            // Create user with approved status
+            // Create user with approved status and must_change_password flag
             $user = User::create([
                 'name' => $validated['name'],
                 'email' => $validated['email'],
                 'phone_number' => $validated['phone_number'] ?? null,
-                'password' => \Hash::make($validated['password']),
+                'password' => \Hash::make($temporaryPassword),
+                'must_change_password' => true, // Force password change on first login
                 'organization_id' => $validated['organization_id'] ?? null,
                 'department_id' => $validated['department_id'] ?? null,
                 'designation_id' => $validated['designation_id'] ?? null,
@@ -830,26 +833,40 @@ class UserApprovalController extends Controller
                     'email' => $user->email,
                     'role' => $role->name,
                     'status' => 'approved',
+                    'must_change_password' => true,
                     'created_by' => auth()->user()->name,
                 ],
             ]);
 
-            // Send welcome notification email
-            $user->notify(new UserApprovedNotification($user, $role));
+            // Send email notification with temporary password
+            $user->notify(new \App\Notifications\AdminCreatedAccountNotification($user, $role, $temporaryPassword));
 
-            // Send SMS notification
-            try {
-                $smsService = new SMSService();
-                $firstName = $user->name ? explode(' ', $user->name)[0] : 'User';
-                $surname = $user->name ? (isset(explode(' ', $user->name)[1]) ? explode(' ', $user->name)[1] : '') : '';
-                $smsService->sendApprovalNotification($user->phone_number, $firstName, $surname);
-                Log::info('Welcome SMS sent to new user', ['user_id' => $user->id, 'email' => $user->email]);
-            } catch (\Exception $e) {
-                Log::error('Failed to send welcome SMS', ['user_id' => $user->id, 'error' => $e->getMessage()]);
+            // Send SMS notification with temporary password
+            if ($user->phone_number) {
+                try {
+                    $smsService = new SMSService();
+                    $message = "HSC-OHS: Your account has been created.\n\n" .
+                               "Email: {$user->email}\n" .
+                               "Temporary Password: {$temporaryPassword}\n\n" .
+                               "Login at injury.hsc.org.zw and change your password immediately.";
+                    
+                    $smsService->sendSMS($user->phone_number, $message);
+                    Log::info('Account creation SMS sent', [
+                        'user_id' => $user->id, 
+                        'email' => $user->email,
+                        'phone' => $user->phone_number
+                    ]);
+                } catch (\Exception $e) {
+                    Log::error('Failed to send account creation SMS', [
+                        'user_id' => $user->id, 
+                        'error' => $e->getMessage()
+                    ]);
+                }
             }
 
             return redirect()->route('user-approval.index')
-                ->with('success', "User {$user->name} created successfully and assigned {$role->display_name} role.");
+                ->with('success', "User {$user->name} created successfully. Login credentials have been sent via email" . 
+                       ($user->phone_number ? ' and SMS' : '') . ".");
         } catch (\Exception $e) {
             DB::rollback();
 
@@ -868,6 +885,32 @@ class UserApprovalController extends Controller
                 ->withInput()
                 ->with('error', 'An error occurred while creating the user: ' . $e->getMessage());
         }
+    }
+
+    /**
+     * Generate a secure random password.
+     */
+    private function generateSecurePassword(): string
+    {
+        $uppercase = 'ABCDEFGHJKLMNPQRSTUVWXYZ'; // Excluding I, O
+        $lowercase = 'abcdefghjkmnpqrstuvwxyz'; // Excluding i, l, o
+        $numbers = '23456789'; // Excluding 0, 1
+        $symbols = '!@#$%&*';
+        
+        $password = '';
+        $password .= $uppercase[random_int(0, strlen($uppercase) - 1)]; // At least one uppercase
+        $password .= $lowercase[random_int(0, strlen($lowercase) - 1)]; // At least one lowercase
+        $password .= $numbers[random_int(0, strlen($numbers) - 1)];     // At least one number
+        $password .= $symbols[random_int(0, strlen($symbols) - 1)];     // At least one symbol
+        
+        // Fill remaining characters (total 10 characters)
+        $allChars = $uppercase . $lowercase . $numbers . $symbols;
+        for ($i = 0; $i < 6; $i++) {
+            $password .= $allChars[random_int(0, strlen($allChars) - 1)];
+        }
+        
+        // Shuffle the password to randomize character positions
+        return str_shuffle($password);
     }
 
     /**
