@@ -463,7 +463,7 @@
             .features {
                 grid-template-columns: repeat(2, 1fr);
                 gap: 1.5rem;
-                padding: 2.5rem 3% 3rem;
+                padding: 1.5rem 3% 1.5rem;
             }
         }
         
@@ -662,6 +662,14 @@
             margin: 3rem 0;
         }
         
+        /* Tablet: Reduce ticker margins */
+        @media (min-width: 501px) and (max-width: 768px) {
+            .ticker {
+                margin: 1.5rem 0;
+                padding: 1rem 3%;
+            }
+        }
+        
         .ticker-content {
             display: flex;
             gap: 3rem;
@@ -821,6 +829,13 @@
             text-align: center;
             margin-top: auto;
             width: 100%;
+        }
+        
+        /* Tablet: Reduce footer padding */
+        @media (min-width: 501px) and (max-width: 768px) {
+            footer {
+                padding: 1.5rem 3%;
+            }
         }
         
         footer h3 {
