@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
     <meta name="csrf-token" content="{{ csrf_token() }}" />
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate, private, max-age=0" />
     <meta http-equiv="Pragma" content="no-cache" />
@@ -319,14 +319,22 @@
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
+        html {
+            overflow-x: hidden;
+        }
+
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             background: linear-gradient(135deg, #f0f2f5 0%, #e5e7eb 100%);
             min-height: 100vh;
+            height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
             padding: 2rem 1rem;
+            overflow-x: hidden;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
         }
 
         .track-container { width: 100%; max-width: 540px; }
@@ -794,6 +802,23 @@
         }
 
         @media (max-width: 640px) {
+            html, body {
+                height: 100%;
+                overflow-x: hidden;
+                position: fixed;
+                width: 100%;
+            }
+
+            body {
+                overflow-y: auto;
+                -webkit-overflow-scrolling: touch;
+                padding: 1.5rem 1rem;
+            }
+
+            .track-container {
+                min-height: auto;
+            }
+
             .track-header {
                 flex-direction: row;
                 align-items: center;
@@ -834,6 +859,10 @@
         }
 
         @media (max-width: 480px) {
+            body {
+                padding: 1rem 0.5rem;
+            }
+
             .track-header {
                 padding: 0.6rem 0.75rem;
                 gap: 0.4rem;
