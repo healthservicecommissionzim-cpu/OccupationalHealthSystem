@@ -31,26 +31,18 @@ class PasswordChangeController extends Controller
     {
         $user = auth()->user();
 
-        // Validate the request
+        // Validate the request - no current password needed for first-time password change
         $validated = $request->validate([
-            'current_password' => 'required',
             'new_password' => [
                 'required',
                 'string',
                 'min:8',
                 'confirmed',
-                'different:current_password', // New password must be different from current
             ],
         ], [
-            'new_password.different' => 'New password must be different from your current password.',
             'new_password.min' => 'New password must be at least 8 characters.',
             'new_password.confirmed' => 'Password confirmation does not match.',
         ]);
-
-        // Verify current password
-        if (!Hash::check($validated['current_password'], $user->password)) {
-            return back()->withErrors(['current_password' => 'Current password is incorrect.'])->withInput();
-        }
 
         DB::beginTransaction();
         try {

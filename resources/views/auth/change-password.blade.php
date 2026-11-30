@@ -13,7 +13,7 @@
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body { 
             margin: 0; 
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: #f5f7fa;
             color: #263149; 
             font: 14px Inter, 'Segoe UI', Arial, sans-serif;
             min-height: 100vh;
@@ -303,8 +303,8 @@
                 <div class="icon">
                     <i class="fa-solid fa-lock"></i>
                 </div>
-                <h1>Change Your Password</h1>
-                <p>For security reasons, you must change your temporary password before accessing the system</p>
+                <h1>Set Your New Password</h1>
+                <p>Create a secure password to protect your account</p>
             </div>
 
             <div class="body">
@@ -340,7 +340,6 @@
                     <h3><i class="fa-solid fa-shield-halved"></i> Password Requirements:</h3>
                     <ul>
                         <li>Minimum 8 characters</li>
-                        <li>Must be different from your temporary password</li>
                         <li>Use a mix of uppercase, lowercase, numbers, and symbols</li>
                         <li>Avoid common words or personal information</li>
                     </ul>
@@ -348,27 +347,6 @@
 
                 <form action="{{ route('password.change.update') }}" method="POST" id="changePasswordForm">
                     @csrf
-
-                    <div class="form-group">
-                        <label class="form-label">Current Password <span class="required">*</span></label>
-                        <div class="password-wrapper">
-                            <input 
-                                type="password" 
-                                id="current_password" 
-                                name="current_password" 
-                                class="form-input" 
-                                placeholder="Enter your temporary password" 
-                                required 
-                                autofocus
-                            />
-                            <span class="password-toggle" onclick="togglePassword('current_password')">
-                                <i class="fa-solid fa-eye" id="current_password-icon"></i>
-                            </span>
-                        </div>
-                        @error('current_password')
-                            <span class="form-error">{{ $message }}</span>
-                        @enderror
-                    </div>
 
                     <div class="form-group">
                         <label class="form-label">New Password <span class="required">*</span></label>
@@ -502,19 +480,12 @@
 
         // Form validation
         document.getElementById('changePasswordForm').addEventListener('submit', function(e) {
-            const currentPassword = document.getElementById('current_password').value;
             const newPassword = document.getElementById('new_password').value;
             const confirmPassword = document.getElementById('new_password_confirmation').value;
 
             if (newPassword !== confirmPassword) {
                 e.preventDefault();
                 alert('New password and confirmation do not match!');
-                return false;
-            }
-
-            if (currentPassword === newPassword) {
-                e.preventDefault();
-                alert('New password must be different from your current password!');
                 return false;
             }
 
