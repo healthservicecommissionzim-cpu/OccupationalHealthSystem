@@ -42,7 +42,7 @@ Route::get('/resources', function () {
 })->name('resources');
 
 Route::get('/safety-protocols', function () {
-    return view('safety-protocols');
+    return redirect()->route('welcome')->with('info', 'Safety Protocols page coming soon! We are preparing comprehensive safety guidelines and emergency procedures for healthcare workers.');
 })->name('safety_protocols');
 
 // ─── Public Incident Report Routes ──────────────────────────────────────
