@@ -252,6 +252,7 @@
                     <thead class="bg-gray-50">
                         <tr>
                             <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Timestamp</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Email/User</th>
                             <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">IP Address</th>
                             <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">User Agent</th>
                         </tr>
@@ -260,6 +261,7 @@
                         @foreach($failedLogins as $login)
                         <tr>
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ $login['timestamp'] }}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600">{{ $login['email'] }}</td>
                             <td class="px-6 py-4 whitespace-nowrap text-sm font-mono text-gray-600">{{ $login['ip_address'] }}</td>
                             <td class="px-6 py-4 text-sm text-gray-600 truncate max-w-xs">{{ $login['user_agent'] }}</td>
                         </tr>
