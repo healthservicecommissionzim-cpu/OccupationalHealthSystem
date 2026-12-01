@@ -15,6 +15,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->web(append: [
             \App\Http\Middleware\InjectAuditContext::class,
             \App\Http\Middleware\SecurityHeadersMiddleware::class,
+            \App\Http\Middleware\ForceHttpsMiddleware::class,
             // Temporarily disabled to debug issue
             // \App\Http\Middleware\DetectSuspiciousActivity::class,
         ]);
@@ -26,6 +27,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'permission' => \App\Http\Middleware\CheckPermission::class,
             'witness.management.access' => \App\Http\Middleware\CheckWitnessManagementAccess::class,
             'must_change_password' => \App\Http\Middleware\CheckMustChangePassword::class,
+            'spam.protection' => \App\Http\Middleware\SpamProtectionMiddleware::class,
         ]);
 
         // Configure throttle middleware for better rate limiting

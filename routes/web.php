@@ -33,6 +33,19 @@ Route::post('/', function () {
     return response()->json(['success' => true]);
 })->name('welcome.clear-flag');
 
+// ─── Legal Pages ───────────────────────────────────────────────────────────
+Route::get('/privacy-policy', function () {
+    return view('legal.privacy-policy');
+})->name('privacy-policy');
+
+Route::get('/terms', function () {
+    return view('legal.terms');
+})->name('terms');
+
+// ─── SEO and Crawlers ──────────────────────────────────────────────────────
+Route::get('/sitemap.xml', [\App\Http\Controllers\SitemapController::class, 'index'])->name('sitemap');
+Route::get('/robots.txt', [\App\Http\Controllers\SitemapController::class, 'robots'])->name('robots');
+
 // ─── CSRF Token Refresh Route ───────────────────────────────────────────
 Route::get('/refresh-csrf', function () {
     return response()->json(['token' => csrf_token()]);
@@ -48,25 +61,25 @@ Route::get('/safety-protocols', function () {
 
 // ─── Public Incident Report Routes ──────────────────────────────────────
 Route::get('/incidents/create', [IncidentController::class, 'create'])->name('incidents.create');
-Route::post('/incidents', [IncidentController::class, 'store'])->name('incidents.store');
+Route::post('/incidents', [IncidentController::class, 'store'])->name('incidents.store')->middleware('spam.protection:5,10'); // 5 submissions per 10 minutes
 Route::get('/incidents/track', [IncidentController::class, 'track'])->name('incidents.track');
-Route::post('/incidents/search', [IncidentController::class, 'search'])->name('incidents.search');
-Route::post('/incidents/upload-documents', [IncidentController::class, 'publicUploadDocuments'])->name('incidents.public_upload_documents');
+Route::post('/incidents/search', [IncidentController::class, 'search'])->name('incidents.search')->middleware('spam.protection:20,1'); // 20 searches per minute
+Route::post('/incidents/upload-documents', [IncidentController::class, 'publicUploadDocuments'])->name('incidents.public_upload_documents')->middleware('spam.protection:10,5'); // 10 uploads per 5 minutes
 Route::get('/incidents/{referenceNumber}/download-pdf', [IncidentController::class, 'downloadPdf'])->name('incidents.downloadPdf');
 Route::get('/incidents/witness/{token}', [IncidentController::class, 'witnessStatement'])->name('incidents.witness_statement');
-Route::post('/incidents/witness/{token}/submit', [IncidentController::class, 'witnessSubmit'])->name('incidents.witness_submit');
+Route::post('/incidents/witness/{token}/submit', [IncidentController::class, 'witnessSubmit'])->name('incidents.witness_submit')->middleware('spam.protection:3,10'); // 3 submissions per 10 minutes
 
 // ─── Public First Aid Routes ────────────────────────────────────────────
 Route::get('/first-aid/token', [FirstAidController::class, 'tokenForm'])->name('first_aid.token_form');
-Route::post('/first-aid/verify-token', [FirstAidController::class, 'verifyToken'])->name('first_aid.verify_token');
+Route::post('/first-aid/verify-token', [FirstAidController::class, 'verifyToken'])->name('first_aid.verify_token')->middleware('spam.protection:10,5');
 Route::get('/first-aid/create', [FirstAidController::class, 'create'])->name('first_aid.create');
-Route::post('/first-aid', [FirstAidController::class, 'store'])->name('first_aid.store');
+Route::post('/first-aid', [FirstAidController::class, 'store'])->name('first_aid.store')->middleware('spam.protection:5,10');
 Route::get('/first-aid/success', [FirstAidController::class, 'success'])->name('first_aid.success');
 Route::get('/api/first-aid-records/{record}', [FirstAidController::class, 'getRecord'])->name('api.first_aid.get');
 Route::get('/first-aid/{record}/download-pdf', [FirstAidController::class, 'downloadPdf'])->name('first_aid.download_pdf');
 
 // ─── Public Support Request Route ──────────────────────────────────────
-Route::post('/support/public-request', [\App\Http\Controllers\SupportController::class, 'storePublicRequest'])->name('support.public_request');
+Route::post('/support/public-request', [\App\Http\Controllers\SupportController::class, 'storePublicRequest'])->name('support.public_request')->middleware('spam.protection:5,10');
 
 // ─── Password Change Routes (authenticated but not protected by must_change_password) ───
 Route::middleware(['auth'])->group(function () {
@@ -82,19 +95,19 @@ Route::post('/chat/feedback', [\App\Http\Controllers\ChatController::class, 'log
 // ─── Guest Routes (unauthenticated) ─────────────────────────────────────
 Route::middleware('guest')->group(function () {
     Route::get('/register', [RegisterController::class, 'create'])->name('register');
-    Route::post('/register', [RegisterController::class, 'store'])->name('register.store');
+    Route::post('/register', [RegisterController::class, 'store'])->name('register.store')->middleware('spam.protection:5,60'); // 5 registrations per hour
     Route::get('/register/facility-data', [RegisterController::class, 'getFacilityData'])->name('register.facility-data');
 
     Route::get('/login', function () {
         return view('auth.login');
     })->name('login');
 
-    Route::post('/login', [LoginController::class, 'store'])->name('login.store');
+    Route::post('/login', [LoginController::class, 'store'])->name('login.store')->middleware('spam.protection:5,5'); // 5 login attempts per 5 minutes
 
     Route::get('/forgot-password', [PasswordResetLinkController::class, 'create'])->name('password.request');
-    Route::post('/forgot-password', [PasswordResetLinkController::class, 'store'])->name('password.email');
+    Route::post('/forgot-password', [PasswordResetLinkController::class, 'store'])->name('password.email')->middleware('spam.protection:3,10'); // 3 password reset requests per 10 minutes
     Route::get('/reset-password/{token}', [NewPasswordController::class, 'create'])->name('password.reset');
-    Route::post('/reset-password', [NewPasswordController::class, 'store'])->name('password.store');
+    Route::post('/reset-password', [NewPasswordController::class, 'store'])->name('password.store')->middleware('spam.protection:5,10');
 });
 
 // ─── Pending User Screen (authenticated but not approved) ──────────────
