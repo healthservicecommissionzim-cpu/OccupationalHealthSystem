@@ -449,6 +449,10 @@
                     <span class="text-[10px] text-slate-600">Mapped Roles</span>
                     <span class="text-[11px] font-bold text-brand">{{ \App\Models\RoleDashboardMapping::distinct('role_id')->count('role_id') }}</span>
                 </div>
+                <div class="flex justify-between items-center py-1.5">
+                    <span class="text-[10px] text-slate-600">Last Updated</span>
+                    <span class="text-[11px] font-bold text-slate-700">{{ \App\Models\RoleDashboardMapping::latest()->first()?->updated_at?->format('M d') ?? 'N/A' }}</span>
+                </div>
             </div>
             <button class="w-full py-1.5 bg-teal-600 text-white rounded-lg text-[10px] font-bold hover:bg-teal-700 transition-colors" onclick="window.location.href='{{ route('system.dashboard_mappings.index') }}'">
                 <i class="fa-solid fa-route mr-1"></i> Configure Routes
@@ -487,10 +491,6 @@
             </button>
         </div>
     </div>
-                </div>
-                <div class="flex justify-between items-center py-1.5">
-                    <span class="text-[10px] text-slate-600">Last Updated</span>
-                    <span class="text-[11px] font-bold text-slate-700">{{ \App\Models\RoleDashboardMapping::latest()->first()?->updated_at?->format('M d') ?? 'N/A' }}</span>
                 </div>
             </div>
             <button class="w-full py-1.5 bg-teal-600 text-white rounded-lg text-[10px] font-bold hover:bg-teal-700 transition-colors" onclick="window.location.href='{{ route('system.dashboard_mappings.index') }}'">
