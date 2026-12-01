@@ -317,6 +317,11 @@ Route::middleware(['auth', 'approval_status', 'prevent_back', 'must_change_passw
         Route::delete('/dashboard-mappings/{mapping}', [\App\Http\Controllers\SuperAdmin\DashboardMappingController::class, 'destroy'])->name('dashboard_mappings.destroy');
         Route::post('/dashboard-mappings/{mapping}/toggle', [\App\Http\Controllers\SuperAdmin\DashboardMappingController::class, 'toggle'])->name('dashboard_mappings.toggle');
         
+        // Security Monitor
+        Route::get('/security-monitor', [\App\Http\Controllers\SuperAdmin\SecurityMonitorController::class, 'index'])->name('security_monitor');
+        Route::get('/security-monitor/test-endpoints', [\App\Http\Controllers\SuperAdmin\SecurityMonitorController::class, 'testEndpoints'])->name('security_monitor.test');
+        Route::post('/security-monitor/clear-rate-limit', [\App\Http\Controllers\SuperAdmin\SecurityMonitorController::class, 'clearRateLimit'])->name('security_monitor.clear_rate_limit');
+        
         // Database Backup Routes
         Route::get('/database-backup', [\App\Http\Controllers\SuperAdmin\DatabaseBackupController::class, 'index'])->name('database_backup');
         Route::post('/database-backup/create', [\App\Http\Controllers\SuperAdmin\DatabaseBackupController::class, 'create'])->name('database_backup.create');
