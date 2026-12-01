@@ -29,15 +29,17 @@
             <h1 class="text-9xl font-bold text-blue-600 mb-4">404</h1>
             
             <!-- Error Message -->
-            <h2 class="text-3xl font-semibold text-gray-800 mb-4">Page Not Found</h2>
+            <h2 class="text-3xl font-semibold text-gray-800 mb-4">404 Error — Page Unavailable</h2>
             <p class="text-lg text-gray-600 mb-8">
-                Oops! The page you're looking for seems to have wandered off. 
-                It might have been moved, deleted, or perhaps never existed.
+                The requested page could not be found. If you followed a link to get here, it may be outdated, or the page may have been relocated.
+            </p>
+            <p class="text-lg text-gray-600 mb-8">
+                Please return to our <a href="{{ route('welcome') }}" class="text-blue-600 hover:text-blue-800 font-semibold underline">Homepage</a> or use the navigation menu below to find what you need.
             </p>
 
             <!-- Helpful Links -->
             <div class="bg-white rounded-lg shadow-lg p-8 mb-8">
-                <h3 class="text-xl font-semibold text-gray-800 mb-4">Where would you like to go?</h3>
+                <h3 class="text-xl font-semibold text-gray-800 mb-4">Quick Navigation</h3>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <a href="{{ route('welcome') }}" class="inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 transition duration-150">
                         <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
