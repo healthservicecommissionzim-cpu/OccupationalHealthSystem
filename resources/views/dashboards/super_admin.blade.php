@@ -150,42 +150,10 @@
     </div>
 </div>
 
-<!-- Security & Compliance Dropdown -->
-<div x-data="{ open: false }" class="space-y-1">
-    <button @click="open = !open" class="w-full flex items-center justify-between px-4 py-2.5 mx-2 rounded-lg text-slate-600 hover:bg-slate-50 border-l-[3px] border-transparent hover:border-brand transition-all font-medium text-[13px]">
-        <span class="flex items-center gap-3">
-            <i class="fa-solid fa-shield-halved w-5 text-center text-green-600 text-sm"></i>
-            Security & Compliance
-        </span>
-        <i class="fa-solid fa-chevron-down text-xs transition-transform" :class="{ 'rotate-180': open }"></i>
-    </button>
-    <div x-show="open" class="space-y-1 pl-2">
-        <a href="{{ route('system.security_monitor') }}" class="flex items-center gap-3 px-4 py-2 mx-2 rounded-lg text-slate-600 hover:bg-slate-50 border-l-[3px] border-transparent hover:border-slate-300 transition-all text-[12px]">
-            <i class="fa-solid fa-shield-alt w-4 text-center text-green-600"></i>
-            <span class="font-semibold">Security Monitor</span>
-        </a>
-        <a href="{{ route('user-approval.audit_logs') }}" class="flex items-center gap-3 px-4 py-2 mx-2 rounded-lg text-slate-600 hover:bg-slate-50 border-l-[3px] border-transparent hover:border-slate-300 transition-all text-[12px]">
-            <i class="fa-solid fa-clipboard-list w-4 text-center text-slate-700"></i>
-            <span>Audit Logs</span>
-        </a>
-        <a href="{{ route('security.user_activity_logs') }}" class="flex items-center gap-3 px-4 py-2 mx-2 rounded-lg text-slate-600 hover:bg-slate-50 border-l-[3px] border-transparent hover:border-slate-300 transition-all text-[12px]">
-            <i class="fa-solid fa-user-clock w-4 text-center text-slate-700"></i>
-            <span>User Activity Logs</span>
-        </a>
-        <a href="{{ route('security.failed_login_attempts') }}" class="flex items-center gap-3 px-4 py-2 mx-2 rounded-lg text-slate-600 hover:bg-slate-50 border-l-[3px] border-transparent hover:border-slate-300 transition-all text-[12px]">
-            <i class="fa-solid fa-triangle-exclamation w-4 text-center text-red-600"></i>
-            <span>Failed Login Attempts</span>
-        </a>
-        <a href="{{ route('privacy-policy') }}" target="_blank" class="flex items-center gap-3 px-4 py-2 mx-2 rounded-lg text-slate-600 hover:bg-slate-50 border-l-[3px] border-transparent hover:border-slate-300 transition-all text-[12px]">
-            <i class="fa-solid fa-file-shield w-4 text-center text-slate-700"></i>
-            <span>Privacy Policy</span>
-        </a>
-        <a href="{{ route('terms') }}" target="_blank" class="flex items-center gap-3 px-4 py-2 mx-2 rounded-lg text-slate-600 hover:bg-slate-50 border-l-[3px] border-transparent hover:border-slate-300 transition-all text-[12px]">
-            <i class="fa-solid fa-file-contract w-4 text-center text-slate-700"></i>
-            <span>Terms of Service</span>
-        </a>
-    </div>
-</div>
+<a href="{{ route('user-approval.audit_logs') }}" class="flex items-center gap-3 px-4 py-2.5 mx-2 rounded-lg text-slate-600 hover:bg-slate-50 border-l-[3px] border-transparent hover:border-brand transition-all font-medium text-[13px]">
+    <i class="fa-solid fa-shield w-5 text-center text-slate-700 text-sm"></i>
+    <span>Audit Logs</span>
+</a>
 
 <a href="{{ route('system.documentation') }}" class="flex items-center gap-3 px-4 py-2.5 mx-2 rounded-lg text-slate-600 hover:bg-slate-50 border-l-[3px] border-transparent hover:border-brand transition-all font-medium text-[13px]">
     <i class="fa-solid fa-book w-5 text-center text-slate-700 text-sm"></i>

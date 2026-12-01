@@ -141,25 +141,19 @@ class SecurityMonitorController extends Controller
      */
     private function getRecentFailedLogins()
     {
-        try {
-            // Check if audit_logs table exists and has LOGIN_FAILED records
-            return DB::table('audit_logs')
-                ->where('action', 'LOGIN_FAILED')
-                ->orderBy('created_at', 'desc')
-                ->limit(20)
-                ->get()
-                ->map(function ($log) {
-                    return [
-                        'timestamp' => $log->created_at,
-                        'ip_address' => $log->ip_address ?? 'Unknown',
-                        'user_agent' => $log->user_agent ?? 'Unknown',
-                        'email' => $log->email ?? 'Unknown',
-                    ];
-                });
-        } catch (\Exception $e) {
-            // Return empty collection if table doesn't exist or query fails
-            return collect([]);
-        }
+        return DB::table('activity_logs')
+            ->where('log_type', 'LOGIN_FAILED')
+            ->orderBy('created_at', 'desc')
+            ->limit(20)
+            ->get()
+            ->map(function ($log) {
+                return [
+                    'timestamp' => $log->created_at,
+                    'ip_address' => $log->ip_address ?? 'Unknown',
+                    'user_agent' => $log->user_agent ?? 'Unknown',
+                    'details' => json_decode($log->details, true),
+                ];
+            });
     }
 
     /**
