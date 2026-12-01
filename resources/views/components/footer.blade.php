@@ -57,10 +57,10 @@
                 <h3 class="footer__section-heading">Legal</h3>
                 <ul class="footer__links">
                     <li class="footer__link-item">
-                        <a href="#" class="footer__link">Privacy Policy</a>
+                        <a href="{{ route('privacy-policy') }}" class="footer__link">Privacy Policy</a>
                     </li>
                     <li class="footer__link-item">
-                        <a href="#" class="footer__link">Terms of Service</a>
+                        <a href="{{ route('terms') }}" class="footer__link">Terms of Service</a>
                     </li>
                     <li class="footer__link-item">
                         <a href="#" class="footer__link">Accessibility</a>
@@ -81,9 +81,9 @@
 
             <!-- Legal Links -->
             <ul class="footer__legal-links">
-                <li><a href="#" class="footer__legal-link">Privacy</a></li>
+                <li><a href="{{ route('privacy-policy') }}" class="footer__legal-link">Privacy</a></li>
                 <li class="footer__legal-separator"></li>
-                <li><a href="#" class="footer__legal-link">Terms</a></li>
+                <li><a href="{{ route('terms') }}" class="footer__legal-link">Terms</a></li>
                 <li class="footer__legal-separator"></li>
                 <li><a href="#" class="footer__legal-link">Accessibility</a></li>
             </ul>
