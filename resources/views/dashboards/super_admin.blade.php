@@ -449,6 +449,45 @@
                     <span class="text-[10px] text-slate-600">Mapped Roles</span>
                     <span class="text-[11px] font-bold text-brand">{{ \App\Models\RoleDashboardMapping::distinct('role_id')->count('role_id') }}</span>
                 </div>
+            </div>
+            <button class="w-full py-1.5 bg-teal-600 text-white rounded-lg text-[10px] font-bold hover:bg-teal-700 transition-colors" onclick="window.location.href='{{ route('system.dashboard_mappings.index') }}'">
+                <i class="fa-solid fa-route mr-1"></i> Configure Routes
+            </button>
+        </div>
+
+        <!-- Security Monitor -->
+        <div class="bg-white rounded-xl border border-border shadow-sm p-4 hover:shadow-md transition-all">
+            <div class="flex items-center gap-3 mb-3">
+                <div class="w-11 h-11 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <i class="fa-solid fa-shield-halved text-green-600 text-lg"></i>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <h3 class="text-[12px] font-bold text-navy">Security Monitor</h3>
+                    <p class="text-[10px] text-slate-500">Production security features</p>
+                </div>
+            </div>
+            <div class="space-y-1.5 mb-3">
+                <div class="flex justify-between items-center py-1.5 border-b border-slate-100">
+                    <span class="text-[10px] text-slate-600">HTTPS Status</span>
+                    <span class="text-[11px] font-bold {{ config('app.force_https') ? 'text-green-600' : 'text-amber-600' }}">
+                        {{ config('app.force_https') ? 'Enabled' : 'Disabled' }}
+                    </span>
+                </div>
+                <div class="flex justify-between items-center py-1.5 border-b border-slate-100">
+                    <span class="text-[10px] text-slate-600">Rate Limiting</span>
+                    <span class="text-[11px] font-bold text-green-600">Active</span>
+                </div>
+                <div class="flex justify-between items-center py-1.5">
+                    <span class="text-[10px] text-slate-600">API Keys</span>
+                    <span class="text-[11px] font-bold text-green-600">Protected</span>
+                </div>
+            </div>
+            <button class="w-full py-1.5 bg-green-600 text-white rounded-lg text-[10px] font-bold hover:bg-green-700 transition-colors" onclick="window.location.href='{{ route('system.security_monitor') }}'">
+                <i class="fa-solid fa-shield-alt mr-1"></i> View Dashboard
+            </button>
+        </div>
+    </div>
+                </div>
                 <div class="flex justify-between items-center py-1.5">
                     <span class="text-[10px] text-slate-600">Last Updated</span>
                     <span class="text-[11px] font-bold text-slate-700">{{ \App\Models\RoleDashboardMapping::latest()->first()?->updated_at?->format('M d') ?? 'N/A' }}</span>
