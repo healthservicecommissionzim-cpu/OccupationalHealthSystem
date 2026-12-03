@@ -2004,5 +2004,9 @@
             });
         });
     </script>
+
+    <!-- Offline Form Storage System -->
+    <script src="{{ asset('js/offline-form-storage.js') }}"></script>
+
 </body>
 </html>
