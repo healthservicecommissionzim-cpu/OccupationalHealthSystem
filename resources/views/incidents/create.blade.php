@@ -1216,6 +1216,10 @@
 
             <footer class="form-footer">
                 <span>&copy; {{ date('Y') }} HSC-OHS. All rights reserved.</span>
+                <span style="margin: 0 10px;">|</span>
+                <a href="{{ route('privacy-policy') }}" style="color: inherit; text-decoration: none;">Privacy Policy</a>
+                <span style="margin: 0 10px;">|</span>
+                <a href="{{ route('terms') }}" style="color: inherit; text-decoration: none;">Terms of Service</a>
             </footer>
         </div>
     </div>

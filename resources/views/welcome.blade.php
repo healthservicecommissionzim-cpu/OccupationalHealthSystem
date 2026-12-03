@@ -2155,11 +2155,24 @@
 
 <!-- Footer -->
     <footer>
-        <h3>Health Service Commission</h3>
-        <p>Working Together for People's Health</p>
-        <p style="font-size: 0.75rem; margin-top: 0.75rem;">
-            © 2026 Health Service Commission. All rights reserved.
-        </p>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Health Service Commission</h3>
+                <p>Working Together for People's Health</p>
+            </div>
+            <div class="footer-section">
+                <h3>Legal</h3>
+                <ul style="padding: 0; list-style: none;">
+                    <li style="margin-bottom: 0.5rem;"><a href="{{ route('privacy-policy') }}" style="color: rgba(255, 255, 255, 0.8); text-decoration: none;">Privacy Policy</a></li>
+                    <li><a href="{{ route('terms') }}" style="color: rgba(255, 255, 255, 0.8); text-decoration: none;">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p style="font-size: 0.75rem; margin-top: 0.75rem;">
+                © 2026 Health Service Commission. All rights reserved.
+            </p>
+        </div>
     </footer>
 
     <!-- Mobile Menu Toggle Script -->
