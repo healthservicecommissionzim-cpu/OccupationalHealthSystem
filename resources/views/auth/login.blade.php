@@ -848,7 +848,7 @@
         <div class="card" role="main" aria-label="Login panel">
             <!-- BRAND -->
             <div class="brand-header">
-                <img src="{{ asset('images/hsc-logo.png') }}" alt="HSC Logo" />
+                <img src="{{ asset('images/hsc-logo.png') }}" alt="HSC Logo" fetchpriority="high" />
                 <div class="brand-title">HEALTH SERVICE <span>COMMISSION</span></div>
             </div>
 

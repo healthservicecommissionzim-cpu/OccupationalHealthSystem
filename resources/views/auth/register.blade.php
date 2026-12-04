@@ -955,7 +955,7 @@
 
         <!-- ─── Header ─── -->
         <div class="form-header">
-            <img src="/images/hsc-logo.png" alt="HSC-OHS Logo" class="hsc-logo" />
+            <img src="/images/hsc-logo.png" alt="HSC-OHS Logo" class="hsc-logo" fetchpriority="high" />
             <h1>Create Account</h1><br/><hr/>
         </div>
 
@@ -986,7 +986,7 @@
                     <!-- Health Service Commission -->
                     <button type="button" class="org-selection-btn hsc" onclick="selectOrganization('hsc')">
                         <div class="org-selection-logo">
-                            <img src="{{ asset('images/hsc-logo.png') }}" alt="HSC" />
+                            <img src="{{ asset('images/hsc-logo.png') }}" alt="HSC" fetchpriority="high" />
                         </div>
                         <div class="org-selection-text">
                             <div class="org-selection-name">Health Service Commission</div>
@@ -999,7 +999,7 @@
                     <!-- Ministry of Health -->
                     <button type="button" class="org-selection-btn moh" onclick="selectOrganization('moh')">
                         <div class="org-selection-logo">
-                            <img src="{{ asset('images/mohcc-logo.png') }}" alt="MOH" />
+                            <img src="{{ asset('images/mohcc-logo.png') }}" alt="MOH" loading="lazy" />
                         </div>
                         <div class="org-selection-text">
                             <div class="org-selection-name">Ministry of Health and Child Care</div>

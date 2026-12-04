@@ -320,7 +320,7 @@
             <header class="form-header">
                 <div class="form-header-content">
                     <div class="form-header-icon">
-                        <img src="{{ asset('images/hsc-logo.png') }}" alt="HSC-OHS Logo">
+                        <img src="{{ asset('images/hsc-logo.png') }}" alt="HSC-OHS Logo" fetchpriority="high">
                     </div>
                     <div>
                         <h1>Witness Statement</h1>

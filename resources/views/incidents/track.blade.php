@@ -20,7 +20,7 @@
             <header class="track-header">
                 <div class="track-header-content">
                     <div class="track-icon">
-                        <img src="{{ asset('images/hsc-logo.png') }}" alt="HSC-OHS Logo">
+                        <img src="{{ asset('images/hsc-logo.png') }}" alt="HSC-OHS Logo" fetchpriority="high">
                     </div>
                     <h1>Track Your Incident</h1>
                 </div>
