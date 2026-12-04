@@ -29,7 +29,7 @@
         }
     </script>
     <style>
-        html { scroll-padding-top: 5.5rem; }
+        html { scroll-padding-top: 2rem; }
         .toc a[aria-current="true"] { color: #0f5b45; border-color: #0f5b45; font-weight: 600; }
         .prose-hsc p { max-width: 68ch; line-height: 1.7; }
         .prose-hsc li { line-height: 1.65; }
@@ -38,20 +38,6 @@
     </style>
 </head>
 <body class="bg-paper font-sans text-ink antialiased">
-    <!-- Header -->
-    <header class="sticky top-0 z-20 border-b border-line bg-white/95 backdrop-blur">
-        <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-3 lg:px-8">
-            <div class="flex items-center gap-3">
-                <span class="flex h-9 w-9 items-center justify-center rounded bg-hsc text-lg font-serif font-semibold text-white" aria-hidden="true">H</span>
-                <div class="leading-tight">
-                    <p class="text-sm font-semibold">HSC Occupational Health System</p>
-                    <p class="text-xs text-muted">Health Services Commission, Zimbabwe</p>
-                </div>
-            </div>
-            <a href="{{ route('welcome') }}" class="text-sm font-medium text-hsc hover:text-hsc-dark hover:underline">Back to home</a>
-        </div>
-    </header>
-
     <!-- Title block -->
     <div class="border-b border-line bg-white">
         <div class="mx-auto max-w-6xl px-5 py-12 lg:px-8 lg:py-16">
@@ -73,7 +59,7 @@
                     <ol class="space-y-2 text-sm" id="toc-mobile"></ol>
                 </nav>
             </details>
-            <nav class="toc sticky top-24 hidden lg:block" aria-label="Policy sections">
+            <nav class="toc sticky top-8 hidden lg:block" aria-label="Policy sections">
                 <p class="mb-3 text-sm font-semibold">On this page</p>
                 <ol class="space-y-0.5 text-sm" id="toc-desktop"></ol>
             </nav>
