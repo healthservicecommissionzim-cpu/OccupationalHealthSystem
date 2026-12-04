@@ -821,49 +821,87 @@
         
         /* Testimonials */
 
-        /* Footer */
+        /* Footer - Professional Design with HSC Green Branding */
         footer {
-            background: var(--brand);
-            color: rgba(255, 255, 255, 0.9);
-            padding: 2rem 4%;
-            text-align: center;
+            --footer-card: #fff;
+            --footer-line: #e5e7eb;
+            --footer-mute: #64748b;
+            --footer-deep: #1d4533;
+            --footer-fresh: #079b6d;
+            
+            background: var(--footer-card);
+            border-top: 1px solid var(--footer-line);
+            padding: 3rem 4%;
             margin-top: auto;
             width: 100%;
         }
         
-        /* Tablet: Reduce footer padding */
-        @media (min-width: 501px) and (max-width: 768px) {
+        @media (prefers-color-scheme: dark) {
             footer {
-                padding: 1rem 3% !important;
+                --footer-card: #0f172a;
+                --footer-line: #334155;
+                --footer-mute: #94a3b8;
             }
         }
         
-        footer h3 {
-            color: white;
-            margin-bottom: 0.5rem;
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
+        .footer-wrap {
+            max-width: 1280px;
+            margin: 0 auto;
         }
         
-        footer p {
-            font-size: 0.8rem;
-            color: rgba(255, 255, 255, 0.8);
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        @media (max-width: 980px) {
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 2rem;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            footer {
+                padding: 2rem 4%;
+            }
+        }
+        
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-logo svg {
+            width: 32px;
+            height: 32px;
+            fill: var(--footer-deep);
+        }
+        
+        .footer-logo strong {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--footer-deep);
+        }
+        
+        .footer-section p {
+            font-size: 0.875rem;
+            color: var(--footer-mute);
             line-height: 1.6;
             margin: 0.5rem 0;
         }
         
-        .footer-content {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 2rem;
-            max-width: 1200px;
-            margin: 0 auto 1.5rem;
-        }
-        
         .footer-section h3 {
-            color: white;
-            font-size: 0.9rem;
+            color: var(--footer-deep);
+            font-size: 0.875rem;
             font-weight: 700;
             margin-bottom: 1rem;
             text-transform: uppercase;
@@ -872,61 +910,66 @@
         
         .footer-section ul {
             list-style: none;
+            padding: 0;
+            margin: 0;
         }
         
         .footer-section ul li {
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.625rem;
         }
         
         .footer-section a {
-            color: rgba(255, 255, 255, 0.8);
+            color: var(--footer-mute);
             text-decoration: none;
-            font-size: 0.85rem;
-            transition: color 0.3s;
+            font-size: 0.875rem;
+            transition: color 0.2s;
+            display: inline-block;
         }
         
         .footer-section a:hover {
-            color: white;
+            color: var(--footer-fresh);
         }
         
-        .footer-bottom {
-            border-top: 1px solid rgba(255, 255, 255, 0.2);
-            padding-top: 1rem;
+        .footer-copy {
+            border-top: 1px solid var(--footer-line);
+            padding-top: 2rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
             gap: 1rem;
-            max-width: 1200px;
-            margin: 0 auto;
         }
         
-        .footer-bottom p {
-            font-size: 0.8rem;
-            color: rgba(255, 255, 255, 0.8);
+        .footer-copy p {
+            font-size: 0.8125rem;
+            color: var(--footer-mute);
+            margin: 0;
         }
         
         .social-links {
             display: flex;
-            gap: 1rem;
+            gap: 0.75rem;
         }
         
         .social-links a {
-            width: 35px;
-            height: 35px;
-            background: rgba(255, 255, 255, 0.15);
+            width: 36px;
+            height: 36px;
+            background: transparent;
+            border: 1px solid var(--footer-line);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: white;
+            color: var(--footer-mute);
             text-decoration: none;
-            transition: all 0.3s;
+            transition: all 0.2s;
         }
         
         .social-links a:hover {
-            background: rgba(255, 255, 255, 0.3);
+            background: var(--footer-fresh);
+            border-color: var(--footer-fresh);
             color: white;
+            transform: translateY(-2px);
         }
         
         /* Mobile Menu */
@@ -2155,23 +2198,64 @@
 
 <!-- Footer -->
     <footer>
-        <div class="footer-content">
-            <div class="footer-section">
-                <h3>Health Service Commission</h3>
-                <p>Working Together for People's Health</p>
+        <div class="footer-wrap">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                        <strong>HSC</strong>
+                    </div>
+                    <p>Health Service Commission - Working Together for People's Health</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="{{ route('login') }}">Login</a></li>
+                        <li><a href="{{ route('register') }}">Register</a></li>
+                        <li><a href="{{ route('incidents.create') }}">Report Incident</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="{{ route('privacy-policy') }}">Privacy Policy</a></li>
+                        <li><a href="{{ route('terms') }}">Terms of Service</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#" onclick="openSupportModal(); return false;">Contact Support</a></li>
+                        <li><a href="mailto:support@hsc.org.zw">support@hsc.org.zw</a></li>
+                    </ul>
+                </div>
             </div>
-            <div class="footer-section">
-                <h3>Legal</h3>
-                <ul style="padding: 0; list-style: none;">
-                    <li style="margin-bottom: 0.5rem;"><a href="{{ route('privacy-policy') }}" style="color: rgba(255, 255, 255, 0.8); text-decoration: none;">Privacy Policy</a></li>
-                    <li><a href="{{ route('terms') }}" style="color: rgba(255, 255, 255, 0.8); text-decoration: none;">Terms of Service</a></li>
-                </ul>
+            
+            <div class="footer-copy">
+                <p>© 2026 Health Service Commission. All rights reserved.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook" title="Facebook">
+                        <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951z"/>
+                        </svg>
+                    </a>
+                    <a href="#" aria-label="Twitter" title="Twitter">
+                        <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M5.026 15c6.038 0 9.341-5.003 9.341-9.334 0-.14 0-.282-.006-.422A6.685 6.685 0 0 0 16 3.542a6.658 6.658 0 0 1-1.889.518 3.301 3.301 0 0 0 1.447-1.817 6.533 6.533 0 0 1-2.087.793A3.286 3.286 0 0 0 7.875 6.03a9.325 9.325 0 0 1-6.767-3.429 3.289 3.289 0 0 0 1.018 4.382A3.323 3.323 0 0 1 .64 6.575v.045a3.288 3.288 0 0 0 2.632 3.218 3.203 3.203 0 0 1-.865.115 3.23 3.23 0 0 1-.614-.057 3.283 3.283 0 0 0 3.067 2.277A6.588 6.588 0 0 1 .78 13.58a6.32 6.32 0 0 1-.78-.045A9.344 9.344 0 0 0 5.026 15z"/>
+                        </svg>
+                    </a>
+                    <a href="#" aria-label="LinkedIn" title="LinkedIn">
+                        <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016a5.54 5.54 0 0 1 .016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z"/>
+                        </svg>
+                    </a>
+                </div>
             </div>
-        </div>
-        <div class="footer-bottom">
-            <p style="font-size: 0.75rem; margin-top: 0.75rem;">
-                © 2026 Health Service Commission. All rights reserved.
-            </p>
         </div>
     </footer>
 
