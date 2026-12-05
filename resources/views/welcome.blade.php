@@ -814,13 +814,13 @@
             
             .footer-section:first-child {
                 grid-column: 1 / -1;
-                text-align: center;
+                text-align: left;
                 padding-bottom: 1.5rem;
                 border-bottom: 1px solid var(--footer-line);
             }
             
             .footer-logo {
-                justify-content: center;
+                justify-content: flex-start;
             }
         }
         
