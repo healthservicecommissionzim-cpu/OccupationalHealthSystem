@@ -1455,8 +1455,18 @@
         @media (max-width: 480px) {
             .chat-modal.active {
                 width: calc(100% - 1rem);
-                height: 500px;
-                max-height: 80vh;
+                height: 85vh;
+                max-height: 650px;
+            }
+            
+            /* Support form mobile adjustments */
+            .chat-messages form > div[style*="grid-template-columns"] {
+                grid-template-columns: 1fr !important;
+                gap: 0.75rem !important;
+            }
+            
+            .form-group {
+                margin-bottom: 0.75rem !important;
             }
         }
 
@@ -2069,47 +2079,81 @@
                 </button>
             </div>
             
-            <div class="chat-messages" style="background: white; padding: 1.5rem; overflow-y: auto;">
+            <div class="chat-messages" style="background: #f8fafb; padding: 2rem 1.5rem; overflow-y: auto; max-height: 65vh;">
+                <!-- Welcome Message -->
+                <div style="background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%); padding: 1.25rem; border-radius: 12px; margin-bottom: 1.5rem; border-left: 4px solid var(--brand);">
+                    <div style="display: flex; align-items: start; gap: 0.75rem;">
+                        <i class="fas fa-info-circle" style="color: var(--brand); font-size: 1.25rem; margin-top: 2px;"></i>
+                        <div>
+                            <h4 style="font-size: 0.9rem; font-weight: 700; color: var(--brand); margin: 0 0 0.5rem 0;">Quick Help</h4>
+                            <p style="font-size: 0.8rem; color: var(--slate); margin: 0; line-height: 1.5;">Our IT team typically responds within 2-4 hours during business hours. For urgent issues, please call our helpdesk directly.</p>
+                        </div>
+                    </div>
+                </div>
+                
                 <form id="supportForm" class="support-form">
-                    <div class="form-group">
-                        <label for="support_name">Full Name *</label>
-                        <input type="text" id="support_name" name="name" placeholder="Your name" required>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="support_name" style="display: flex; align-items: center; gap: 0.35rem;">
+                                <i class="fas fa-user" style="font-size: 0.75rem; color: var(--brand);"></i>
+                                Full Name *
+                            </label>
+                            <input type="text" id="support_name" name="name" placeholder="John Doe" required>
+                        </div>
+                        
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="support_email" style="display: flex; align-items: center; gap: 0.35rem;">
+                                <i class="fas fa-envelope" style="font-size: 0.75rem; color: var(--brand);"></i>
+                                Email *
+                            </label>
+                            <input type="email" id="support_email" name="email" placeholder="john@example.com" required>
+                        </div>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="support_phone" style="display: flex; align-items: center; gap: 0.35rem;">
+                                <i class="fas fa-phone" style="font-size: 0.75rem; color: var(--brand);"></i>
+                                Phone (Optional)
+                            </label>
+                            <input type="tel" id="support_phone" name="phone" placeholder="+263 712 345 678">
+                        </div>
+                        
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="support_category" style="display: flex; align-items: center; gap: 0.35rem;">
+                                <i class="fas fa-tag" style="font-size: 0.75rem; color: var(--brand);"></i>
+                                Category *
+                            </label>
+                            <select id="support_category" name="category" required>
+                                <option value="">Select issue type</option>
+                                <option value="technical">🔧 Technical Problem</option>
+                                <option value="account">👤 Account Issue</option>
+                                <option value="incident">📋 Report Incident</option>
+                                <option value="general">💬 General Inquiry</option>
+                                <option value="other">📌 Other</option>
+                            </select>
+                        </div>
                     </div>
                     
                     <div class="form-group">
-                        <label for="support_email">Email Address *</label>
-                        <input type="email" id="support_email" name="email" placeholder="your.email@example.com" required>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="support_phone">Phone Number (Optional)</label>
-                        <input type="tel" id="support_phone" name="phone" placeholder="+263 (optional)">
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="support_category">Category *</label>
-                        <select id="support_category" name="category" required>
-                            <option value="">Select a category</option>
-                            <option value="technical">Technical Problem</option>
-                            <option value="account">Account Issue</option>
-                            <option value="incident">Report Incident</option>
-                            <option value="general">General Inquiry</option>
-                            <option value="other">Other</option>
-                        </select>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="support_message">Issue Description *</label>
-                        <textarea id="support_message" name="description" placeholder="Please describe your issue in detail..." required minlength="10"></textarea>
+                        <label for="support_message" style="display: flex; align-items: center; gap: 0.35rem;">
+                            <i class="fas fa-comment-dots" style="font-size: 0.75rem; color: var(--brand);"></i>
+                            Describe Your Issue *
+                        </label>
+                        <textarea id="support_message" name="description" placeholder="Please provide as much detail as possible to help us resolve your issue quickly..." required minlength="10" style="min-height: 120px;"></textarea>
+                        <small style="font-size: 0.7rem; color: var(--slate-400); margin-top: 0.25rem; display: block;">Minimum 10 characters required</small>
                     </div>
                 </form>
             </div>
             
-            <div class="chat-input-area">
-                <button type="submit" form="supportForm" class="chat-send-btn" style="width: 100%; justify-content: center; font-size: 1rem;">
-                    <i class="fas fa-paper-plane" style="margin-right: 0.5rem;"></i> Submit Request
+            <div class="chat-input-area" style="background: white; border-top: 2px solid #e5e7eb;">
+                <button type="submit" form="supportForm" class="chat-send-btn" style="width: 100%; justify-content: center; font-size: 1rem; padding: 1rem; background: linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%); font-weight: 700;">
+                    <i class="fas fa-paper-plane" style="margin-right: 0.5rem;"></i> Submit Support Request
                 </button>
-                <p class="chat-hint">Your request will be forwarded to the IT Department</p>
+                <p class="chat-hint" style="text-align: center; margin-top: 0.75rem;">
+                    <i class="fas fa-shield-alt" style="color: var(--brand); margin-right: 0.25rem;"></i>
+                    Your information is secure and will only be shared with our IT support team
+                </p>
             </div>
         </div>
     </div>
