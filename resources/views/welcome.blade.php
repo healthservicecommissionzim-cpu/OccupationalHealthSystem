@@ -479,9 +479,9 @@
             display: grid;
             grid-template-columns: 1fr;
             gap: 2rem;
-            max-width: 1400px;
+            max-width: 1600px;
             margin: 0 auto;
-            padding: 4rem 4% 4rem;
+            padding: 4rem 2% 4rem;
             position: relative;
             background: linear-gradient(to bottom, #f8fdfb 0%, #ffffff 100%);
             content-visibility: auto;
@@ -531,15 +531,15 @@
         @media (min-width: 769px) {
             .features {
                 grid-template-columns: repeat(4, 1fr);
-                gap: 1.25rem;
+                gap: 1.75rem;
             }
         }
         
-        /* Large Desktop: 4 columns maintained */
+        /* Large Desktop: 4 columns maintained with more spacing */
         @media (min-width: 1440px) {
             .features {
                 grid-template-columns: repeat(4, 1fr);
-                gap: 1.75rem;
+                gap: 2rem;
             }
         }
         
