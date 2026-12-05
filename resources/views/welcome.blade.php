@@ -2540,9 +2540,39 @@
     </style>
 
     @if(session('info'))
+    <div id="infoToast" style="position: fixed; top: 100px; left: 50%; transform: translateX(-50%); z-index: 9999; background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%); color: #047857; padding: 1.25rem 2rem; border-radius: 12px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15); border-left: 4px solid #10b981; max-width: 90%; display: none; animation: slideDown 0.4s ease;">
+        <div style="display: flex; align-items: start; gap: 1rem;">
+            <i class="fas fa-info-circle" style="font-size: 1.5rem; color: #10b981; margin-top: 2px;"></i>
+            <div style="flex: 1;">
+                <h4 style="margin: 0 0 0.5rem 0; font-size: 1rem; font-weight: 700; color: #047857;">Health Service Commission</h4>
+                <p style="margin: 0; font-size: 0.9rem; line-height: 1.5;">{{ session("info") }}</p>
+            </div>
+            <button onclick="document.getElementById('infoToast').style.display='none'" style="background: none; border: none; color: #047857; font-size: 1.25rem; cursor: pointer; padding: 0; margin-left: 0.5rem;">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+    <style>
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+    </style>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            alert('{{ session("info") }}');
+            const toast = document.getElementById('infoToast');
+            toast.style.display = 'block';
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => toast.style.display = 'none', 300);
+            }, 5000);
         });
     </script>
     @endif
