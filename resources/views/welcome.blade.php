@@ -1452,11 +1452,56 @@
             pointer-events: auto;
         }
 
+        /* Tablet responsive (481px - 768px) */
+        @media (min-width: 481px) and (max-width: 768px) {
+            .chat-modal.active {
+                width: 90%;
+                max-width: 600px;
+                height: 80vh;
+                max-height: 700px;
+            }
+            
+            #supportModal .chat-messages {
+                padding: 1.5rem 1.25rem !important;
+            }
+        }
+        
+        /* Mobile responsive */
         @media (max-width: 480px) {
             .chat-modal.active {
                 width: calc(100% - 1rem);
-                height: 500px;
-                max-height: 80vh;
+                height: 85vh;
+                max-height: 650px;
+            }
+            
+            /* Make form single column on mobile */
+            #supportModal form > div[style*="grid-template-columns"] {
+                display: flex !important;
+                flex-direction: column;
+                gap: 0.75rem !important;
+            }
+            
+            #supportModal .chat-messages {
+                padding: 1.25rem 1rem !important;
+                max-height: none !important;
+            }
+            
+            #supportModal .form-group {
+                margin-bottom: 0.75rem !important;
+            }
+            
+            /* Reduce info banner padding on mobile */
+            #supportModal .chat-messages > div:first-child {
+                padding: 1rem !important;
+                margin-bottom: 1rem !important;
+            }
+            
+            #supportModal .chat-messages > div:first-child h4 {
+                font-size: 0.85rem !important;
+            }
+            
+            #supportModal .chat-messages > div:first-child p {
+                font-size: 0.75rem !important;
             }
         }
 
