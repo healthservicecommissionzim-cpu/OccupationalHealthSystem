@@ -1436,7 +1436,8 @@
         }
 
         .chat-modal.active {
-            height: 600px;
+            height: auto;
+            max-height: 90vh;
             border-radius: 16px;
             bottom: auto;
             top: 50%;
@@ -1445,20 +1446,32 @@
             transform: translate(-50%, -50%);
             margin: 0;
             width: calc(100% - 2rem);
-            max-width: 420px;
+            max-width: 500px;
             z-index: 2051;
             opacity: 1;
             visibility: visible;
             pointer-events: auto;
         }
 
+        /* Desktop/Laptop (769px+) */
+        @media (min-width: 769px) {
+            .chat-modal.active {
+                max-width: 520px;
+                max-height: 85vh;
+            }
+            
+            #supportModal .chat-messages {
+                max-height: calc(85vh - 180px) !important;
+                overflow-y: auto !important;
+            }
+        }
+
         /* Tablet responsive (481px - 768px) */
         @media (min-width: 481px) and (max-width: 768px) {
             .chat-modal.active {
-                width: 90%;
-                max-width: 600px;
-                height: 80vh;
-                max-height: 700px;
+                width: 85%;
+                max-width: 500px;
+                max-height: 90vh;
             }
             
             /* Make form single column on tablet */
@@ -1470,6 +1483,8 @@
             
             #supportModal .chat-messages {
                 padding: 1.5rem 1.25rem !important;
+                max-height: calc(90vh - 180px) !important;
+                overflow-y: auto !important;
             }
         }
         
@@ -1477,8 +1492,7 @@
         @media (max-width: 480px) {
             .chat-modal.active {
                 width: calc(100% - 1rem);
-                height: 85vh;
-                max-height: 650px;
+                max-height: 92vh;
             }
             
             /* Make form single column on mobile */
@@ -1489,8 +1503,9 @@
             }
             
             #supportModal .chat-messages {
-                padding: 1.25rem 1rem !important;
-                max-height: none !important;
+                padding: 1rem !important;
+                max-height: calc(92vh - 160px) !important;
+                overflow-y: auto !important;
             }
             
             #supportModal .form-group {
@@ -2121,7 +2136,7 @@
                 </button>
             </div>
             
-            <div class="chat-messages" style="background: #f8fafb; padding: 2rem 1.5rem; overflow-y: auto; max-height: 65vh;">
+            <div class="chat-messages" style="background: #f8fafb; padding: 2rem 1.5rem; overflow-y: auto;">
                 <!-- Welcome Message -->
                 <div style="background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%); padding: 1.25rem; border-radius: 12px; margin-bottom: 1.5rem; border-left: 4px solid var(--brand);">
                     <div style="display: flex; align-items: start; gap: 0.75rem;">
