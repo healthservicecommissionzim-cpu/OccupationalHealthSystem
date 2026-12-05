@@ -474,15 +474,5 @@
         }
     </script>
 
-    <!-- Footer -->
-    <footer style="text-align: center; padding: 2rem 1rem; color: #64748b; font-size: 0.875rem; border-top: 1px solid #e2e8f0; margin-top: 3rem;">
-        <p>&copy; {{ date('Y') }} HSC-OHS. All rights reserved. 
-            <span style="margin: 0 8px;">|</span>
-            <a href="{{ route('privacy-policy') }}" style="color: #3b82f6; text-decoration: none;">Privacy Policy</a>
-            <span style="margin: 0 8px;">|</span>
-            <a href="{{ route('terms') }}" style="color: #3b82f6; text-decoration: none;">Terms of Service</a>
-        </p>
-    </footer>
-
 </body>
 </html>
