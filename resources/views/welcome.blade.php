@@ -591,11 +591,11 @@
         
         .benefit-card-number {
             position: absolute;
-            top: 1.25rem;
-            right: 1.25rem;
-            font-size: 2.5rem;
-            font-weight: 800;
-            color: #e5e7eb;
+            top: 1rem;
+            right: 1rem;
+            font-size: 0.875rem;
+            font-weight: 700;
+            color: #d1d5db;
             line-height: 1;
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
             z-index: 1;
@@ -1990,7 +1990,7 @@
         </div>
         
         <div class="benefit-card">
-            <span class="benefit-card-number">01</span>
+            <h6 class="benefit-card-number">01</h6>
             <div class="benefit-icon">
                 <i class="fas fa-shield-alt"></i>
             </div>
@@ -1999,7 +1999,7 @@
         </div>
         
         <div class="benefit-card">
-            <span class="benefit-card-number">02</span>
+            <h6 class="benefit-card-number">02</h6>
             <div class="benefit-icon">
                 <i class="fas fa-clock"></i>
             </div>
@@ -2008,7 +2008,7 @@
         </div>
         
         <div class="benefit-card">
-            <span class="benefit-card-number">03</span>
+            <h6 class="benefit-card-number">03</h6>
             <div class="benefit-icon">
                 <i class="fas fa-file-medical"></i>
             </div>
@@ -2017,7 +2017,7 @@
         </div>
         
         <div class="benefit-card">
-            <span class="benefit-card-number">04</span>
+            <h6 class="benefit-card-number">04</h6>
             <div class="benefit-icon">
                 <i class="fas fa-chart-line"></i>
             </div>
