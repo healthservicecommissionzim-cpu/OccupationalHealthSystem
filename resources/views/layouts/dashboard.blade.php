@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="description" content="Health Service Commission of Zimbabwe - Occupational Health & Safety Dashboard for incident management and reporting.">
     <title>@yield('page_title') — Health Service Commission</title>
     
     <!-- DNS Prefetch & Preconnect for faster CDN loading -->
@@ -308,7 +309,7 @@
                 <p class="text-[12px] font-bold text-navy leading-tight">Commission of Zimbabwe</p>
             </div>
         </div>
-        <button id="sidebarCloseBtn" class="md:hidden p-2 rounded-lg hover:bg-slate-100 transition-colors" onclick="toggleSidebar()">
+        <button id="sidebarCloseBtn" class="md:hidden p-2 rounded-lg hover:bg-slate-100 transition-colors" onclick="toggleSidebar()" aria-label="Close sidebar">
             <svg class="w-6 h-6" style="color: #334155;" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
             </svg>
@@ -327,7 +328,7 @@
     <!-- Top Nav -->
     <header id="header" class="h-20 bg-white border-b border-border flex items-center justify-between px-6 flex-shrink-0 z-10 shadow-sm">
         <div class="flex items-center gap-4">
-            <button id="sidebarToggle" class="p-2 rounded-lg hover:bg-slate-100 transition-colors" onclick="toggleSidebar()">
+            <button id="sidebarToggle" class="p-2 rounded-lg hover:bg-slate-100 transition-colors" onclick="toggleSidebar()" aria-label="Toggle sidebar navigation">
                 <svg class="w-6 h-6" style="color: #334155;" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
                 </svg>
@@ -438,7 +439,7 @@
         <div class="max-w-[1800px] mx-auto space-y-6">
             @yield('dashboard_content')
             <footer id="footer" class="pt-6 pb-4 text-center border-t border-border mt-2">
-                <p class="text-[12px] text-slate-400 font-medium">© 2026 Health Service Commission of Zimbabwe. All rights reserved.</p>
+                <p class="text-[12px] font-medium" style="color: #59667a;">© 2026 Health Service Commission of Zimbabwe. All rights reserved.</p>
             </footer>
         </div>
     </main>

@@ -219,7 +219,8 @@
                 <i class="fa-solid fa-chart-bar text-brand"></i> INCIDENT TYPES BY
             </h2>
             <!-- View Toggle Dropdown -->
-            <select id="chartViewToggle" class="px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-[12px] font-medium text-slate-700 hover:border-brand focus:border-brand focus:ring-1 focus:ring-brand transition-colors cursor-pointer">
+            <label for="chartViewToggle" class="sr-only">Filter incidents by region</label>
+            <select id="chartViewToggle" class="px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-[12px] font-medium text-slate-700 hover:border-brand focus:border-brand focus:ring-1 focus:ring-brand transition-colors cursor-pointer" aria-label="Select geographic view">
                 <option value="province">PROVINCE</option>
                 <option value="district">DISTRICT</option>
             </select>
