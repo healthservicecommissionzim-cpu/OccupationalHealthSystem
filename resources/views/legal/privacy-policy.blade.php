@@ -35,6 +35,31 @@
         .prose-hsc li { line-height: 1.65; }
         a:focus-visible, summary:focus-visible { outline: 2px solid #0f5b45; outline-offset: 3px; border-radius: 2px; }
         @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+        
+        /* Watermark logo */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 400px;
+            height: 400px;
+            background-image: url('{{ asset("images/hsc-logo.png") }}');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            opacity: 0.03;
+            z-index: 0;
+            pointer-events: none;
+        }
+        
+        @media (max-width: 768px) {
+            body::before {
+                width: 250px;
+                height: 250px;
+            }
+        }
     </style>
 </head>
 <body class="bg-paper font-sans text-ink antialiased">
@@ -42,7 +67,15 @@
     <div class="border-b border-line bg-white">
         <div class="mx-auto max-w-6xl px-5 py-12 lg:px-8 lg:py-16">
             <div class="h-1 w-14 bg-gold"></div>
-            <h1 class="mt-6 font-serif text-4xl font-semibold tracking-tight sm:text-5xl">Privacy Policy</h1>
+            <div class="mt-6 flex items-start justify-between gap-4">
+                <h1 class="font-serif text-4xl font-semibold tracking-tight sm:text-5xl">Privacy Policy</h1>
+                <a href="{{ route('welcome') }}" class="inline-flex items-center gap-2 rounded-lg bg-hsc px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-hsc-dark hover:shadow-md focus:outline-none focus:ring-2 focus:ring-hsc focus:ring-offset-2">
+                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                    </svg>
+                    Home
+                </a>
+            </div>
             <p class="mt-4 max-w-2xl text-lg text-muted">
                 How the Health Services Commission collects, uses, shares and protects your information in the Occupational Health System.
             </p>
@@ -185,23 +218,11 @@
 
                 <section id="data-retention">
                     <h2 class="mb-3 font-serif text-2xl font-semibold">7. Data retention</h2>
-                    <p class="mb-5">
+                    <p>
                         We retain your personal information for as long as necessary to fulfill the purposes outlined
-                        in this policy and to comply with legal requirements:
+                        in this policy and to comply with legal requirements, including labor regulations and occupational
+                        health tracking obligations.
                     </p>
-                    <div class="overflow-x-auto rounded border border-line bg-white">
-                        <table class="w-full min-w-[30rem] text-left text-[15px]">
-                            <thead class="bg-paper text-sm text-muted">
-                                <tr><th class="px-4 py-3 font-semibold">Record</th><th class="px-4 py-3 font-semibold">How long we keep it</th></tr>
-                            </thead>
-                            <tbody class="divide-y divide-line">
-                                <tr><td class="px-4 py-3 font-medium">Incident records</td><td class="px-4 py-3">7 years after case closure (per labor regulations)</td></tr>
-                                <tr><td class="px-4 py-3 font-medium">Medical records</td><td class="px-4 py-3">Permanently, for occupational health tracking</td></tr>
-                                <tr><td class="px-4 py-3 font-medium">System logs</td><td class="px-4 py-3">2 years, for security and audit purposes</td></tr>
-                                <tr><td class="px-4 py-3 font-medium">User accounts</td><td class="px-4 py-3">While employment is active; archived upon termination</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
                 </section>
 
                 <section id="your-rights">
@@ -257,20 +278,8 @@
                     </p>
                 </section>
 
-                <section id="contact">
-                    <h2 class="mb-3 font-serif text-2xl font-semibold">13. Contact information</h2>
-                    <p class="mb-4">For questions or concerns about this Privacy Policy, please contact:</p>
-                    <address class="rounded border border-line bg-white p-5 not-italic leading-relaxed">
-                        <p class="font-semibold">Health Services Commission</p>
-                        <p class="text-muted">Data Protection Officer</p>
-                        <p class="mt-3">Email: <a href="mailto:dpo@hsc.org.zw" class="font-medium text-hsc underline hover:text-hsc-dark">dpo@hsc.org.zw</a></p>
-                        <p>Phone: +263 4 XXX XXX</p>
-                        <p>Address: HSC Headquarters, Harare, Zimbabwe</p>
-                    </address>
-                </section>
-
                 <section id="governing-law">
-                    <h2 class="mb-3 font-serif text-2xl font-semibold">14. Governing law</h2>
+                    <h2 class="mb-3 font-serif text-2xl font-semibold">13. Governing law</h2>
                     <p class="mb-3">This Privacy Policy is governed by the laws of Zimbabwe, including but not limited to:</p>
                     <ul class="list-disc space-y-1.5 pl-5 text-[15px] marker:text-gold">
                         <li>Data Protection Act (Zimbabwe)</li>
@@ -280,8 +289,7 @@
                 </section>
             </div>
 
-            <div class="mt-4 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6 text-sm font-medium">
-                <a href="{{ route('welcome') }}" class="text-hsc hover:text-hsc-dark hover:underline">&larr; Back to home</a>
+            <div class="mt-4 flex flex-wrap items-center justify-end gap-4 border-t border-line pt-6 text-sm font-medium">
                 <a href="{{ route('terms') }}" class="text-hsc hover:text-hsc-dark hover:underline">Read the Terms of Service &rarr;</a>
             </div>
         </main>

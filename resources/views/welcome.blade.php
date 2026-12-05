@@ -16,24 +16,46 @@
     <link rel="dns-prefetch" href="https://fonts.googleapis.com">
     <link rel="dns-prefetch" href="https://fonts.gstatic.com">
     <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <link rel="dns-prefetch" href="https://cdn.botpress.cloud">
+    <link rel="dns-prefetch" href="https://files.bpcontent.cloud">
     
     <!-- Preconnect for critical resources -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     
-    <!-- Optimized font loading -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <!-- Optimized font loading with media trick -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'; this.onload=null;">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet"></noscript>
     
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
     
     <!-- Preload critical assets -->
     <link rel="preload" href="{{ asset('images/hsc-logo.png') }}" as="image">
+    <link rel="preload" href="{{ asset('images/hero image.jpg') }}" as="image" fetchpriority="high">
     
-    <!-- Botpress Chatbot Script -->
-    <script src="https://cdn.botpress.cloud/webchat/v5.0/inject.js"></script>
-    <script src="https://files.bpcontent.cloud/2026/10/21/16/20261021161004-5GQMAHNX.js" defer></script>
+    <!-- Critical CSS will be inlined below, rest loaded async -->
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Plq7G5tGm0rU+1SPhVotteLpBERwTkw==" crossorigin="anonymous"></noscript>
+    
+    <!-- Botpress Chatbot Script - Lazy loaded after page load -->
+    <script>
+        // Defer Botpress loading until after page is fully loaded
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                var script1 = document.createElement('script');
+                script1.src = 'https://cdn.botpress.cloud/webchat/v5.0/inject.js';
+                script1.async = true;
+                document.body.appendChild(script1);
+                
+                script1.onload = function() {
+                    var script2 = document.createElement('script');
+                    script2.src = 'https://files.bpcontent.cloud/2026/10/21/16/20261021161004-5GQMAHNX.js';
+                    script2.async = true;
+                    document.body.appendChild(script2);
+                };
+            }, 2000); // Load 2 seconds after page load
+        });
+    </script>
     
     @vite(['resources/css/app.css'])
     <style>
@@ -53,6 +75,19 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+        }
+        
+        /* Screen reader only utility */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
         }
         
         html {
@@ -88,6 +123,7 @@
             background-size: 50px 50px, 80px 80px;
             z-index: -1;
             pointer-events: none;
+            will-change: transform;
         }
         
         body::after {
@@ -97,19 +133,9 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background-image: 
-                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><defs><filter id="blur"><feGaussianBlur in="SourceGraphic" stdDeviation="2"/></filter></defs><path d="M0,200 Q300,100 600,150 T1200,200 L1200,0 L0,0 Z" fill="%23d1fae5" opacity="0.3" filter="url(%23blur)"/><path d="M0,400 Q300,300 600,350 T1200,400 L1200,800 L0,800 Z" fill="%2310b981" opacity="0.08"/><circle cx="100" cy="150" r="80" fill="%23059669" opacity="0.05"/><circle cx="1100" cy="650" r="120" fill="%23047857" opacity="0.06"/></svg>');
-            background-repeat: repeat;
-            background-size: 1200px 800px;
-            background-position: 0 0;
+            background-color: transparent;
             z-index: -1;
             pointer-events: none;
-            animation: float 20s ease-in-out infinite;
-        }
-        
-        @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-10px); }
         }
         
         /* Emergency Banner */
@@ -134,21 +160,22 @@
         
         /* Header should stay visible when menu is open on mobile */
         header {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(12px);
-            padding: 1rem 2%;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(16px);
+            padding: 0.75rem 2%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 1px solid rgba(0,0,0,0.05);
+            border-bottom: 1px solid rgba(16, 185, 129, 0.1);
             position: sticky;
             top: 0;
             z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
         }
 
         @media (min-width: 768px) {
             header {
-                padding: 1rem 4%;
+                padding: 0.75rem 4%;
             }
         }
         
@@ -166,16 +193,16 @@
         }
         
         .logo img {
-            height: 55px;
+            height: 45px;
             width: auto;
-            max-height: 55px;
+            max-height: 45px;
             object-fit: contain;
             flex-shrink: 0;
         }
 
         @media (min-width: 768px) {
             .logo img {
-                height: 55px;
+                height: 48px;
             }
             
             .logo {
@@ -185,23 +212,35 @@
         
         .logo-text {
             font-weight: 800;
-            font-size: 1rem;
+            font-size: 0.95rem;
             color: var(--brand);
             letter-spacing: -0.02em;
         }
         
         nav {
             display: flex;
-            gap: 2rem;
+            gap: 1.75rem;
             align-items: center;
         }
         
         nav a {
             text-decoration: none !important;
             color: var(--slate);
-            font-weight: 500;
-            font-size: 0.9rem;
-            transition: color 0.3s;
+            font-weight: 600;
+            font-size: 0.875rem;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #10b981, #059669);
+            transition: width 0.3s ease;
         }
         
         nav a:hover {
@@ -209,19 +248,23 @@
             text-decoration: none !important;
         }
         
+        nav a:hover::after {
+            width: 100%;
+        }
+        
         .nav-buttons {
             display: flex;
-            gap: 0.75rem;
+            gap: 0.5rem;
             align-items: center;
         }
         
         .btn {
-            padding: 0.6rem 1.5rem;
-            border-radius: 8px;
+            padding: 0.5rem 1.25rem;
+            border-radius: 10px;
             font-weight: 700;
             text-decoration: none !important;
             transition: all 0.3s;
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             border: none;
             cursor: pointer;
             display: inline-flex;
@@ -242,220 +285,216 @@
         }
         
         .btn-primary {
-            background: var(--brand);
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
             color: white;
-            box-shadow: 0 4px 12px rgba(29, 69, 51, 0.2);
+            box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
         }
         
         .btn-primary:hover {
-            background: var(--brand-dark);
-            color: white !important;
             transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(29, 69, 51, 0.3);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+            color: white !important;
             text-decoration: none !important;
         }
         
-        /* Hero Section */
+        /* Hero Section - Modern Redesign with optimized background */
         .hero {
-            background: linear-gradient(135deg, rgba(240, 253, 244, 0.65) 0%, rgba(255, 255, 255, 0.65) 100%), url('{{ asset("images/hero image.jpg") }}');
+            background-color: #1a1a1a;
+            background-image: 
+                linear-gradient(135deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.5) 100%), 
+                url('{{ asset("images/hero image.jpg") }}');
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
-            padding: 4rem 4% 3rem;
+            padding: 6rem 4% 5rem;
             text-align: center;
             position: relative;
             overflow: hidden;
+            color: white;
+            content-visibility: auto;
         }
 
-        /* Mobile hero - adjust for better mobile display */
+        /* Remove heavy animations */
+        .hero::before {
+            display: none;
+        }
+
+        /* Mobile hero */
         @media (max-width: 500px) {
             .hero {
-                background: linear-gradient(135deg, rgba(240, 253, 244, 0.70) 0%, rgba(255, 255, 255, 0.70) 100%), url('{{ asset("images/hero image.jpg") }}');
-                background-size: cover;
-                background-position: center;
-                background-attachment: fixed;
-                padding: 3rem 2% 2.5rem;
-                min-height: 500px;
-                display: flex;
-                flex-direction: column;
-                justify-content: center;
-                align-items: center;
+                padding: 4rem 4% 3.5rem;
+                min-height: 550px;
             }
-        }
-
-        /* Remove the SVG background decorations */
-        .hero::before {
-            display: none;
-        }
-
-        /* Remove decorative white circles */
-        .hero::after {
-            display: none;
-        }
-
-        .hero .circle-1,
-        .hero .circle-2,
-        .hero .circle-3,
-        .hero .circle-4 {
-            display: none;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-image: 
-                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600"><defs><linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:%23d1fae5;stop-opacity:0.4"/><stop offset="100%" style="stop-color:%2310b981;stop-opacity:0.2"/></linearGradient></defs><path d="M-100,100 Q250,50 500,100 T1100,100 L1100,-50 L-100,-50 Z" fill="url(%23grad1)"/><circle cx="150" cy="200" r="60" fill="%23059669" opacity="0.08"/><circle cx="850" cy="300" r="100" fill="%2310b981" opacity="0.06"/><path d="M300,500 L320,550 L340,500 Z" fill="%23047857" opacity="0.1"/><path d="M700,520 L730,570 L760,520 Z" fill="%23047857" opacity="0.08"/></svg>'),
-                radial-gradient(circle at 20% 30%, rgba(29, 69, 51, 0.03) 0%, transparent 50%),
-                radial-gradient(circle at 80% 70%, rgba(29, 69, 51, 0.03) 0%, transparent 50%);
-            background-size: 1000px 600px, auto, auto;
-            background-position: 0 0, 0 0, 0 0;
-            background-repeat: repeat, no-repeat, no-repeat;
-            z-index: 0;
-            animation: slideInBg 15s ease-in-out infinite;
-        }
-
-        /* Hide SVG background on mobile */
-        @media (max-width: 500px) {
-            .hero::before {
-                display: none;
-            }
-        }
-
-        /* Decorative white circles */
-        .hero::after {
-            content: '';
-            position: absolute;
-            top: -50px;
-            right: -50px;
-            width: 300px;
-            height: 300px;
-            background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0.4) 50%, transparent 100%);
-            border-radius: 50%;
-            z-index: 0;
-            animation: float 8s ease-in-out infinite;
-        }
-
-        .hero .circle-1 {
-            position: absolute;
-            width: 200px;
-            height: 200px;
-            background: radial-gradient(circle, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.3) 60%, transparent 100%);
-            border-radius: 50%;
-            bottom: -30px;
-            left: 5%;
-            z-index: 0;
-            animation: float 10s ease-in-out infinite reverse;
-        }
-
-        .hero .circle-2 {
-            position: absolute;
-            width: 150px;
-            height: 150px;
-            background: radial-gradient(circle, rgba(255,255,255,0.7) 0%, rgba(255,255,255,0.2) 60%, transparent 100%);
-            border-radius: 50%;
-            top: 10%;
-            left: 15%;
-            z-index: 0;
-            animation: float 12s ease-in-out infinite;
-        }
-
-        .hero .circle-3 {
-            position: absolute;
-            width: 180px;
-            height: 180px;
-            background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0.25) 60%, transparent 100%);
-            border-radius: 50%;
-            top: 5%;
-            right: 10%;
-            z-index: 0;
-            animation: float 14s ease-in-out infinite reverse;
-        }
-
-        .hero .circle-4 {
-            position: absolute;
-            width: 120px;
-            height: 120px;
-            background: radial-gradient(circle, rgba(255,255,255,0.75) 0%, rgba(255,255,255,0.15) 60%, transparent 100%);
-            border-radius: 50%;
-            bottom: 15%;
-            right: 8%;
-            z-index: 0;
-            animation: float 9s ease-in-out infinite;
-        }
-
-        /* Hide decorative circles on mobile */
-        @media (max-width: 500px) {
-            .hero::after,
-            .hero .circle-1,
-            .hero .circle-2,
-            .hero .circle-3,
-            .hero .circle-4 {
-                display: none;
-            }
-        }
-        
-        @keyframes slideInBg {
-            0%, 100% { background-position: 0 0, 0 0, 0 0; }
-            50% { background-position: -30px 0, 0 0, 0 0; }
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0px) scale(1); }
-            50% { transform: translateY(-20px) scale(1.05); }
         }
         
         .hero-badge {
+            position: relative;
+            z-index: 2;
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
-            background: var(--brand-light);
-            color: var(--brand);
-            padding: 0.4rem 1rem;
-            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 0.5rem 1.25rem;
+            border-radius: 50px;
             font-size: 0.75rem;
-            font-weight: 600;
-            margin-bottom: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            color: white;
             text-transform: uppercase;
-            letter-spacing: 0.05em;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            margin-top: 2rem;
+            margin-bottom: 0;
+            opacity: 0;
+            animation: fadeIn 0.6s ease-out 0.8s forwards;
+        }
+        
+        .hero-subtitle-heading {
+            position: relative;
+            z-index: 2;
+            font-weight: 800;
+            font-size: 0.875rem;
+            color: white;
+            letter-spacing: 0.1em;
+            margin-bottom: 1.5rem;
+            margin-top: 0;
+            text-transform: uppercase;
+            opacity: 0;
+            animation: fadeIn 0.6s ease-out 0.1s forwards;
+        }
+        
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
         }
         
         .hero h1 {
+            position: relative;
+            z-index: 2;
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            font-size: clamp(1.5rem, 5vw, 3.5rem);
-            font-weight: 800;
-            color: var(--dark);
-            margin-bottom: 1rem;
-            line-height: 1.2;
-            letter-spacing: -0.02em;
-        }
-        
-        .hero h1 span {
-            color: var(--brand);
+            font-size: clamp(2rem, 6vw, 4rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.03em;
+            color: white;
+            text-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            animation: fadeIn 0.6s ease-out 0.2s forwards;
         }
         
         .hero p {
+            position: relative;
+            z-index: 2;
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            font-size: 1.1rem;
-            color: var(--slate);
+            font-size: 1.15rem;
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.95);
             max-width: 700px;
-            margin: 0 auto 2rem;
-            line-height: 1.6;
+            margin: 0 auto 2.5rem;
+            font-weight: 400;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            animation: fadeIn 0.6s ease-out 0.4s forwards;
         }
         
-        /* Feature Cards - Responsive Grid */
+        /* Hero Action Buttons */
+        .hero-actions {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            opacity: 0;
+            animation: fadeIn 0.6s ease-out 0.6s forwards;
+        }
+        
+        .btn-hero-secondary {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white !important;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+            border: none;
+            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.4);
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none !important;
+        }
+        
+        .btn-hero-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px rgba(16, 185, 129, 0.5);
+            color: white !important;
+            text-decoration: none !important;
+        }
+        
+        @media (max-width: 500px) {
+            .hero-actions {
+                flex-direction: column;
+                width: 100%;
+                gap: 0.75rem;
+                align-items: center;
+            }
+            
+            .btn-hero-secondary {
+                width: 85%;
+                max-width: 280px;
+                justify-content: center;
+                padding: 0.875rem 1.5rem;
+                font-size: 0.95rem;
+            }
+        }
+        
+        /* Benefits Section */
         .features {
             display: grid;
             grid-template-columns: 1fr;
             gap: 2rem;
-            max-width: 1200px;
+            max-width: 1400px;
             margin: 0 auto;
-            padding: 3rem 4% 4rem;
+            padding: 4rem 4% 4rem;
             position: relative;
-            background: linear-gradient(to bottom, #ffffff 0%, #f0fdf4 100%);
+            background: linear-gradient(to bottom, #f8fdfb 0%, #ffffff 100%);
+            content-visibility: auto;
+        }
+        
+        .benefits-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            grid-column: 1 / -1;
+        }
+        
+        .benefits-header h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--brand);
+            margin-bottom: 1rem;
+        }
+        
+        .benefits-header p {
+            font-size: 1.1rem;
+            color: var(--slate);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        @media (max-width: 500px) {
+            .benefits-header h2 {
+                font-size: 1.75rem;
+            }
+            
+            .benefits-header p {
+                font-size: 0.95rem;
+            }
         }
         
         /* Tablet: 2 columns */
@@ -463,233 +502,136 @@
             .features {
                 grid-template-columns: repeat(2, 1fr);
                 gap: 1.5rem;
-                padding: 1rem 3% 1rem !important;
+                padding: 3rem 4% 3rem;
+                max-width: 100%;
             }
         }
         
-        /* Desktop: 3 columns */
+        /* Desktop: 4 columns in single row */
         @media (min-width: 769px) {
             .features {
-                grid-template-columns: repeat(3, 1fr);
-                gap: 1.5rem;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 1.25rem;
             }
         }
         
-        /* Large Desktop: 3-4 columns maintained */
+        /* Large Desktop: 4 columns maintained */
         @media (min-width: 1440px) {
             .features {
-                grid-template-columns: repeat(3, 1fr);
-                gap: 2rem;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 1.75rem;
             }
         }
-
-        /* Mobile: Enhanced background styling */
+        
+        /* Mobile: 1 column stacked */
         @media (max-width: 500px) {
             .features {
                 background: #ffffff;
-                padding: 2.5rem 2%;
+                padding: 3rem 4% 2.5rem;
                 gap: 1.5rem;
                 position: relative;
+                max-width: 100%;
+                margin-top: 2rem;
             }
             
-            .features::before {
-                display: block;
-                background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 60"><defs><linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:%231D4533;stop-opacity:0.05"/><stop offset="50%" style="stop-color:%231D4533;stop-opacity:0.08"/><stop offset="100%" style="stop-color:%231D4533;stop-opacity:0.03"/></linearGradient></defs><path d="M0,30 Q125,10 250,30 T500,30 L500,60 L0,60" fill="url(%23grad)"/></svg>');
-                background-size: 500px 60px;
-                background-repeat: repeat-x;
-                top: -30px;
-                height: 60px;
+            .benefits-header {
+                padding: 0 5%;
+                margin-bottom: 2rem;
+            }
+            
+            .benefits-header p {
+                font-size: 0.9rem;
+                padding: 0;
+                line-height: 1.6;
+            }
+            
+            .benefit-card {
+                padding: 1.75rem 1.25rem;
             }
         }
         
-        .features::before {
-            content: '';
-            position: absolute;
-            top: -50px;
-            left: 0;
-            right: 0;
-            height: 100px;
-            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100"><defs><linearGradient id="wave" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:%23d1fae5;stop-opacity:0.6"/><stop offset="50%" style="stop-color:%2310b981;stop-opacity:0.4"/><stop offset="100%" style="stop-color:%23d1fae5;stop-opacity:0.6"/></linearGradient></defs><path d="M0,50 Q250,30 500,50 T1000,50 L1000,100 L0,100 Z" fill="url(%23wave)"/></svg>');
-            background-repeat: repeat-x;
-            background-size: 1000px 100px;
-            z-index: 0;
-            pointer-events: none;
-        }
-        
-        .features > * {
-            position: relative;
-            z-index: 1;
-        }
-        
-        .feature-card {
+        .benefit-card {
             background: white;
-            border-radius: 16px;
-            padding: 2rem;
-            box-shadow: 0 8px 32px rgba(29, 69, 51, 0.12), 0 2px 8px rgba(29, 69, 51, 0.08);
-            transition: all 0.3s;
+            border-radius: 20px;
+            padding: 2rem 1.5rem;
+            box-shadow: 0 4px 24px rgba(29, 69, 51, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
             text-decoration: none !important;
             color: inherit;
             display: flex;
             flex-direction: column;
-            gap: 1rem;
+            align-items: center;
+            text-align: center;
+            gap: 0.75rem;
             position: relative;
-            border: none;
+            border: 1px solid rgba(29, 69, 51, 0.08);
+            overflow: hidden;
+            will-change: transform;
         }
         
-        .feature-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 16px 48px rgba(29, 69, 51, 0.16), 0 4px 12px rgba(29, 69, 51, 0.12);
-            text-decoration: none !important;
-        }
-        
-        .feature-card h3,
-        .feature-card p {
-            text-decoration: none !important;
-        }
-        
-        .feature-number {
+        .benefit-card::before {
+            content: '';
             position: absolute;
-            top: 1rem;
-            right: 1rem;
-            font-size: 2rem;
-            font-weight: 800;
-            color: #e5e7eb;
-            line-height: 1;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #10b981, #059669);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
         }
         
-        .feature-icon {
+        .benefit-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .benefit-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 32px rgba(29, 69, 51, 0.12);
+        }
+        
+        .benefit-card h3,
+        .benefit-card p {
+            text-decoration: none !important;
+        }
+        
+        .benefit-icon {
             width: 60px;
             height: 60px;
-            border-radius: 12px;
+            border-radius: 16px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.8rem;
-            background: linear-gradient(135deg, var(--brand-light) 0%, #e8f5e9 100%);
+            font-size: 2rem;
+            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
             color: var(--brand);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.15);
+            transition: transform 0.3s ease;
         }
         
-        .feature-card h3 {
-            font-size: 1.3rem;
+        .benefit-card:hover .benefit-icon {
+            transform: scale(1.05);
+        }
+        
+        .benefit-card h3 {
+            font-size: 1.1rem;
             font-weight: 700;
             margin: 0;
             color: var(--dark);
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
         }
         
-        .feature-card p {
-            font-size: 0.9rem;
-            line-height: 1.6;
-            opacity: 0.8;
+        .benefit-card p {
+            font-size: 0.8rem;
+            line-height: 1.5;
+            opacity: 1;
             margin: 0;
-            color: var(--slate);
+            color: #475569;
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
         }
         
-        /* Tooltip Styles */
-        .feature-card {
-            position: relative;
-        }
         
-        .feature-card::after {
-            content: attr(data-tooltip);
-            position: absolute;
-            bottom: 110%;
-            left: 50%;
-            transform: translateX(-50%) scale(0.9);
-            background: var(--brand);
-            color: white;
-            padding: 0.75rem 1rem;
-            border-radius: 8px;
-            font-size: 0.85rem;
-            font-weight: 500;
-            white-space: normal;
-            width: 220px;
-            text-align: center;
-            line-height: 1.4;
-            opacity: 0;
-            visibility: hidden;
-            transition: all 0.3s ease;
-            z-index: 10;
-            pointer-events: none;
-            box-shadow: 0 4px 12px rgba(29, 69, 51, 0.2);
-        }
-        
-        .feature-card::before {
-            content: '';
-            position: absolute;
-            bottom: 105%;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 0;
-            height: 0;
-            border-left: 6px solid transparent;
-            border-right: 6px solid transparent;
-            border-top: 6px solid var(--brand);
-            opacity: 0;
-            visibility: hidden;
-            transition: all 0.3s ease;
-            z-index: 10;
-            pointer-events: none;
-        }
-        
-        .feature-card:hover::after {
-            opacity: 1;
-            visibility: visible;
-            transform: translateX(-50%) scale(1);
-        }
-        
-        .feature-card:hover::before {
-            opacity: 1;
-            visibility: visible;
-        }
-        
-        @media (max-width: 768px) {
-            .feature-card::after {
-                width: 180px;
-                font-size: 0.8rem;
-                padding: 0.6rem 0.8rem;
-            }
-        }
-        
-        /* Ticker */
-        .ticker {
-            background: white;
-            padding: 1.5rem 4%;
-            overflow: hidden;
-            border-top: 1px solid #e2e8f0;
-            border-bottom: 1px solid #e2e8f0;
-            margin: 3rem 0;
-        }
-        
-        /* Tablet: Reduce ticker margins */
-        @media (min-width: 501px) and (max-width: 768px) {
-            .ticker {
-                margin: 1rem 0 !important;
-                padding: 0.75rem 3% !important;
-            }
-        }
-        
-        .ticker-content {
-            display: flex;
-            gap: 3rem;
-            animation: scroll 30s linear infinite;
-        }
-        
-        .ticker-item {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            white-space: nowrap;
-            font-size: 0.85rem;
-            color: var(--slate);
-            font-weight: 500;
-        }
-        
-        @keyframes scroll {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-        }
         
         /* Services Section */
         .services {
@@ -697,32 +639,7 @@
             max-width: 1200px;
             margin: 0 auto;
             position: relative;
-        }
-        
-        .services::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            right: 0;
-            width: 300px;
-            height: 300px;
-            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><circle cx="100" cy="100" r="80" fill="%2310b981" opacity="0.05"/><circle cx="100" cy="100" r="60" fill="%23059669" opacity="0.08"/><path d="M100,40 L130,110 L100,140 L70,110 Z" fill="%23047857" opacity="0.1"/></svg>');
-            background-repeat: no-repeat;
-            z-index: 0;
-            pointer-events: none;
-        }
-        
-        .services::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 250px;
-            height: 250px;
-            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><path d="M20,180 Q60,150 100,180 T180,180" fill="none" stroke="%2310b981" stroke-width="3" opacity="0.1"/><circle cx="40" cy="160" r="15" fill="%23059669" opacity="0.08"/><circle cx="160" cy="170" r="20" fill="%23047857" opacity="0.06"/></svg>');
-            background-repeat: no-repeat;
-            z-index: 0;
-            pointer-events: none;
+            content-visibility: auto;
         }
         
         .services-grid {
@@ -859,17 +776,17 @@
         @media (max-width: 980px) {
             .footer-grid {
                 grid-template-columns: 1fr 1fr;
-                gap: 1.25rem;
+                gap: 1.5rem;
             }
         }
         
         @media (max-width: 600px) {
             .footer-grid {
                 grid-template-columns: 1fr;
-                gap: 1rem;
+                gap: 1.25rem;
             }
             footer {
-                padding: 1.25rem 4%;
+                padding: 1.5rem 4%;
             }
         }
         
@@ -948,6 +865,38 @@
             font-size: 0.8125rem;
             color: var(--footer-mute);
             margin: 0;
+        }
+        
+        .footer-secure-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 1rem 0;
+            margin: 1rem 0 0.5rem;
+            border-top: 1px solid var(--footer-line);
+            border-bottom: 1px solid var(--footer-line);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            color: #22c55e;
+            text-transform: uppercase;
+        }
+        
+        .footer-secure-badge i {
+            font-size: 1rem;
+            color: #22c55e;
+        }
+        
+        @media (max-width: 600px) {
+            .footer-secure-badge {
+                font-size: 0.7rem;
+                padding: 0.75rem 0;
+            }
+            
+            .footer-secure-badge i {
+                font-size: 0.9rem;
+            }
         }
         
         /* Mobile Menu */
@@ -1151,7 +1100,7 @@
             font-size: 1.1rem;
         }
         
-        /* Floating Chat Widget */
+        /* Floating Chat Widget - Reduced animation complexity */
         .floating-chat-btn {
             position: fixed;
             bottom: 2rem;
@@ -1169,26 +1118,13 @@
             align-items: center;
             justify-content: center;
             z-index: 998;
-            transition: all 0.5s ease;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
             padding-top: 0.5rem;
-            animation: breathe 2.5s ease-in-out infinite;
-        }
-        
-        @keyframes breathe {
-            0%, 100% {
-                box-shadow: 0 4px 20px rgba(29, 69, 51, 0.3), 0 0 0 0 rgba(29, 69, 51, 0.3);
-                transform: scale(1);
-            }
-            50% {
-                box-shadow: 0 4px 20px rgba(29, 69, 51, 0.3), 0 0 0 12px rgba(29, 69, 51, 0);
-                transform: scale(1.03);
-            }
         }
         
         .floating-chat-btn:hover {
             transform: scale(1.1);
             box-shadow: 0 8px 30px rgba(29, 69, 51, 0.4);
-            animation: none;
         }
         
         .floating-chat-btn:active {
@@ -1400,7 +1336,7 @@
             line-height: 1.6;
         }
 
-        /* Chat Modal Backdrop */
+        /* Chat Modal Backdrop - Simplified animations */
         .chat-modal-backdrop {
             position: fixed;
             top: 0;
@@ -1410,47 +1346,15 @@
             background: linear-gradient(135deg, #f0fdf4 0%, #e0f2fe 50%, #fef3c7 100%);
             opacity: 0;
             visibility: hidden;
-            transition: all 0.3s ease;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
             z-index: 2040;
             pointer-events: none;
-            overflow: hidden;
-        }
-
-        .chat-modal-backdrop::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            right: -10%;
-            width: 600px;
-            height: 600px;
-            background: radial-gradient(circle, rgba(29, 69, 51, 0.08) 0%, transparent 70%);
-            border-radius: 50%;
-            animation: float 6s ease-in-out infinite;
-        }
-
-        .chat-modal-backdrop::after {
-            content: '';
-            position: absolute;
-            bottom: -20%;
-            left: -5%;
-            width: 500px;
-            height: 500px;
-            background: radial-gradient(circle, rgba(16, 185, 129, 0.06) 0%, transparent 70%);
-            border-radius: 50%;
-            animation: float 8s ease-in-out infinite reverse;
         }
 
         .chat-modal-backdrop.active {
             opacity: 1;
             visibility: visible;
             pointer-events: auto;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0px) translateX(0px); }
-            25% { transform: translateY(-20px) translateX(10px); }
-            50% { transform: translateY(-40px) translateX(0px); }
-            75% { transform: translateY(-20px) translateX(-10px); }
         }
 
         /* Interactive Chat Modal */
@@ -1828,26 +1732,28 @@
         /* Mobile: 320px-500px */
         @media (max-width: 500px) {
             .hero {
-                padding: 1.5rem 2%;
+                padding: 1.5rem 4%;
             }
             
             .hero h1 {
                 font-size: 1.5rem;
-                color: var(--brand);
-                text-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+                color: white;
+                text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
                 position: relative;
                 z-index: 2;
             }
             
             .hero h1 span {
-                color: var(--brand);
-                text-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+                background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
             }
             
             .hero p {
                 font-size: 0.95rem;
-                color: var(--dark);
-                text-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+                color: rgba(255, 255, 255, 0.95);
+                text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
                 position: relative;
                 z-index: 2;
             }
@@ -1857,6 +1763,36 @@
                 padding: 0.3rem 0.8rem;
                 position: relative;
                 z-index: 2;
+                margin-top: 1.5rem;
+            }
+            
+            .hero-subtitle-heading {
+                font-size: 0.75rem;
+            }
+        }
+        
+        /* Tablet: 501px-768px */
+        @media (min-width: 501px) and (max-width: 768px) {
+            .hero {
+                padding: 3rem 4%;
+            }
+            
+            .hero h1 {
+                font-size: 2.25rem;
+            }
+            
+            .hero p {
+                font-size: 1.05rem;
+            }
+            
+            .hero-actions {
+                flex-wrap: wrap;
+                gap: 0.75rem;
+            }
+            
+            .btn-hero-secondary {
+                flex: 1 1 calc(50% - 0.375rem);
+                min-width: 200px;
             }
         }
         
@@ -1941,14 +1877,14 @@
     <!-- Header -->
     <header>
         <div class="logo">
-            <img src="{{ asset('images/hsc-logo.png') }}" alt="HSC Logo" fetchpriority="high">
+            <img src="{{ asset('images/hsc-logo.png') }}" alt="HSC Logo" fetchpriority="high" width="48" height="48">
             <a href="https://hsc.org.zw/" target="_blank" rel="noopener noreferrer" class="logo-text" style="text-decoration: none; color: inherit;">HEALTH SERVICE COMMISSION</a>
         </div>
         
         <nav>
             <a href="{{ route('resources') }}">Resources</a>
             <a href="{{ route('safety_protocols') }}">Safety Protocols</a>
-            <a href="javascript:void(0);" onclick="openSupportModal()">Help Desk</a>
+            <a href="#support" onclick="openSupportModal(); return false;">Help Desk</a>
         </nav>
         
         <div class="nav-buttons">
@@ -1956,7 +1892,7 @@
             <a href="{{ route('register') }}" class="btn btn-primary">Register</a>
         </div>
         
-        <button class="menu-toggle" onclick="toggleMobileMenu()">
+        <button class="menu-toggle" onclick="toggleMobileMenu()" aria-label="Open Navigation Menu">
             <div class="hamburger-icon">
                 <div class="hamburger-line"></div>
                 <div class="hamburger-line"></div>
@@ -1972,7 +1908,7 @@
     <div class="mobile-menu">
         <div class="mobile-menu-header">
             <span style="font-weight: 700; color: var(--brand); font-size: 1.2rem;">Menu</span>
-            <button class="mobile-menu-close" onclick="toggleMobileMenu()">
+            <button class="mobile-menu-close" onclick="toggleMobileMenu()" aria-label="Close menu">
                 <i class="fas fa-times"></i>
             </button>
         </div>
@@ -1980,7 +1916,7 @@
             <a href="{{ route('welcome') }}">Home</a>
             <a href="{{ route('resources') }}">Resources</a>
             <a href="{{ route('safety_protocols') }}">Safety Protocols</a>
-            <a href="javascript:void(0);" onclick="openSupportModal(); toggleMobileMenu();">Help Desk</a>
+            <a href="#support" onclick="openSupportModal(); toggleMobileMenu(); return false;">Help Desk</a>
         </nav>
         <div class="mobile-menu-buttons">
             <a href="{{ route('login') }}" class="btn btn-primary">Log In</a>
@@ -1988,67 +1924,71 @@
         </div>
     </div>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <!-- Decorative circles -->
-        <div class="circle-1"></div>
-        <div class="circle-2"></div>
-        <div class="circle-3"></div>
-        <div class="circle-4"></div>
-
-        <div class="hero-badge" style="margin-bottom: 0.25rem;">
-            <i class="fas fa-shield-alt"></i>
-            SECURE & CONFIDENTIAL PORTAL
-        </div>
-        
-        <div style="font-weight: 800; font-size: 1rem; color: var(--brand); letter-spacing: -0.02em; margin-bottom: 1.5rem;">
-            INJURY ON DUTY / DEATH ON DUTY
-        </div>
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+        <p class="hero-subtitle-heading">INJURY ON DUTY / DEATH ON DUTY</p>
         
         <h1>Occupational <span>Health</span><br>Reimagined.</h1>
         
         <p>Empowering Zimbabwe's healthcare workforce with a modern, secure, and comprehensive occupational health, safety, and wellness management system.</p>
-    </section>
-
-    <!-- Feature Cards -->
-    <section class="features">
-        <a href="{{ route('incidents.create') }}" class="feature-card" data-tooltip="Click to start reporting a new workplace incident or injury">
-            <span class="feature-number">01</span>
-            <div class="feature-icon">
-                <i class="fas fa-file-medical-alt"></i>
-            </div>
-            <h3>Report Incident</h3>
-            <p>Quickly and securely report workplace incidents, exposures, or injuries through our streamlined digital form.</p>
-        </a>
         
-        <a href="{{ route('incidents.track') }}" class="feature-card" data-tooltip="Click to find and track your reported incidents, view status, and upload documents">
-            <span class="feature-number">02</span>
-            <div class="feature-icon">
-                <i class="fas fa-upload"></i>
-            </div>
-            <h3>Track & Upload</h3>
-            <p>Monitor the progress of your submitted incidents and upload supporting documentation when required.</p>
-        </a>
-        
-        <a href="{{ route('first_aid.token_form') }}" class="feature-card" data-tooltip="Click to log minor first aid incidents quickly without full incident reporting">
-            <span class="feature-number">03</span>
-            <div class="feature-icon">
-                <i class="fas fa-first-aid"></i>
-            </div>
-            <h3>First Aid Log</h3>
-            <p>Record and log minor first aid events without creating full incident reports for minor injuries.</p>
-        </a>
-    </section>
-
-    <!-- Ticker -->
-    <div class="ticker">
-        <div class="ticker-content">
-            <span class="ticker-item">To provide a competent and motivated health workforce and systems for a healthy Zimbabwe</span>
-            <span class="ticker-item">A responsive Health Service for a highly productive Zimbabwe</span>
-            <span class="ticker-item">Working together for people's health</span>
-            <span class="ticker-item">To provide a competent and motivated health workforce and systems for a healthy Zimbabwe</span>
+        <div class="hero-actions">
+            <a href="{{ route('incidents.create') }}" class="btn btn-hero-secondary">
+                <i class="fas fa-file-medical"></i>
+                Report Incident
+            </a>
+            <a href="{{ route('incidents.track') }}" class="btn btn-hero-secondary">
+                <i class="fas fa-search"></i>
+                Track & Document Upload
+            </a>
+            <a href="{{ route('first_aid.token_form') }}" class="btn btn-hero-secondary">
+                <i class="fas fa-notes-medical"></i>
+                First Aid Log
+            </a>
         </div>
-    </div>
+    </section>
+
+    <!-- Key Benefits Section -->
+    <section class="features">
+        <div class="benefits-header">
+            <h2 class="sr-only">Why Choose HSC-OHS</h2>
+            <p>Comprehensive occupational health management designed for Zimbabwe's healthcare workforce</p>
+        </div>
+        
+        <div class="benefit-card">
+            <div class="benefit-icon">
+                <i class="fas fa-shield-alt"></i>
+            </div>
+            <h3>Secure & Confidential</h3>
+            <p>End-to-end encryption ensures your sensitive health data remains private and protected at all times.</p>
+        </div>
+        
+        <div class="benefit-card">
+            <div class="benefit-icon">
+                <i class="fas fa-clock"></i>
+            </div>
+            <h3>24/7 Accessibility</h3>
+            <p>Report incidents, track cases, and access your health records anytime, anywhere from any device.</p>
+        </div>
+        
+        <div class="benefit-card">
+            <div class="benefit-icon">
+                <i class="fas fa-file-medical"></i>
+            </div>
+            <h3>Streamlined Reporting</h3>
+            <p>Simplified incident reporting process that takes minutes, not hours. Focus on care, not paperwork.</p>
+        </div>
+        
+        <div class="benefit-card">
+            <div class="benefit-icon">
+                <i class="fas fa-chart-line"></i>
+            </div>
+            <h3>Real-Time Tracking</h3>
+            <p>Monitor your case status in real-time with instant notifications and transparent progress updates.</p>
+        </div>
+    </section>
 
     <!-- Support Modal Backdrop -->
     <div class="chat-modal-backdrop" id="supportModalBackdrop"></div>
@@ -2173,14 +2113,15 @@
             <button class="result-button" id="resultButton">Close</button>
         </div>
     </div>
+    </main>
 
-<!-- Footer -->
+    <!-- Footer -->
     <footer>
         <div class="footer-wrap">
             <div class="footer-grid">
                 <div class="footer-section">
                     <div class="footer-logo">
-                        <img src="{{ asset('images/hsc-logo.png') }}" alt="HSC Logo">
+                        <img src="{{ asset('images/hsc-logo.png') }}" alt="HSC Logo" width="32" height="32">
                         <strong>HSC</strong>
                     </div>
                     <p>Health Service Commission - Working Together for People's Health</p>
@@ -2210,6 +2151,11 @@
                         <li><a href="mailto:support@hsc.org.zw">support@hsc.org.zw</a></li>
                     </ul>
                 </div>
+            </div>
+            
+            <div class="footer-secure-badge">
+                <i class="fas fa-shield-alt"></i>
+                SECURE & CONFIDENTIAL PORTAL
             </div>
             
             <div class="footer-copy">
