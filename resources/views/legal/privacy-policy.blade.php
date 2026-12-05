@@ -49,7 +49,7 @@
             background-size: contain;
             background-repeat: no-repeat;
             background-position: center;
-            opacity: 0.03;
+            opacity: 0.08;
             z-index: 0;
             pointer-events: none;
         }
