@@ -312,11 +312,60 @@
             overflow: hidden;
             color: white;
             content-visibility: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4rem;
         }
 
         /* Remove heavy animations */
         .hero::before {
             display: none;
+        }
+        
+        .hero-content {
+            flex: 1;
+            max-width: 600px;
+            z-index: 2;
+        }
+        
+        .hero-image {
+            display: none;
+        }
+        
+        /* Desktop/Laptop: Split layout with image on right */
+        @media (min-width: 1024px) {
+            .hero {
+                background: linear-gradient(135deg, #0a3f30 0%, #1D4533 100%);
+                padding: 4rem 6%;
+                text-align: left;
+                min-height: 600px;
+            }
+            
+            .hero-content {
+                flex: 1;
+                max-width: 550px;
+            }
+            
+            .hero-image {
+                display: block;
+                flex: 1;
+                max-width: 500px;
+                position: relative;
+            }
+            
+            .hero-image img {
+                width: 100%;
+                height: auto;
+                border-radius: 20px;
+                box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+                object-fit: cover;
+                max-height: 550px;
+            }
+            
+            .hero-actions {
+                justify-content: flex-start;
+            }
         }
 
         /* Mobile hero */
@@ -2037,27 +2086,33 @@
     <main>
         <!-- Hero Section -->
         <section class="hero">
-        <p class="hero-subtitle-heading">INJURY ON DUTY / DEATH ON DUTY</p>
-        
-        <h1>Occupational <span>Health</span><br>Reimagined.</h1>
-        
-        <p>Empowering Zimbabwe's healthcare workforce with a modern, secure, and comprehensive occupational health, safety, and wellness management system.</p>
-        
-        <div class="hero-actions">
-            <a href="{{ route('incidents.create') }}" class="btn btn-hero-secondary">
-                <i class="fas fa-file-medical"></i>
-                Report Incident
-            </a>
-            <a href="{{ route('incidents.track') }}" class="btn btn-hero-secondary">
-                <i class="fas fa-search"></i>
-                Track & Document Upload
-            </a>
-            <a href="{{ route('first_aid.token_form') }}" class="btn btn-hero-secondary">
-                <i class="fas fa-notes-medical"></i>
-                First Aid Log
-            </a>
-        </div>
-    </section>
+            <div class="hero-content">
+                <p class="hero-subtitle-heading">INJURY ON DUTY / DEATH ON DUTY</p>
+                
+                <h1>Occupational <span>Health</span><br>Reimagined.</h1>
+                
+                <p>Empowering Zimbabwe's healthcare workforce with a modern, secure, and comprehensive occupational health, safety, and wellness management system.</p>
+                
+                <div class="hero-actions">
+                    <a href="{{ route('incidents.create') }}" class="btn btn-hero-secondary">
+                        <i class="fas fa-file-medical"></i>
+                        Report Incident
+                    </a>
+                    <a href="{{ route('incidents.track') }}" class="btn btn-hero-secondary">
+                        <i class="fas fa-search"></i>
+                        Track & Document Upload
+                    </a>
+                    <a href="{{ route('first_aid.token_form') }}" class="btn btn-hero-secondary">
+                        <i class="fas fa-notes-medical"></i>
+                        First Aid Log
+                    </a>
+                </div>
+            </div>
+            
+            <div class="hero-image">
+                <img src="{{ asset('images/hero image.jpg') }}" alt="Healthcare workers" loading="eager">
+            </div>
+        </section>
 
     <!-- Key Benefits Section -->
     <section class="features">
