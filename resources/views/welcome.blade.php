@@ -1461,6 +1461,13 @@
                 max-height: 700px;
             }
             
+            /* Make form single column on tablet */
+            #supportModal form > div[style*="grid-template-columns"] {
+                display: flex !important;
+                flex-direction: column;
+                gap: 1rem !important;
+            }
+            
             #supportModal .chat-messages {
                 padding: 1.5rem 1.25rem !important;
             }
