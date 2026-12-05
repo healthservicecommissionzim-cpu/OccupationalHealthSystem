@@ -1455,18 +1455,8 @@
         @media (max-width: 480px) {
             .chat-modal.active {
                 width: calc(100% - 1rem);
-                height: 85vh;
-                max-height: 650px;
-            }
-            
-            /* Support form mobile adjustments */
-            .chat-messages form > div[style*="grid-template-columns"] {
-                grid-template-columns: 1fr !important;
-                gap: 0.75rem !important;
-            }
-            
-            .form-group {
-                margin-bottom: 0.75rem !important;
+                height: 500px;
+                max-height: 80vh;
             }
         }
 
