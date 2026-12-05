@@ -808,17 +808,41 @@
         @media (max-width: 980px) {
             .footer-grid {
                 grid-template-columns: 1fr 1fr;
-                gap: 1.5rem;
+                gap: 2rem;
+                row-gap: 2.5rem;
+            }
+            
+            .footer-section:first-child {
+                grid-column: 1 / -1;
+                text-align: center;
+                padding-bottom: 1rem;
+                border-bottom: 1px solid var(--footer-line);
+            }
+            
+            .footer-logo {
+                justify-content: center;
             }
         }
         
         @media (max-width: 600px) {
             .footer-grid {
                 grid-template-columns: 1fr;
-                gap: 1.25rem;
+                gap: 1.5rem;
             }
+            
             footer {
                 padding: 1.5rem 4%;
+            }
+            
+            .footer-section:first-child {
+                grid-column: 1;
+                text-align: left;
+                padding-bottom: 0;
+                border-bottom: none;
+            }
+            
+            .footer-logo {
+                justify-content: flex-start;
             }
         }
         
