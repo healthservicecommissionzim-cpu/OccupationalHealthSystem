@@ -2037,33 +2037,27 @@
     <main>
         <!-- Hero Section -->
         <section class="hero">
-            <div class="hero-content">
-                <p class="hero-subtitle-heading">INJURY ON DUTY / DEATH ON DUTY</p>
-                
-                <h1>Occupational <span>Health</span><br>Reimagined.</h1>
-                
-                <p>Empowering Zimbabwe's healthcare workforce with a modern, secure, and comprehensive occupational health, safety, and wellness management system.</p>
-                
-                <div class="hero-actions">
-                    <a href="{{ route('incidents.create') }}" class="btn btn-hero-secondary">
-                        <i class="fas fa-file-medical"></i>
-                        Report Incident
-                    </a>
-                    <a href="{{ route('incidents.track') }}" class="btn btn-hero-secondary">
-                        <i class="fas fa-search"></i>
-                        Track & Document Upload
-                    </a>
-                    <a href="{{ route('first_aid.token_form') }}" class="btn btn-hero-secondary">
-                        <i class="fas fa-notes-medical"></i>
-                        First Aid Log
-                    </a>
-                </div>
-            </div>
-            
-            <div class="hero-image">
-                <img src="{{ asset('images/hero image.jpg') }}" alt="Healthcare workers" loading="eager">
-            </div>
-        </section>
+        <p class="hero-subtitle-heading">INJURY ON DUTY / DEATH ON DUTY</p>
+        
+        <h1>Occupational <span>Health</span><br>Reimagined.</h1>
+        
+        <p>Empowering Zimbabwe's healthcare workforce with a modern, secure, and comprehensive occupational health, safety, and wellness management system.</p>
+        
+        <div class="hero-actions">
+            <a href="{{ route('incidents.create') }}" class="btn btn-hero-secondary">
+                <i class="fas fa-file-medical"></i>
+                Report Incident
+            </a>
+            <a href="{{ route('incidents.track') }}" class="btn btn-hero-secondary">
+                <i class="fas fa-search"></i>
+                Track & Document Upload
+            </a>
+            <a href="{{ route('first_aid.token_form') }}" class="btn btn-hero-secondary">
+                <i class="fas fa-notes-medical"></i>
+                First Aid Log
+            </a>
+        </div>
+    </section>
 
     <!-- Key Benefits Section -->
     <section class="features">
