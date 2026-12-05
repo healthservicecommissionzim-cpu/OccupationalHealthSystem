@@ -2296,6 +2296,7 @@
                     <ul>
                         <li><a href="#" onclick="openSupportModal(); return false;">Contact Support</a></li>
                         <li><a href="mailto:support@hsc.org.zw">support@hsc.org.zw</a></li>
+                        <li><a href="tel:+263784158452">+263 784 158 452</a></li>
                     </ul>
                 </div>
             </div>
