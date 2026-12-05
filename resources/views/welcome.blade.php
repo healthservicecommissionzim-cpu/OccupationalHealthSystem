@@ -312,60 +312,11 @@
             overflow: hidden;
             color: white;
             content-visibility: auto;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 4rem;
         }
 
         /* Remove heavy animations */
         .hero::before {
             display: none;
-        }
-        
-        .hero-content {
-            flex: 1;
-            max-width: 600px;
-            z-index: 2;
-        }
-        
-        .hero-image {
-            display: none;
-        }
-        
-        /* Desktop/Laptop: Split layout with image on right */
-        @media (min-width: 1024px) {
-            .hero {
-                background: linear-gradient(135deg, #0a3f30 0%, #1D4533 100%);
-                padding: 4rem 6%;
-                text-align: left;
-                min-height: 600px;
-            }
-            
-            .hero-content {
-                flex: 1;
-                max-width: 550px;
-            }
-            
-            .hero-image {
-                display: block;
-                flex: 1;
-                max-width: 500px;
-                position: relative;
-            }
-            
-            .hero-image img {
-                width: 100%;
-                height: auto;
-                border-radius: 20px;
-                box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-                object-fit: cover;
-                max-height: 550px;
-            }
-            
-            .hero-actions {
-                justify-content: flex-start;
-            }
         }
 
         /* Mobile hero */
