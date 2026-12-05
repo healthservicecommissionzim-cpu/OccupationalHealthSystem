@@ -1474,13 +1474,6 @@
                 max-height: 90vh;
             }
             
-            /* Make form single column on tablet */
-            #supportModal form > div[style*="grid-template-columns"] {
-                display: flex !important;
-                flex-direction: column;
-                gap: 1rem !important;
-            }
-            
             #supportModal .chat-messages {
                 padding: 1.5rem 1.25rem !important;
                 max-height: calc(90vh - 180px) !important;
@@ -1493,13 +1486,6 @@
             .chat-modal.active {
                 width: calc(100% - 1rem);
                 max-height: 92vh;
-            }
-            
-            /* Make form single column on mobile */
-            #supportModal form > div[style*="grid-template-columns"] {
-                display: flex !important;
-                flex-direction: column;
-                gap: 0.75rem !important;
             }
             
             #supportModal .chat-messages {
@@ -2149,7 +2135,7 @@
                 </div>
                 
                 <form id="supportForm" class="support-form">
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+                    <div style="display: flex; flex-direction: column; gap: 1rem; margin-bottom: 1rem;">
                         <div class="form-group" style="margin-bottom: 0;">
                             <label for="support_name" style="display: flex; align-items: center; gap: 0.35rem;">
                                 <i class="fas fa-user" style="font-size: 0.75rem; color: var(--brand);"></i>
@@ -2167,7 +2153,7 @@
                         </div>
                     </div>
                     
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+                    <div style="display: flex; flex-direction: column; gap: 1rem; margin-bottom: 1rem;">
                         <div class="form-group" style="margin-bottom: 0;">
                             <label for="support_phone" style="display: flex; align-items: center; gap: 0.35rem;">
                                 <i class="fas fa-phone" style="font-size: 0.75rem; color: var(--brand);"></i>
