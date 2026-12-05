@@ -35,6 +35,14 @@ class SecurityHeadersMiddleware
         }
 
         // Content Security Policy
+        // Note: 'unsafe-inline' and 'unsafe-eval' are required for:
+        // - Tailwind CDN (JIT compilation requires unsafe-eval)
+        // - Inline scripts in Blade templates
+        // - ApexCharts dynamic rendering
+        // TODO: Remove unsafe directives by:
+        // 1. Replacing Tailwind CDN with build-time compilation
+        // 2. Moving inline scripts to external .js files
+        // 3. Implementing CSP nonces for required inline scripts
         $csp = [
             "default-src 'self'",
             "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://cdn.botpress.cloud https://files.bpcontent.cloud https://maps.googleapis.com https://unpkg.com",
@@ -46,6 +54,7 @@ class SecurityHeadersMiddleware
             "frame-ancestors 'self'",
             "base-uri 'self'",
             "form-action 'self' https:",
+            "upgrade-insecure-requests", // Automatically upgrade HTTP to HTTPS
         ];
         $response->headers->set('Content-Security-Policy', implode('; ', $csp));
 
