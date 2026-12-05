@@ -2128,7 +2128,7 @@
                         <i class="fas fa-info-circle" style="color: var(--brand); font-size: 1.25rem; margin-top: 2px;"></i>
                         <div>
                             <h4 style="font-size: 0.9rem; font-weight: 700; color: var(--brand); margin: 0 0 0.5rem 0;">Quick Help</h4>
-                            <p style="font-size: 0.8rem; color: var(--slate); margin: 0; line-height: 1.5;">Our IT team typically responds within 2-4 hours during business hours. For urgent issues, please call our helpdesk directly.</p>
+                            <p style="font-size: 0.8rem; color: var(--slate); margin: 0; line-height: 1.5;">Our IT team typically responds within 2-4 hours during business hours. For urgent issues, please call our helpdesk at <strong style="color: var(--brand);">0784 158 452</strong>.</p>
                         </div>
                     </div>
                 </div>
