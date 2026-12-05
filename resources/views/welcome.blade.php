@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>HSC-OHS | Occupational Health & Safety Portal - Zimbabwe Healthcare Workers</title>
-    <meta name="description" content="Report workplace incidents, exposures, and access occupational health services for Zimbabwe healthcare workers. Secure, fast, and confidential.">
+    <meta name="description" content="Official Health Service Commission of Zimbabwe Injury on Duty reporting system. Report workplace incidents, track cases, and access occupational health services for healthcare workers.">
     
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="{{ asset('images/hsc-logo.png') }}">
@@ -502,7 +502,7 @@
         
         .benefits-header p {
             font-size: 1.1rem;
-            color: var(--slate);
+            color: #59667a;
             max-width: 600px;
             margin: 0 auto;
         }
@@ -2062,12 +2062,12 @@
     <!-- Key Benefits Section -->
     <section class="features">
         <div class="benefits-header">
-            <h2 class="sr-only">Why Choose HSC-OHS</h2>
+            <h2>Why Choose HSC-OHS</h2>
             <p>Comprehensive occupational health management designed for Zimbabwe's healthcare workforce</p>
         </div>
         
         <div class="benefit-card">
-            <h6 class="benefit-card-number">01</h6>
+            <span class="benefit-card-number" aria-hidden="true">01</span>
             <div class="benefit-icon">
                 <i class="fas fa-shield-alt"></i>
             </div>
@@ -2076,7 +2076,7 @@
         </div>
         
         <div class="benefit-card">
-            <h6 class="benefit-card-number">02</h6>
+            <span class="benefit-card-number" aria-hidden="true">02</span>
             <div class="benefit-icon">
                 <i class="fas fa-clock"></i>
             </div>
@@ -2085,7 +2085,7 @@
         </div>
         
         <div class="benefit-card">
-            <h6 class="benefit-card-number">03</h6>
+            <span class="benefit-card-number" aria-hidden="true">03</span>
             <div class="benefit-icon">
                 <i class="fas fa-file-medical"></i>
             </div>
@@ -2094,7 +2094,7 @@
         </div>
         
         <div class="benefit-card">
-            <h6 class="benefit-card-number">04</h6>
+            <span class="benefit-card-number" aria-hidden="true">04</span>
             <div class="benefit-icon">
                 <i class="fas fa-chart-line"></i>
             </div>
