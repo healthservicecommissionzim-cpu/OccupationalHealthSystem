@@ -58,11 +58,18 @@
         .hide-scroll::-webkit-scrollbar { display: none; }
         .hide-scroll { -ms-overflow-style: none; scrollbar-width: none; }
         body { display: flex; flex-direction: row; }
-        #sidebar { position: fixed; left: 0; top: 0; width: 270px; height: 100vh; flex-shrink: 0; z-index: 20; }
+        #sidebar { position: fixed; left: 0; top: 0; width: 270px; height: 100vh; flex-shrink: 0; z-index: 20; contain: layout style paint; }
         #mainContent { flex: 1; display: flex; flex-direction: column; height: 100vh; margin-left: 270px; transition: margin-left 0.3s ease; }
         #mainContent.collapsed { margin-left: 0; }
         @media (max-width: 768px) { #mainContent { margin-left: 0; } }
         #header { flex-shrink: 0; }
+        
+        /* Fix logo aspect ratio to prevent distortion */
+        img[alt="HSC Logo"] {
+            height: auto !important;
+            aspect-ratio: 519 / 591;
+            object-fit: contain;
+        }
         @media (min-width: 768px) { #mainContent { margin-left: 270px; } #mainContent.collapsed { margin-left: 0; } }
         @media (max-width: 768px) { #mainContent { margin-left: 0; } }
         

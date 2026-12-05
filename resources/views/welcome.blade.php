@@ -623,7 +623,7 @@
             box-shadow: 0 12px 32px rgba(29, 69, 51, 0.12);
         }
         
-        .benefit-card h3,
+        .benefit-card h2,
         .benefit-card p {
             text-decoration: none !important;
         }
@@ -646,7 +646,7 @@
             transform: scale(1.05);
         }
         
-        .benefit-card h3 {
+        .benefit-card h2 {
             font-size: 1.1rem;
             font-weight: 700;
             margin: 0;
@@ -2070,7 +2070,7 @@
             <div class="benefit-icon">
                 <i class="fas fa-shield-alt"></i>
             </div>
-            <h3>Secure & Confidential</h3>
+            <h2>Secure & Confidential</h2>
             <p>End-to-end encryption ensures your sensitive health data remains private and protected at all times.</p>
         </div>
         
@@ -2079,7 +2079,7 @@
             <div class="benefit-icon">
                 <i class="fas fa-clock"></i>
             </div>
-            <h3>24/7 Accessibility</h3>
+            <h2>24/7 Accessibility</h2>
             <p>Report incidents, track cases, and access your health records anytime, anywhere from any device.</p>
         </div>
         
@@ -2088,7 +2088,7 @@
             <div class="benefit-icon">
                 <i class="fas fa-file-medical"></i>
             </div>
-            <h3>Streamlined Reporting</h3>
+            <h2>Streamlined Reporting</h2>
             <p>Simplified incident reporting process that takes minutes, not hours. Focus on care, not paperwork.</p>
         </div>
         
@@ -2097,7 +2097,7 @@
             <div class="benefit-icon">
                 <i class="fas fa-chart-line"></i>
             </div>
-            <h3>Real-Time Tracking</h3>
+            <h2>Real-Time Tracking</h2>
             <p>Monitor your case status in real-time with instant notifications and transparent progress updates.</p>
         </div>
     </section>
