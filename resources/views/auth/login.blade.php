@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1" />
     <meta name="csrf-token" content="{{ csrf_token() }}" />
+    <meta name="description" content="Access the Health Service Commission Injury on Duty portal to manage occupational health records for Zimbabwe healthcare workers.">
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate, private, max-age=0" />
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
@@ -13,15 +14,16 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" /></noscript>
     <style>
         :root {
-            --brand: #079b6d;
-            --brand-deep: #067c58;
+            --brand: #057a56;
+            --brand-deep: #04603f;
             --brand-soft: #e9f8f3;
             --ink: #101a31;
             --ink-soft: #4e596c;
-            --muted: #718096;
+            --muted: #59667a;
             --line: #e1e7ee;
             --surface: #ffffff;
             --canvas: #f5f7fa;
@@ -79,6 +81,7 @@
 
         .logo img {
             height: 55px;
+            width: 48px;
         }
 
         .logo-text {
@@ -848,7 +851,7 @@
         <div class="card" role="main" aria-label="Login panel">
             <!-- BRAND -->
             <div class="brand-header">
-                <img src="{{ asset('images/hsc-logo.png') }}" alt="HSC Logo" fetchpriority="high" />
+                <img src="{{ asset('images/hsc-logo.png') }}" alt="HSC Logo" width="40" height="45" fetchpriority="high" />
                 <div class="brand-title">HEALTH SERVICE <span>COMMISSION</span></div>
             </div>
 
