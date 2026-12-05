@@ -2062,7 +2062,6 @@
     <!-- Key Benefits Section -->
     <section class="features">
         <div class="benefits-header">
-            <h2>Why Choose HSC-OHS</h2>
             <p>Comprehensive occupational health management designed for Zimbabwe's healthcare workforce</p>
         </div>
         
