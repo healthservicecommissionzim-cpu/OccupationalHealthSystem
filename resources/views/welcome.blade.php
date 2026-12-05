@@ -807,15 +807,15 @@
         
         @media (max-width: 980px) {
             .footer-grid {
-                grid-template-columns: 1fr 1fr;
-                gap: 2rem;
-                row-gap: 2.5rem;
+                grid-template-columns: 1fr 1fr 1fr;
+                gap: 1.5rem;
+                row-gap: 2rem;
             }
             
             .footer-section:first-child {
                 grid-column: 1 / -1;
                 text-align: center;
-                padding-bottom: 1rem;
+                padding-bottom: 1.5rem;
                 border-bottom: 1px solid var(--footer-line);
             }
             
