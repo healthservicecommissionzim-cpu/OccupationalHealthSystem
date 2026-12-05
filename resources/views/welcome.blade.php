@@ -52,9 +52,47 @@
                     script2.src = 'https://files.bpcontent.cloud/2026/10/21/16/20261021161004-5GQMAHNX.js';
                     script2.async = true;
                     document.body.appendChild(script2);
+                    
+                    // Remove Botpress watermark after chatbot loads
+                    // Note: Official removal requires paid Botpress subscription
+                    script2.onload = function() {
+                        setTimeout(function() {
+                            hideBotpressWatermark();
+                        }, 1000);
+                    };
                 };
             }, 2000); // Load 2 seconds after page load
         });
+        
+        // Function to hide Botpress watermark in Shadow DOM
+        function hideBotpressWatermark() {
+            try {
+                const shadowHost = document.getElementById('fab-root');
+                if (shadowHost && shadowHost.shadowRoot) {
+                    const style = document.createElement('style');
+                    style.textContent = `
+                        .bpw-watermark,
+                        [class*="watermark"],
+                        [class*="powered"],
+                        a[href*="botpress"] {
+                            display: none !important;
+                            opacity: 0 !important;
+                            visibility: hidden !important;
+                            height: 0 !important;
+                            width: 0 !important;
+                            overflow: hidden !important;
+                        }
+                    `;
+                    shadowHost.shadowRoot.appendChild(style);
+                    console.log('Botpress watermark hidden');
+                } else {
+                    // Retry if Shadow DOM not ready yet
+                    setTimeout(hideBotpressWatermark, 500);
+                }
+            } catch (error) {
+                console.error('Could not hide Botpress watermark:', error);
+            }
+        }
     </script>
     
     @vite(['resources/css/app.css'])
@@ -2482,9 +2520,7 @@
         });
     </script>
     
-    <!-- Botpress Chatbot Widget -->
-    <script src="https://cdn.botpress.cloud/webchat/v5.0/inject.js"></script>
-    <script src="https://files.bpcontent.cloud/2026/10/21/16/20261021161004-5GQMAHNX.js" defer></script>
+    <!-- Botpress Chatbot Widget (Loaded dynamically in head with watermark removal) -->
     
     <!-- Customize Botpress Widget Colors -->
     <style>
