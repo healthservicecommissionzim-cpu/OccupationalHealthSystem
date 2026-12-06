@@ -18,20 +18,21 @@
             position: relative;
         }
         
-        /* Text Watermark */
+        /* Logo Watermark */
         body::before {
-            content: 'Health Service Commission';
+            content: '';
             position: fixed;
             top: 50%;
             left: 50%;
-            transform: translate(-50%, -50%) rotate(-45deg);
-            font-size: 72px;
-            font-weight: bold;
-            color: #1D4533;
-            opacity: 0.06;
+            transform: translate(-50%, -50%);
+            width: 400px;
+            height: 400px;
+            background-image: url('{{ public_path("images/hsc-logo.png") }}');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            opacity: 0.08;
             z-index: -1;
-            white-space: nowrap;
-            letter-spacing: 2px;
         }
         
         .container {

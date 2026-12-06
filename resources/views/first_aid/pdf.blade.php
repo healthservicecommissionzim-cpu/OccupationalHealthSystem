@@ -6,15 +6,41 @@
     <title>First Aid Record</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        @page {
+            margin: 40px 20px 30px 20px;
+        }
+        
         body {
             font-family: Arial, sans-serif;
             color: #333;
             line-height: 1.6;
+            position: relative;
         }
+        
+        /* Logo Watermark */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 400px;
+            height: 400px;
+            background-image: url('{{ public_path("images/hsc-logo.png") }}');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            opacity: 0.08;
+            z-index: -1;
+        }
+        
         .container {
             max-width: 800px;
             margin: 0 auto;
             padding: 20px;
+            position: relative;
+            z-index: 1;
         }
         .header {
             text-align: center;
