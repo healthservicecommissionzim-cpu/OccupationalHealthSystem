@@ -335,6 +335,9 @@ Route::middleware(['auth', 'approval_status', 'prevent_back', 'must_change_passw
         Route::get('/documentation', [\App\Http\Controllers\SuperAdmin\DocumentationController::class, 'index'])->name('documentation');
         Route::get('/documentation/{slug}', [\App\Http\Controllers\SuperAdmin\DocumentationController::class, 'show'])->name('documentation.show');
         
+        // Case Workflow Routes
+        Route::get('/case-workflow', [\App\Http\Controllers\SuperAdmin\CaseWorkflowController::class, 'index'])->name('case_workflow');
+        
         // Communication Logs Routes
         Route::get('/communication-logs', [\App\Http\Controllers\SuperAdmin\CommunicationLogsController::class, 'index'])->name('communication_logs.index');
         Route::get('/communication-logs/export/csv', [\App\Http\Controllers\SuperAdmin\CommunicationLogsController::class, 'export'])->name('communication_logs.export');
