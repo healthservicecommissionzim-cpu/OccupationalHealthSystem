@@ -2,9 +2,7 @@
     <nav role="navigation" aria-label="Pagination Navigation">
         {{-- Previous Page Link --}}
         @if ($paginator->onFirstPage())
-            <span class="disabled" aria-disabled="true" aria-label="@lang('pagination.previous')">
-                <span aria-hidden="true">&laquo;</span>
-            </span>
+            <span class="disabled" aria-disabled="true" aria-label="@lang('pagination.previous')">&laquo;</span>
         @else
             <a href="{{ $paginator->previousPageUrl() }}" rel="prev" aria-label="@lang('pagination.previous')">&laquo;</a>
         @endif
@@ -13,14 +11,14 @@
         @foreach ($elements as $element)
             {{-- "Three Dots" Separator --}}
             @if (is_string($element))
-                <span class="disabled" aria-disabled="true"><span>{{ $element }}</span></span>
+                <span class="disabled" aria-disabled="true">{{ $element }}</span>
             @endif
 
             {{-- Array Of Links --}}
             @if (is_array($element))
                 @foreach ($element as $page => $url)
                     @if ($page == $paginator->currentPage())
-                        <span class="active" aria-current="page"><span>{{ $page }}</span></span>
+                        <span class="active" aria-current="page">{{ $page }}</span>
                     @else
                         <a href="{{ $url }}">{{ $page }}</a>
                     @endif
@@ -32,9 +30,7 @@
         @if ($paginator->hasMorePages())
             <a href="{{ $paginator->nextPageUrl() }}" rel="next" aria-label="@lang('pagination.next')">&raquo;</a>
         @else
-            <span class="disabled" aria-disabled="true" aria-label="@lang('pagination.next')">
-                <span aria-hidden="true">&raquo;</span>
-            </span>
+            <span class="disabled" aria-disabled="true" aria-label="@lang('pagination.next')">&raquo;</span>
         @endif
     </nav>
 @endif
