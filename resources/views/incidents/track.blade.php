@@ -336,7 +336,32 @@
             -webkit-overflow-scrolling: touch;
         }
 
-        .track-container { width: 100%; max-width: 540px; }
+        /* Watermark logo for downloaded/printed documents */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 400px;
+            height: 400px;
+            background-image: url('{{ asset("images/hsc-logo.png") }}');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            opacity: 0.08;
+            z-index: 0;
+            pointer-events: none;
+        }
+        
+        @media (max-width: 768px) {
+            body::before {
+                width: 250px;
+                height: 250px;
+            }
+        }
+
+        .track-container { width: 100%; max-width: 540px; position: relative; z-index: 1; }
 
         .track-card {
             background: var(--white);
