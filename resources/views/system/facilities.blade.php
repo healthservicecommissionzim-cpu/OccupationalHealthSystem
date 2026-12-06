@@ -72,6 +72,14 @@
         .empty-state i { font-size: 48px; color: #e4e9ee; display: block; margin-bottom: 12px; }
         .empty-state p { font-size: 14px; color: #8a95a5; font-weight: 600; }
         
+        /* Pagination */
+        .pagination-wrapper { padding: 16px 22px; background: white; border-top: 1px solid #e4e9ee; }
+        .pagination { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; align-items: center; }
+        .pagination a, .pagination span { padding: 8px 12px; border: 1px solid #e4e9ee; background: white; cursor: pointer; border-radius: 6px; font-size: 11px; font-weight: 650; transition: all 0.2s; text-decoration: none; color: #4e596c; min-width: 36px; text-align: center; }
+        .pagination a:hover { border-color: #079b6d; color: #079b6d; background: #f0f9f7; }
+        .pagination .active span { background: #079b6d; color: white; border-color: #079b6d; }
+        .pagination .disabled span { color: #cbd5e1; cursor: not-allowed; background: #f8fafb; }
+        
         /* Modal */
         .modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); display: flex; align-items: center; justify-content: center; z-index: 2000; backdrop-filter: blur(4px); animation: fadeIn 0.3s ease; }
         @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
@@ -180,24 +188,11 @@
 
         <div class="card">
             <div class="chead">
-                <div class="filters" style="flex: 1;">
-                    <div class="ctitle"><i class="fa-solid fa-table-list"></i> &nbsp; Facility Records [<span id="facilityCount">{{ $facilities->count() }}</span>]</div>
-                    <div style="display: flex; align-items: center; gap: 8px;">
-                        <label for="recordsPerPage" class="records-label">Show:</label>
-                        <select id="recordsPerPage" class="filter-select">
-                            <option value="50">50</option>
-                            <option value="100">100</option>
-                            <option value="250">250</option>
-                            <option value="500">500</option>
-                            <option value="all" selected>All</option>
-                        </select>
-                    </div>
-                </div>
+                <div class="ctitle"><i class="fa-solid fa-table-list"></i> &nbsp; Facility Records [{{ $facilities->total() }}]</div>
                 <div class="filters">
-                    <div class="search-box">
-                        <i class="fa-solid fa-magnifying-glass"></i>
-                        <input type="text" id="tableSearch" placeholder="Search by name, type, or district..." />
-                    </div>
+                    <span style="font-size: 11px; color: #718096; font-weight: 600;">
+                        Showing {{ $facilities->firstItem() ?? 0 }} to {{ $facilities->lastItem() ?? 0 }} of {{ $facilities->total() }} facilities
+                    </span>
                 </div>
             </div>
 
@@ -214,9 +209,9 @@
                         </tr>
                     </thead>
                     <tbody>
-                        @forelse($facilities ?? [] as $facility)
+                        @forelse($facilities ?? [] as $index => $facility)
                             <tr>
-                                <td style="text-align: center; font-weight: 700; color: #8a95a5;">{{ $loop->iteration }}</td>
+                                <td style="text-align: center; font-weight: 700; color: #8a95a5;">{{ $facilities->firstItem() + $index }}</td>
                                 <td><span class="facility-name">{{ $facility->name }}</span></td>
                                 <td>{{ $facility->facilityType->name ?? 'N/A' }}</td>
                                 <td>{{ $facility->district->name ?? 'N/A' }}</td>
@@ -238,6 +233,14 @@
                     </tbody>
                 </table>
             </div>
+
+            @if($facilities->hasPages())
+            <div class="pagination-wrapper">
+                <div class="pagination">
+                    {{ $facilities->links() }}
+                </div>
+            </div>
+            @endif
         </div>
     </div>
 
@@ -246,39 +249,16 @@
         let provinces = [];
         let allDistricts = [];
         let currentFacilityId = null;
-        let allRows = [];
-        let recordsPerPage = 'all';
 
         document.addEventListener('DOMContentLoaded', function() {
             // Load facility types and provinces for the modal
             loadFacilityTypesAndProvinces();
-
-            // Store all rows for pagination
-            allRows = Array.from(document.querySelectorAll('table tbody tr')).filter(row => {
-                return !(row.cells.length === 1 && row.cells[0].colSpan > 1);
-            });
-
-            // Handle records per page dropdown
-            document.getElementById('recordsPerPage').addEventListener('change', function() {
-                recordsPerPage = this.value;
-                paginateTable();
-            });
-
-            document.getElementById('tableSearch').addEventListener('keyup', function() {
-                paginateTable();
-            });
 
             // Handle form submission
             document.getElementById('editForm').addEventListener('submit', function(e) {
                 e.preventDefault();
                 submitEditForm();
             });
-
-            // Hide pagination wrapper
-            const paginationWrapper = document.querySelector('.pagination-wrapper');
-            if (paginationWrapper) {
-                paginationWrapper.style.display = 'none';
-            }
 
             // Close modal when clicking outside
             window.addEventListener('click', function(e) {
@@ -287,53 +267,7 @@
                     closeEditModal();
                 }
             });
-
-            // Initial pagination
-            paginateTable();
         });
-
-        function paginateTable() {
-            const searchTerm = document.getElementById('tableSearch').value.toLowerCase();
-            const tbody = document.querySelector('table tbody');
-            
-            // Filter rows based on search
-            let filteredRows = allRows.filter(row => {
-                const text = row.textContent.toLowerCase();
-                return searchTerm === '' || text.includes(searchTerm);
-            });
-
-            // Clear tbody
-            tbody.innerHTML = '';
-
-            if (filteredRows.length === 0) {
-                const emptyRow = document.createElement('tr');
-                emptyRow.innerHTML = `
-                    <td colspan="6">
-                        <div class="empty-state">
-                            <i class="fa-solid fa-inbox"></i>
-                            <p>No facilities found</p>
-                        </div>
-                    </td>
-                `;
-                tbody.appendChild(emptyRow);
-                updateFacilityCount(0);
-                return;
-            }
-
-            // Paginate
-            let pagesToShow = recordsPerPage === 'all' ? filteredRows.length : parseInt(recordsPerPage);
-            filteredRows.slice(0, pagesToShow).forEach((row, index) => {
-                // Update row number
-                row.cells[0].textContent = index + 1;
-                tbody.appendChild(row);
-            });
-
-            updateFacilityCount(filteredRows.length);
-        }
-
-        function updateFacilityCount(count) {
-            document.getElementById('facilityCount').textContent = count;
-        }
 
         function loadFacilityTypesAndProvinces() {
             facilityTypes = {!! json_encode($facilityTypes->map(fn($t) => ['id' => $t->id, 'name' => $t->name])) !!};

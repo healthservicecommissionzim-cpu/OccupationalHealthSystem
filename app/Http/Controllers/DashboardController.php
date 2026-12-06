@@ -2059,7 +2059,7 @@ class DashboardController extends Controller
     {
         $facilities = \App\Models\Facility::with(['district.province', 'facilityType'])
             ->orderBy('name')
-            ->get();
+            ->paginate(50);
 
         $provinces = \App\Models\Province::orderBy('name')->get();
         $facilityTypes = \App\Models\FacilityType::orderBy('name')->get();
