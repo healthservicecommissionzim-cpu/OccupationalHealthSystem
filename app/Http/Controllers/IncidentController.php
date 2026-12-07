@@ -2265,10 +2265,9 @@ class IncidentController extends Controller
     {
         $hrRole = match($routeType) {
             'DISTRICT_HR_REVIEW' => 'district_hr',
-            'RESIDENT_LOCAL_HR_REVIEW' => 'resident_local_hr',
-            'HOSPITAL_HR_REVIEW' => 'hospital_hr',
-            'CENTRAL_HR_REVIEW' => 'hospital_hr',
-            default => null,
+            'PROVINCIAL_HR_REVIEW' => 'hospital_hr',  // Provincial hospitals use hospital_hr role
+            'CENTRAL_HR_REVIEW' => 'central_hr',
+            default => 'district_hr',
         };
 
         if (!$hrRole) {

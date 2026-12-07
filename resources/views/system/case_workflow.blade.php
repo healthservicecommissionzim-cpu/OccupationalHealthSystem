@@ -110,15 +110,113 @@
         <!-- Workflow Card -->
         <div class="card">
             <div class="tabs">
-                <button class="tab active" onclick="switchTab('central')">Central Hospitals</button>
-                <button class="tab" onclick="switchTab('provincial')">Provincial Hospitals</button>
-                <button class="tab" onclick="switchTab('district')">District Hospitals</button>
-                <button class="tab" onclick="switchTab('rural')">Rural Health Centers</button>
-                <button class="tab" onclick="switchTab('clinic')">Clinics</button>
+                <button class="tab active" onclick="switchTab('primary')">Level 1: Primary (RHC, Clinics)</button>
+                <button class="tab" onclick="switchTab('secondary')">Level 2: Secondary (District)</button>
+                <button class="tab" onclick="switchTab('tertiary')">Level 3: Tertiary (Provincial)</button>
+                <button class="tab" onclick="switchTab('quaternary')">Level 4: Quaternary (Central)</button>
             </div>
 
-            <!-- Central Hospital Workflow -->
-            <div id="central" class="tab-content active">
+            <!-- Level 1: Primary Facilities Workflow -->
+            <div id="primary" class="tab-content active">
+                <div class="cbody">
+                    <div class="workflow">
+                        <div class="workflow-container">
+                            <div class="workflow-title">
+                                <i class="fa-solid fa-house-chimney-medical"></i> Level 1: Primary Level Facilities
+                            </div>
+                            
+                            <div style="background: #f0f9ff; border: 2px solid #3b82f6; border-radius: 10px; padding: 15px; margin-bottom: 20px;">
+                                <strong style="color: #1e40af;">Facilities:</strong> Rural Health Centres, Rural Hospitals, Clinics, Polyclinics, Health Posts<br>
+                                <strong style="color: #1e40af;">Characteristics:</strong> Basic community care level, no onsite HR department
+                            </div>
+
+                            <!-- Flow Steps -->
+                            <div class="flow-row">
+                                <div class="flow-step start">
+                                    <div class="flow-step-label">Step 1</div>
+                                    <div class="flow-step-title"><i class="fa-solid fa-file-medical"></i> Incident Reported</div>
+                                    <div class="flow-step-desc">Worker reports injury/incident via system</div>
+                                </div>
+                                <i class="fa-solid fa-arrow-right flow-arrow"></i>
+                                <div class="flow-step supervisor">
+                                    <div class="flow-step-label">Step 2</div>
+                                    <div class="flow-step-title"><i class="fa-solid fa-user-nurse"></i> Sister-in-Charge</div>
+                                    <div class="flow-step-desc">Senior nurse/officer in charge reviews and investigates</div>
+                                </div>
+                                <i class="fa-solid fa-arrow-right flow-arrow"></i>
+                                <div class="flow-step hr">
+                                    <div class="flow-step-label">Step 3</div>
+                                    <div class="flow-step-title"><i class="fa-solid fa-users"></i> District HR</div>
+                                    <div class="flow-step-desc">Case escalated to District HR for processing</div>
+                                </div>
+                            </div>
+
+                            <div class="flow-condition">
+                                <i class="fa-solid fa-code-branch"></i> <strong>Decision Point:</strong> Does case require medical assessment?
+                            </div>
+
+                            <div class="flow-branch">
+                                <div style="font-weight: 700; color: #10b981; margin-bottom: 10px;">
+                                    <i class="fa-solid fa-check-circle"></i> YES - Medical Assessment Required
+                                </div>
+                                <div class="flow-row">
+                                    <div class="flow-step dmo">
+                                        <div class="flow-step-label">Step 4</div>
+                                        <div class="flow-step-title"><i class="fa-solid fa-user-doctor"></i> DMO Panel</div>
+                                        <div class="flow-step-desc">District Medical Officer assesses fitness to work</div>
+                                    </div>
+                                    <i class="fa-solid fa-arrow-right flow-arrow"></i>
+                                    <div class="flow-step resolved">
+                                        <div class="flow-step-label">Final</div>
+                                        <div class="flow-step-title"><i class="fa-solid fa-check-double"></i> Case Resolved</div>
+                                        <div class="flow-step-desc">Medical decision issued, case closed</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flow-branch" style="margin-top: 15px;">
+                                <div style="font-weight: 700; color: #8b5cf6; margin-bottom: 10px;">
+                                    <i class="fa-solid fa-times-circle"></i> NO - Administrative Only
+                                </div>
+                                <div class="flow-row">
+                                    <div class="flow-step resolved">
+                                        <div class="flow-step-label">Final</div>
+                                        <div class="flow-step-title"><i class="fa-solid fa-check-double"></i> Case Resolved</div>
+                                        <div class="flow-step-desc">District HR closes case administratively</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Legend -->
+                    <div class="legend">
+                        <div class="legend-item">
+                            <div class="legend-box" style="background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%); border-color: #3b82f6;"></div>
+                            <span>Incident Reported</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-box" style="background: linear-gradient(135deg, #ede9fe 0%, #ddd6fe 100%); border-color: #8b5cf6;"></div>
+                            <span>Sister-in-Charge</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-box" style="background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%); border-color: #ec4899;"></div>
+                            <span>District HR</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-box" style="background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%); border-color: #10b981;"></div>
+                            <span>DMO Panel</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-box" style="background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%); border-color: #079b6d;"></div>
+                            <span>Resolved/Closed</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Level 2: Secondary Facilities Workflow -->
+            <div id="secondary" class="tab-content">
                 <div class="cbody">
                     <div class="workflow">
                         <div class="workflow-container">
@@ -229,8 +327,226 @@
                 </div>
             </div>
 
-            <!-- Provincial Hospital Workflow -->
-            <div id="provincial" class="tab-content">
+            <!-- Level 2: Secondary Facilities Workflow -->
+            <div id="secondary" class="tab-content">
+                <div class="cbody">
+                    <div class="workflow">
+                        <div class="workflow-container">
+                            <div class="workflow-title">
+                                <i class="fa-solid fa-hospital"></i> Level 2: Secondary Level Facilities
+                            </div>
+
+                            <div style="background: #fef3c7; border: 2px solid #f59e0b; border-radius: 10px; padding: 15px; margin-bottom: 20px;">
+                                <strong style="color: #92400e;">Facilities:</strong> District Hospitals, Mission Hospitals<br>
+                                <strong style="color: #92400e;">Characteristics:</strong> District referral level, has District HR department
+                            </div>
+
+                            <!-- Flow Steps -->
+                            <div class="flow-row">
+                                <div class="flow-step start">
+                                    <div class="flow-step-label">Step 1</div>
+                                    <div class="flow-step-title"><i class="fa-solid fa-file-medical"></i> Incident Reported</div>
+                                    <div class="flow-step-desc">Worker reports injury/incident</div>
+                                </div>
+                                <i class="fa-solid fa-arrow-right flow-arrow"></i>
+                                <div class="flow-step supervisor">
+                                    <div class="flow-step-label">Step 2</div>
+                                    <div class="flow-step-title"><i class="fa-solid fa-user-tie"></i> Supervisor Review</div>
+                                    <div class="flow-step-desc">Immediate supervisor investigates incident</div>
+                                </div>
+                                <i class="fa-solid fa-arrow-right flow-arrow"></i>
+                                <div class="flow-step hod">
+                                    <div class="flow-step-label">Step 3</div>
+                                    <div class="flow-step-title"><i class="fa-solid fa-user-gear"></i> Head of Department</div>
+                                    <div class="flow-step-desc">HOD reviews and submits departmental report</div>
+                                </div>
+                                <i class="fa-solid fa-arrow-right flow-arrow"></i>
+                                <div class="flow-step hr">
+                                    <div class="flow-step-label">Step 4</div>
+                                    <div class="flow-step-title"><i class="fa-solid fa-users"></i> District HR</div>
+                                    <div class="flow-step-desc">District HR processes and reviews case</div>
+                                </div>
+                            </div>
+
+                            <div class="flow-condition">
+                                <i class="fa-solid fa-code-branch"></i> <strong>Decision Point:</strong> Medical assessment required?
+                            </div>
+
+                            <div class="flow-branch">
+                                <div style="font-weight: 700; color: #10b981; margin-bottom: 10px;">
+                                    <i class="fa-solid fa-check-circle"></i> YES - Medical Board Required
+                                </div>
+                                <div class="flow-row">
+                                    <div class="flow-step dmo">
+                                        <div class="flow-step-label">Step 5</div>
+                                        <div class="flow-step-title"><i class="fa-solid fa-user-doctor"></i> DMO Panel</div>
+                                        <div class="flow-step-desc">Medical board assesses fitness to work</div>
+                                    </div>
+                                    <i class="fa-solid fa-arrow-right flow-arrow"></i>
+                                    <div class="flow-step resolved">
+                                        <div class="flow-step-label">Final</div>
+                                        <div class="flow-step-title"><i class="fa-solid fa-check-double"></i> Case Resolved</div>
+                                        <div class="flow-step-desc">Medical decision issued</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flow-branch" style="margin-top: 15px;">
+                                <div style="font-weight: 700; color: #8b5cf6; margin-bottom: 10px;">
+                                    <i class="fa-solid fa-times-circle"></i> NO - Administrative Closure
+                                </div>
+                                <div class="flow-row">
+                                    <div class="flow-step resolved">
+                                        <div class="flow-step-label">Final</div>
+                                        <div class="flow-step-title"><i class="fa-solid fa-check-double"></i> Case Resolved</div>
+                                        <div class="flow-step-desc">District HR closes administratively</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Legend -->
+                    <div class="legend">
+                        <div class="legend-item">
+                            <div class="legend-box" style="background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%); border-color: #3b82f6;"></div>
+                            <span>Incident Reported</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-box" style="background: linear-gradient(135deg, #ede9fe 0%, #ddd6fe 100%); border-color: #8b5cf6;"></div>
+                            <span>Supervisor Level</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-box" style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); border-color: #f59e0b;"></div>
+                            <span>HOD Level</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-box" style="background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%); border-color: #ec4899;"></div>
+                            <span>District HR</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-box" style="background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%); border-color: #10b981;"></div>
+                            <span>DMO Panel</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-box" style="background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%); border-color: #079b6d;"></div>
+                            <span>Resolved/Closed</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Level 3: Tertiary Facilities Workflow -->
+            <div id="tertiary" class="tab-content">
+                <div class="cbody">
+                    <div class="workflow">
+                        <div class="workflow-container">
+                            <div class="workflow-title">
+                                <i class="fa-solid fa-hospital-user"></i> Level 3: Tertiary Level Facilities
+                            </div>
+
+                            <div style="background: #fce7f3; border: 2px solid #ec4899; border-radius: 10px; padding: 15px; margin-bottom: 20px;">
+                                <strong style="color: #9f1239;">Facilities:</strong> Provincial Hospitals, General Hospitals<br>
+                                <strong style="color: #9f1239;">Characteristics:</strong> Provincial referral level, has Provincial/Hospital HR
+                            </div>
+
+                            <!-- Flow Steps -->
+                            <div class="flow-row">
+                                <div class="flow-step start">
+                                    <div class="flow-step-label">Step 1</div>
+                                    <div class="flow-step-title"><i class="fa-solid fa-file-medical"></i> Incident Reported</div>
+                                    <div class="flow-step-desc">Worker reports injury/incident</div>
+                                </div>
+                                <i class="fa-solid fa-arrow-right flow-arrow"></i>
+                                <div class="flow-step supervisor">
+                                    <div class="flow-step-label">Step 2</div>
+                                    <div class="flow-step-title"><i class="fa-solid fa-user-tie"></i> Supervisor Review</div>
+                                    <div class="flow-step-desc">Supervisor investigates and reports</div>
+                                </div>
+                                <i class="fa-solid fa-arrow-right flow-arrow"></i>
+                                <div class="flow-step hod">
+                                    <div class="flow-step-label">Step 3</div>
+                                    <div class="flow-step-title"><i class="fa-solid fa-user-gear"></i> Head of Department</div>
+                                    <div class="flow-step-desc">HOD reviews and submits report</div>
+                                </div>
+                                <i class="fa-solid fa-arrow-right flow-arrow"></i>
+                                <div class="flow-step hr">
+                                    <div class="flow-step-label">Step 4</div>
+                                    <div class="flow-step-title"><i class="fa-solid fa-users"></i> Provincial HR</div>
+                                    <div class="flow-step-desc">Provincial/Hospital HR reviews case</div>
+                                </div>
+                            </div>
+
+                            <div class="flow-condition">
+                                <i class="fa-solid fa-code-branch"></i> <strong>Decision Point:</strong> Requires Medical Superintendent review?
+                            </div>
+
+                            <div class="flow-branch">
+                                <div style="font-weight: 700; color: #10b981; margin-bottom: 10px;">
+                                    <i class="fa-solid fa-check-circle"></i> YES - Medical Assessment Required
+                                </div>
+                                <div class="flow-row">
+                                    <div class="flow-step dmo">
+                                        <div class="flow-step-label">Step 5</div>
+                                        <div class="flow-step-title"><i class="fa-solid fa-user-doctor"></i> Medical Superintendent</div>
+                                        <div class="flow-step-desc">Medical Superintendent / PMD reviews</div>
+                                    </div>
+                                    <i class="fa-solid fa-arrow-right flow-arrow"></i>
+                                    <div class="flow-step resolved">
+                                        <div class="flow-step-label">Final</div>
+                                        <div class="flow-step-title"><i class="fa-solid fa-check-double"></i> Case Resolved</div>
+                                        <div class="flow-step-desc">Medical decision issued</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flow-branch" style="margin-top: 15px;">
+                                <div style="font-weight: 700; color: #8b5cf6; margin-bottom: 10px;">
+                                    <i class="fa-solid fa-times-circle"></i> NO - Administrative Closure
+                                </div>
+                                <div class="flow-row">
+                                    <div class="flow-step resolved">
+                                        <div class="flow-step-label">Final</div>
+                                        <div class="flow-step-title"><i class="fa-solid fa-check-double"></i> Case Resolved</div>
+                                        <div class="flow-step-desc">Provincial HR closes administratively</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Legend -->
+                    <div class="legend">
+                        <div class="legend-item">
+                            <div class="legend-box" style="background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%); border-color: #3b82f6;"></div>
+                            <span>Incident Reported</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-box" style="background: linear-gradient(135deg, #ede9fe 0%, #ddd6fe 100%); border-color: #8b5cf6;"></div>
+                            <span>Supervisor Level</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-box" style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); border-color: #f59e0b;"></div>
+                            <span>HOD Level</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-box" style="background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%); border-color: #ec4899;"></div>
+                            <span>Provincial HR</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-box" style="background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%); border-color: #10b981;"></div>
+                            <span>Medical Superintendent</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-box" style="background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%); border-color: #079b6d;"></div>
+                            <span>Resolved/Closed</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Level 4: Quaternary Facilities Workflow -->
+            <div id="quaternary" class="tab-content">
                 <div class="cbody">
                     <div class="workflow">
                         <div class="workflow-container">
@@ -321,8 +637,140 @@
                 </div>
             </div>
 
-            <!-- District Hospital Workflow -->
-            <div id="district" class="tab-content">
+            <!-- Level 4: Quaternary Facilities Workflow -->
+            <div id="quaternary" class="tab-content">
+                <div class="cbody">
+                    <div class="workflow">
+                        <div class="workflow-container">
+                            <div class="workflow-title">
+                                <i class="fa-solid fa-hospital"></i> Level 4: Quaternary Level Facilities
+                            </div>
+
+                            <div style="background: #dcfce7; border: 2px solid #10b981; border-radius: 10px; padding: 15px; margin-bottom: 20px;">
+                                <strong style="color: #065f46;">Facilities:</strong> Central Hospitals, Specialized Hospitals<br>
+                                <strong style="color: #065f46;">Characteristics:</strong> National specialized care level, has Central HR department
+                            </div>
+
+                            <!-- Flow Steps -->
+                            <div class="flow-row">
+                                <div class="flow-step start">
+                                    <div class="flow-step-label">Step 1</div>
+                                    <div class="flow-step-title"><i class="fa-solid fa-file-medical"></i> Incident Reported</div>
+                                    <div class="flow-step-desc">Worker reports injury/incident</div>
+                                </div>
+                                <i class="fa-solid fa-arrow-right flow-arrow"></i>
+                                <div class="flow-step supervisor">
+                                    <div class="flow-step-label">Step 2</div>
+                                    <div class="flow-step-title"><i class="fa-solid fa-user-tie"></i> Supervisor Review</div>
+                                    <div class="flow-step-desc">Supervisor investigates incident</div>
+                                </div>
+                                <i class="fa-solid fa-arrow-right flow-arrow"></i>
+                                <div class="flow-step hod">
+                                    <div class="flow-step-label">Step 3</div>
+                                    <div class="flow-step-title"><i class="fa-solid fa-user-gear"></i> Head of Department</div>
+                                    <div class="flow-step-desc">HOD reviews and submits report</div>
+                                </div>
+                                <i class="fa-solid fa-arrow-right flow-arrow"></i>
+                                <div class="flow-step hr">
+                                    <div class="flow-step-label">Step 4</div>
+                                    <div class="flow-step-title"><i class="fa-solid fa-users"></i> Central HR</div>
+                                    <div class="flow-step-desc">Central HR processes case</div>
+                                </div>
+                            </div>
+
+                            <div class="flow-condition">
+                                <i class="fa-solid fa-code-branch"></i> <strong>Decision Point:</strong> Does case need Chief Medical Officer review?
+                            </div>
+
+                            <!-- Branch 1: Needs CMO Review -->
+                            <div class="flow-branch">
+                                <div style="font-weight: 700; color: #f59e0b; margin-bottom: 10px;">
+                                    <i class="fa-solid fa-check-circle"></i> YES - Requires CMO/Medical Assessment
+                                </div>
+                                <div class="flow-row">
+                                    <div class="flow-step dmo">
+                                        <div class="flow-step-label">Step 5</div>
+                                        <div class="flow-step-title"><i class="fa-solid fa-user-doctor"></i> CMO / DMO Panel</div>
+                                        <div class="flow-step-desc">Chief Medical Officer or DMO assesses fitness to work</div>
+                                    </div>
+                                    <i class="fa-solid fa-arrow-right flow-arrow"></i>
+                                    <div class="flow-step resolved">
+                                        <div class="flow-step-label">Final</div>
+                                        <div class="flow-step-title"><i class="fa-solid fa-check-double"></i> Case Resolved</div>
+                                        <div class="flow-step-desc">Medical decision issued, case closed</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Branch 2: No CMO Needed -->
+                            <div class="flow-branch" style="margin-top: 15px;">
+                                <div style="font-weight: 700; color: #8b5cf6; margin-bottom: 10px;">
+                                    <i class="fa-solid fa-times-circle"></i> NO - Administrative Only
+                                </div>
+                                <div class="flow-row">
+                                    <div class="flow-step resolved">
+                                        <div class="flow-step-label">Final</div>
+                                        <div class="flow-step-title"><i class="fa-solid fa-check-double"></i> Case Resolved</div>
+                                        <div class="flow-step-desc">Central HR closes case administratively</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Legend -->
+                    <div class="legend">
+                        <div class="legend-item">
+                            <div class="legend-box" style="background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%); border-color: #3b82f6;"></div>
+                            <span>Incident Reported</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-box" style="background: linear-gradient(135deg, #ede9fe 0%, #ddd6fe 100%); border-color: #8b5cf6;"></div>
+                            <span>Supervisor Level</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-box" style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); border-color: #f59e0b;"></div>
+                            <span>HOD Level</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-box" style="background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%); border-color: #ec4899;"></div>
+                            <span>Central HR</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-box" style="background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%); border-color: #10b981;"></div>
+                            <span>CMO / DMO Panel</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-box" style="background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%); border-color: #079b6d;"></div>
+                            <span>Resolved/Closed</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected tab content
+            document.getElementById(tabName).classList.add('active');
+            
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>
                 <div class="cbody">
                     <div class="workflow">
                         <div class="workflow-container">

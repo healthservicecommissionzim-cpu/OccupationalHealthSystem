@@ -468,6 +468,27 @@ class Incident extends Model
 
     /**
      * Determine the HR review pool based on facility type (Smart Conditional Routing).
+     * 
+     * Zimbabwe Health Facility Hierarchy (4 Levels):
+     * 
+     * LEVEL 1: PRIMARY LEVEL (Basic Community Care)
+     * - Rural Health Centres
+     * - Rural Hospitals
+     * - Clinics
+     * - Polyclinics
+     * - Health Posts
+     * 
+     * LEVEL 2: SECONDARY LEVEL (District Referral)
+     * - District Hospitals
+     * - Mission Hospitals
+     * 
+     * LEVEL 3: TERTIARY LEVEL (Provincial Referral)
+     * - Provincial Hospitals
+     * - General Hospitals
+     * 
+     * LEVEL 4: QUATERNARY LEVEL (National Specialized Care)
+     * - Central Hospitals
+     * - Specialized Hospitals
      */
     public function determineReviewPool(): string
     {
@@ -475,55 +496,50 @@ class Incident extends Model
         $facility = $this->facility;
 
         /**
-         * Zimbabwe Health Facility Hierarchy & Routing Logic
+         * INCIDENT ESCALATION ROUTING BY FACILITY LEVEL
          * 
-         * PRIMARY LEVEL (No onsite HR) → District HR → DMO → PMD
-         * - Rural Health Centres
-         * - Health Posts
-         * - Clinics
-         * - Polyclinics
+         * PRIMARY LEVEL (No onsite HR):
+         * Flow: Incident → Supervisor/Sister-in-Charge → District HR → DMO/PMD
+         * Route: DISTRICT_HR_REVIEW
          * 
-         * SECONDARY LEVEL - Conditional Routing Based on Facility
+         * SECONDARY LEVEL (District Hospitals have resident HR):
+         * Flow: Incident → Supervisor → HOD → District HR → DMO → PMD
+         * Route: DISTRICT_HR_REVIEW
          * 
-         * SCENARIO A: District Hospital (Has Resident Local HR)
-         * → Resident Local HR → District HR → DMO → PMD
+         * TERTIARY LEVEL (Provincial Hospitals have Hospital HR):
+         * Flow: Incident → Supervisor → HOD → Provincial HR → Medical Superintendent → PMD
+         * Route: PROVINCIAL_HR_REVIEW
          * 
-         * SCENARIO B: Rural Hospital (No onsite HR)
-         * → District HR → DMO → PMD
-         * 
-         * SCENARIO C: Mission Hospital (No onsite HR)
-         * → District HR → DMO → PMD
-         * 
-         * TERTIARY LEVEL (Has Hospital HR)
-         * → Hospital HR → Medical Superintendent → PMD
-         * - Provincial Hospitals
-         * - General Hospitals
-         * 
-         * QUATERNARY LEVEL (Has Central HR)
-         * → Hospital HR → CMO
-         * - Central Hospital
+         * QUATERNARY LEVEL (Central Hospitals have Central HR):
+         * Flow: Incident → Supervisor → HOD → Central HR → CMO
+         * Route: CENTRAL_HR_REVIEW
          */
 
-        // Map facility types to HR review pools based on Zimbabwe health facility levels
         $poolMapping = [
-            // PRIMARY LEVEL - No onsite HR, routes through District
+            // ========== LEVEL 1: PRIMARY LEVEL ==========
+            // Basic community care facilities (No onsite HR)
+            // All route through District HR
             'Rural Health Centre' => 'DISTRICT_HR_REVIEW',
-            'Health Post' => 'DISTRICT_HR_REVIEW',
+            'Rural Hospital' => 'DISTRICT_HR_REVIEW',
             'Clinic' => 'DISTRICT_HR_REVIEW',
             'Polyclinic' => 'DISTRICT_HR_REVIEW',
+            'Health Post' => 'DISTRICT_HR_REVIEW',
             
-            // SECONDARY LEVEL - Conditional routing based on facility type
-            'District Hospital' => 'RESIDENT_LOCAL_HR_REVIEW',  // Has resident local HR
-            'Rural Hospital' => 'DISTRICT_HR_REVIEW',             // No onsite HR
-            'Mission Hospital' => 'DISTRICT_HR_REVIEW',           // No onsite HR
+            // ========== LEVEL 2: SECONDARY LEVEL ==========
+            // District referral hospitals (Has District HR)
+            'District Hospital' => 'DISTRICT_HR_REVIEW',
+            'Mission Hospital' => 'DISTRICT_HR_REVIEW',
             
-            // TERTIARY LEVEL - Has Hospital HR, escalates to Medical Superintendent
-            'Provincial Hospital' => 'HOSPITAL_HR_REVIEW',
-            'General Hospital' => 'HOSPITAL_HR_REVIEW',
-            'General Hospital / Designated District Referral' => 'HOSPITAL_HR_REVIEW',
+            // ========== LEVEL 3: TERTIARY LEVEL ==========
+            // Provincial referral hospitals (Has Provincial/Hospital HR)
+            'Provincial Hospital' => 'PROVINCIAL_HR_REVIEW',
+            'General Hospital' => 'PROVINCIAL_HR_REVIEW',
+            'General Hospital / Designated District Referral' => 'PROVINCIAL_HR_REVIEW',
             
-            // QUATERNARY LEVEL - Has Central HR, routes to CMO
+            // ========== LEVEL 4: QUATERNARY LEVEL ==========
+            // National specialized care (Has Central HR)
             'Central Hospital' => 'CENTRAL_HR_REVIEW',
+            'Specialised Hospital' => 'CENTRAL_HR_REVIEW',
         ];
 
         return $poolMapping[$facilityType] ?? 'DISTRICT_HR_REVIEW'; // Default to district if not found
