@@ -111,6 +111,49 @@
         .link.long { height: 38px; }
         .between { display: flex; justify-content: center; }
         .handoff { display: flex; flex-direction: column; align-items: center; gap: 0; }
+
+        /* Animated flow lines */
+        .flow-line {
+            position: absolute;
+            background: linear-gradient(90deg, transparent 0%, var(--brand) 50%, transparent 100%);
+            background-size: 200% 100%;
+            animation: flowPulse 2s ease-in-out infinite;
+        }
+        .flow-line-h { height: 2px; }
+        .flow-line-v { width: 2px; }
+        
+        @keyframes flowPulse {
+            0%, 100% { background-position: -100% 0; opacity: 0.4; }
+            50% { background-position: 100% 0; opacity: 1; }
+        }
+
+        /* Animated data packet dots */
+        .data-packet {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--brand);
+            box-shadow: 0 0 8px rgba(7, 155, 109, 0.6);
+            animation: dataFlow 3s ease-in-out infinite;
+        }
+        
+        @keyframes dataFlow {
+            0% { transform: translateX(-10px); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateX(calc(100% + 10px)); opacity: 0; }
+        }
+
+        /* Simultaneous parallel animation for 3a and 3b */
+        [data-seq="3"].parallel-animate {
+            animation: parallelGlow 3s ease-in-out infinite;
+        }
+        
+        @keyframes parallelGlow {
+            0%, 100% { box-shadow: 0 2px 8px rgba(16,26,49,.06); }
+            50% { box-shadow: 0 0 20px rgba(7, 155, 109, 0.4), 0 2px 8px rgba(16,26,49,.06); }
+        }
         .handoff .lbl { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; color: #8a95a5; background: var(--bg); padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line); margin: -1px 0; z-index: 1; }
 
         /* Branching */
@@ -188,6 +231,7 @@
         @media (prefers-reduced-motion: reduce) {
             * { animation: none !important; transition: none !important; }
             html { scroll-behavior: auto; }
+            .data-packet, .flow-line, .parallel-animate { animation: none !important; }
         }
         @media print {
             body { background: #fff; }
@@ -282,7 +326,7 @@
                                 <div style="position: relative; display: flex; justify-content: center; align-items: center; margin: 20px 0;">
                                     <!-- Left side: Immediate Response -->
                                     <div style="position: absolute; left: 0; transform: translateX(-110%); width: 180px;">
-                                        <div class="node" data-seq="3" data-step="3" style="--c:#10b981; --soft:#d1fae5;">
+                                        <div class="node parallel-animate" data-seq="3" data-step="3" style="--c:#10b981; --soft:#d1fae5;">
                                             <span class="badge">3a</span>
                                             <span class="node-ico"><i class="fa-solid fa-truck-medical"></i></span>
                                             <div class="node-txt">
@@ -290,8 +334,10 @@
                                                 <div class="node-sub" style="font-size: 10px;">First aid care</div>
                                             </div>
                                         </div>
-                                        <!-- Connecting line -->
-                                        <div style="position: absolute; top: 50%; right: -20px; width: 20px; height: 2px; background: var(--line-strong);"></div>
+                                        <!-- Animated connecting line -->
+                                        <div style="position: absolute; top: 50%; right: -20px; width: 20px; height: 2px; background: var(--line-strong);">
+                                            <div class="data-packet" style="top: -3px; left: 0;"></div>
+                                        </div>
                                     </div>
 
                                     <!-- Center: Register node -->
@@ -302,11 +348,14 @@
                                             <div class="node-title">Register the Injury</div>
                                             <div class="node-sub">Record the case in the system</div>
                                         </div>
+                                        <!-- Pulse indicator showing data flowing out to sides -->
+                                        <div style="position: absolute; left: 0; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -15px; border-radius: 50%; background: var(--brand); animation: pulse 2s ease-in-out infinite;"></div>
+                                        <div style="position: absolute; right: 0; top: 50%; width: 10px; height: 10px; margin: -5px -15px 0 0; border-radius: 50%; background: var(--brand); animation: pulse 2s ease-in-out infinite;"></div>
                                     </div>
 
                                     <!-- Right side: Witness Statements -->
                                     <div style="position: absolute; right: 0; transform: translateX(110%); width: 180px;">
-                                        <div class="node" data-seq="3" data-step="3" style="--c:#f59e0b; --soft:#fef3c7;">
+                                        <div class="node parallel-animate" data-seq="3" data-step="3" style="--c:#f59e0b; --soft:#fef3c7;">
                                             <span class="badge">3b</span>
                                             <span class="node-ico"><i class="fa-solid fa-users-viewfinder"></i></span>
                                             <div class="node-txt">
@@ -314,8 +363,10 @@
                                                 <div class="node-sub" style="font-size: 10px;">Collect reports</div>
                                             </div>
                                         </div>
-                                        <!-- Connecting line -->
-                                        <div style="position: absolute; top: 50%; left: -20px; width: 20px; height: 2px; background: var(--line-strong);"></div>
+                                        <!-- Animated connecting line -->
+                                        <div style="position: absolute; top: 50%; left: -20px; width: 20px; height: 2px; background: var(--line-strong);">
+                                            <div class="data-packet" style="top: -3px; left: 0; animation-delay: 0.1s;"></div>
+                                        </div>
                                     </div>
                                 </div>
 
