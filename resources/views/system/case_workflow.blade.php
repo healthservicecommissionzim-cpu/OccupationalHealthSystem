@@ -405,12 +405,21 @@
                         <section class="stage" style="--c:#4f46e5; --soft:#eef2ff;">
                             <div class="stage-tag"><i class="fa-solid fa-city"></i> Provincial level</div>
                             <div class="stage-body">
-                                <div class="node" data-seq="9" data-step="7">
+                                <div class="node" data-seq="9" data-step="7" style="--c:#4f46e5; --soft:#eef2ff;">
                                     <span class="badge">7</span>
                                     <span class="node-ico"><i class="fa-solid fa-stethoscope"></i></span>
                                     <div class="node-txt">
                                         <div class="node-title">PMD</div>
                                         <div class="node-sub">Provincial Medical Director</div>
+                                    </div>
+                                </div>
+
+                                <!-- CC Notification -->
+                                <div style="margin-top: 16px; padding: 10px 14px; background: #fef3c7; border: 1px dashed #f59e0b; border-radius: 10px; max-width: 360px; display: flex; align-items: center; gap: 10px;">
+                                    <i class="fa-solid fa-copy" style="color: #d97706; font-size: 16px;"></i>
+                                    <div style="font-size: 11.5px; color: #92400e;">
+                                        <strong style="font-weight: 700;">CC: HR Notified</strong><br>
+                                        <span style="font-size: 10.5px; color: #b45309;">HR receives copy to stay in the loop</span>
                                     </div>
                                 </div>
                             </div>
