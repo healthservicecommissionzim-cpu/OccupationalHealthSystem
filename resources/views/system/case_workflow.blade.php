@@ -159,6 +159,7 @@
         }
         @media (max-width: 720px) {
             .branches { grid-template-columns: 1fr; }
+            .diagram > div[style*="grid-template-columns: 1fr 1fr 1fr"] { grid-template-columns: 1fr !important; }
             .branch::before, .branch .join { display: none; }
             .branch { padding: 20px 0; }
             .branch::after { height: 20px; }
@@ -275,16 +276,29 @@
                                     </div>
                                 </div>
 
-                                <!-- Branch out: Immediate Response (parallel) -->
-                                <div class="branches">
+                                <!-- Branch out: Parallel activities -->
+                                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; width: 100%; margin-top: 0;">
                                     <!-- Left: Immediate Response -->
                                     <div class="branch" data-branch="all">
                                         <div class="node" data-seq="3" data-step="3" style="--c:#10b981; --soft:#d1fae5;">
-                                            <span class="badge">3</span>
+                                            <span class="badge">3a</span>
                                             <span class="node-ico"><i class="fa-solid fa-truck-medical"></i></span>
                                             <div class="node-txt">
                                                 <div class="node-title">Immediate Response</div>
                                                 <div class="node-sub">First aid and urgent care</div>
+                                            </div>
+                                        </div>
+                                        <div class="join"></div>
+                                    </div>
+
+                                    <!-- Center: Witness Statements -->
+                                    <div class="branch" data-branch="all">
+                                        <div class="node" data-seq="3" data-step="3" style="--c:#f59e0b; --soft:#fef3c7;">
+                                            <span class="badge">3b</span>
+                                            <span class="node-ico"><i class="fa-solid fa-users-viewfinder"></i></span>
+                                            <div class="node-txt">
+                                                <div class="node-title">Witness Statements</div>
+                                                <div class="node-sub">Collect witness reports</div>
                                             </div>
                                         </div>
                                         <div class="join"></div>
