@@ -424,9 +424,12 @@
                                             <span class="node-ico"><i class="fa-solid fa-user-nurse"></i></span>
                                             <div class="node-txt">
                                                 <div class="node-title">Sister-in-Charge</div>
-                                                <div class="node-sub">First-line review</div>
+                                                <div class="node-sub">Goes directly to District HR</div>
                                             </div>
                                         </div>
+                                        <!-- 
+                                        REMOVED: Redirect to MoHCC District HR step
+                                        This intermediary step has been removed - Sister-in-Charge now flows directly to District HR
                                         <div class="link"></div>
                                         <div class="node" data-seq="6" data-step="4">
                                             <span class="badge">4b</span>
@@ -436,6 +439,7 @@
                                                 <div class="node-sub">Hand-off to the district</div>
                                             </div>
                                         </div>
+                                        -->
                                         <div class="join"></div>
                                     </div>
                                 </div>
