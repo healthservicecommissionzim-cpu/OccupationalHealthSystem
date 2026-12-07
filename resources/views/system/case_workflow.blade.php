@@ -122,115 +122,108 @@
                     <div class="workflow">
                         <div class="workflow-container">
                             <div class="workflow-title">
-                                <i class="fa-solid fa-house-chimney-medical"></i> Level 1: Primary Level Facilities
-                            </div>
-                            
-                            <div style="background: #f0f9ff; border: 2px solid #3b82f6; border-radius: 10px; padding: 15px; margin-bottom: 20px;">
-                                <strong style="color: #1e40af;">Facilities:</strong> Rural Health Centres (RHC), Clinics, Health Posts, Rural Hospitals, Polyclinics<br>
-                                <strong style="color: #1e40af;">Characteristics:</strong> Basic community care level, no onsite HR department
+                                <i class="fa-solid fa-house-chimney-medical"></i> Injury on Duty (IOD) Reporting Flow - Primary-Level Health Facilities in Zimbabwe
                             </div>
 
-                            <!-- Flow Steps -->
-                            <div class="flow-row">
+                            <!-- Step 1: Injury Occurs -->
+                            <div class="flow-row" style="justify-content: center; margin-bottom: 20px;">
                                 <div class="flow-step start">
-                                    <div class="flow-step-label">Step 1</div>
+                                    <div class="flow-step-label">1</div>
                                     <div class="flow-step-title"><i class="fa-solid fa-user-injured"></i> Injury Occurs</div>
-                                    <div class="flow-step-desc">Worker is injured while on duty</div>
                                 </div>
-                                <i class="fa-solid fa-arrow-right flow-arrow"></i>
+                            </div>
+                            <div style="text-align: center; margin-bottom: 20px;">
+                                <i class="fa-solid fa-arrow-down flow-arrow" style="transform: rotate(90deg);"></i>
+                            </div>
+
+                            <!-- Step 2: Immediate Response -->
+                            <div class="flow-row" style="justify-content: center; margin-bottom: 20px;">
                                 <div class="flow-step" style="background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%); border-color: #3b82f6;">
-                                    <div class="flow-step-label">Step 2</div>
+                                    <div class="flow-step-label">2</div>
                                     <div class="flow-step-title"><i class="fa-solid fa-first-aid"></i> Immediate Response</div>
-                                    <div class="flow-step-desc">First aid provided, record incident in register</div>
                                 </div>
-                                <i class="fa-solid fa-arrow-right flow-arrow"></i>
+                            </div>
+                            <div style="text-align: center; margin-bottom: 20px;">
+                                <i class="fa-solid fa-arrow-down flow-arrow" style="transform: rotate(90deg);"></i>
+                            </div>
+
+                            <!-- Step 3: Register the Injury -->
+                            <div class="flow-row" style="justify-content: center; margin-bottom: 20px;">
                                 <div class="flow-step start">
-                                    <div class="flow-step-label">Step 3</div>
+                                    <div class="flow-step-label">3</div>
                                     <div class="flow-step-title"><i class="fa-solid fa-laptop-medical"></i> Register the Injury</div>
-                                    <div class="flow-step-desc">Details entered in system (within 24 hours)</div>
                                 </div>
                             </div>
-
-                            <div class="flow-condition">
-                                <i class="fa-solid fa-code-branch"></i> <strong>Decision Point:</strong> What Type of Facility?
+                            <div style="text-align: center; margin-bottom: 20px;">
+                                <i class="fa-solid fa-arrow-down flow-arrow" style="transform: rotate(90deg);"></i>
                             </div>
 
-                            <!-- Branch 1: Polyclinic / Rural Hospital -->
-                            <div class="flow-branch">
-                                <div style="font-weight: 700; color: #3b82f6; margin-bottom: 10px;">
-                                    <i class="fa-solid fa-hospital"></i> Polyclinic / Rural Hospital
-                                </div>
-                                <div class="flow-row">
-                                    <div class="flow-step supervisor">
-                                        <div class="flow-step-label">Step 4A</div>
-                                        <div class="flow-step-title"><i class="fa-solid fa-user-tie"></i> Departmental Supervisor</div>
-                                        <div class="flow-step-desc">Verifies duty roster and witness statements</div>
+                            <!-- Step 4: Decision - What Type of Facility? -->
+                            <div class="flow-condition" style="max-width: 400px; margin: 0 auto 30px;">
+                                <div style="font-weight: 700; text-align: center; font-size: 14px;">4. What Type of Facility?</div>
+                            </div>
+
+                            <!-- Two Branches Side by Side -->
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 30px;">
+                                <!-- Left Branch: Polyclinic / Rural Hospital -->
+                                <div>
+                                    <div style="text-align: center; margin-bottom: 15px;">
+                                        <div style="background: #dbeafe; border: 2px solid #3b82f6; border-radius: 20px; padding: 10px; display: inline-block; font-weight: 700; color: #1e40af;">
+                                            Polyclinic / Rural Hospital
+                                        </div>
                                     </div>
-                                    <i class="fa-solid fa-arrow-right flow-arrow"></i>
+                                    <div style="text-align: center; margin-bottom: 15px;">
+                                        <i class="fa-solid fa-arrow-down flow-arrow" style="transform: rotate(90deg);"></i>
+                                    </div>
+                                    <div class="flow-step supervisor" style="margin-bottom: 15px;">
+                                        <div class="flow-step-title"><i class="fa-solid fa-clipboard-check"></i> Departmental Supervisor</div>
+                                    </div>
+                                    <div style="text-align: center; margin-bottom: 15px;">
+                                        <i class="fa-solid fa-arrow-down flow-arrow" style="transform: rotate(90deg);"></i>
+                                    </div>
                                     <div class="flow-step supervisor">
-                                        <div class="flow-step-label">Step 5A</div>
-                                        <div class="flow-step-title"><i class="fa-solid fa-user-gear"></i> Facility Manager / Matron</div>
-                                        <div class="flow-step-desc">Reviews investigation, approves within 24-48 hours</div>
+                                        <div class="flow-step-title"><i class="fa-solid fa-magnifying-glass"></i> Facility Manager / Matron</div>
                                     </div>
                                 </div>
-                            </div>
 
-                            <!-- Branch 2: RHC / Clinic / Health Post -->
-                            <div class="flow-branch" style="margin-top: 15px;">
-                                <div style="font-weight: 700; color: #10b981; margin-bottom: 10px;">
-                                    <i class="fa-solid fa-clinic-medical"></i> RHC / Clinic / Health Post
-                                </div>
-                                <div class="flow-row">
-                                    <div class="flow-step supervisor">
-                                        <div class="flow-step-label">Step 4B</div>
+                                <!-- Right Branch: RHC / Clinic / Health Post -->
+                                <div>
+                                    <div style="text-align: center; margin-bottom: 15px;">
+                                        <div style="background: #dbeafe; border: 2px solid #3b82f6; border-radius: 20px; padding: 10px; display: inline-block; font-weight: 700; color: #1e40af;">
+                                            RHC / Clinic / Health Post
+                                        </div>
+                                    </div>
+                                    <div style="text-align: center; margin-bottom: 15px;">
+                                        <i class="fa-solid fa-arrow-down flow-arrow" style="transform: rotate(90deg);"></i>
+                                    </div>
+                                    <div class="flow-step supervisor" style="margin-bottom: 15px;">
                                         <div class="flow-step-title"><i class="fa-solid fa-user-nurse"></i> Sister-in-Charge</div>
-                                        <div class="flow-step-desc">Verifies duty status and witness accounts</div>
                                     </div>
-                                    <i class="fa-solid fa-arrow-right flow-arrow"></i>
-                                    <div class="flow-step hr" style="background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%); border-color: #6366f1;">
-                                        <div class="flow-step-label">Step 5B</div>
+                                    <div style="text-align: center; margin-bottom: 15px;">
+                                        <i class="fa-solid fa-arrow-down flow-arrow" style="transform: rotate(90deg);"></i>
+                                    </div>
+                                    <div class="flow-step" style="background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%); border-color: #6366f1;">
                                         <div class="flow-step-title"><i class="fa-solid fa-users"></i> Redirect to MoHCC District HR</div>
-                                        <div class="flow-step-desc">Case forwarded for further processing</div>
                                     </div>
                                 </div>
                             </div>
 
-                            <!-- Both paths converge -->
-                            <div style="margin-top: 20px; text-align: center; font-weight: 700; color: #059669;">
-                                <i class="fa-solid fa-arrow-down"></i> Both Paths Converge <i class="fa-solid fa-arrow-down"></i>
-                            </div>
-
-                            <div class="flow-row" style="margin-top: 15px; justify-content: center;">
-                                <div class="flow-step resolved" style="background: linear-gradient(135deg, #064e3b 0%, #065f46 100%); border-color: #047857; color: white;">
-                                    <div class="flow-step-label" style="color: #d1fae5;">Final Step</div>
-                                    <div class="flow-step-title" style="color: white;"><i class="fa-solid fa-check-double"></i> Follow Through</div>
-                                    <div class="flow-step-desc" style="color: #d1fae5;">MoHCC District HR collects payslip and medical report, checks documents before claim processed</div>
+                            <!-- Branches Converge -->
+                            <div style="text-align: center; margin: 30px 0;">
+                                <div style="display: flex; align-items: center; justify-content: center; gap: 20px;">
+                                    <div style="height: 2px; width: 150px; background: #cbd5e1;"></div>
+                                    <i class="fa-solid fa-arrow-down flow-arrow" style="transform: rotate(90deg);"></i>
+                                    <div style="height: 2px; width: 150px; background: #cbd5e1;"></div>
                                 </div>
                             </div>
-                        </div>
-                    </div>
 
-                    <!-- Legend -->
-                    <div class="legend">
-                        <div class="legend-item">
-                            <div class="legend-box" style="background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%); border-color: #10b981;"></div>
-                            <span>Injury Occurs / Register</span>
-                        </div>
-                        <div class="legend-item">
-                            <div class="legend-box" style="background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%); border-color: #3b82f6;"></div>
-                            <span>Immediate Response</span>
-                        </div>
-                        <div class="legend-item">
-                            <div class="legend-box" style="background: linear-gradient(135deg, #ede9fe 0%, #ddd6fe 100%); border-color: #8b5cf6;"></div>
-                            <span>Supervisor / Sister-in-Charge</span>
-                        </div>
-                        <div class="legend-item">
-                            <div class="legend-box" style="background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%); border-color: #6366f1;"></div>
-                            <span>Redirect to District HR</span>
-                        </div>
-                        <div class="legend-item">
-                            <div class="legend-box" style="background: linear-gradient(135deg, #064e3b 0%, #065f46 100%); border-color: #047857;"></div>
-                            <span>MoHCC District HR Follow Through</span>
+                            <!-- Step 5: Follow Through -->
+                            <div class="flow-row" style="justify-content: center;">
+                                <div class="flow-step resolved" style="background: linear-gradient(135deg, #064e3b 0%, #065f46 100%); border-color: #047857; max-width: 500px;">
+                                    <div class="flow-step-label" style="color: #d1fae5;">5</div>
+                                    <div class="flow-step-title" style="color: white;"><i class="fa-solid fa-check-circle"></i> Follow Through</div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
