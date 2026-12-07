@@ -240,8 +240,8 @@
                     <!-- Stepper -->
                     <nav class="stepper" id="stepper" aria-label="Jump to step">
                         <button type="button" class="st" data-go="1"><b>1</b>Injury</button>
-                        <button type="button" class="st" data-go="2"><b>2</b>Response</button>
-                        <button type="button" class="st" data-go="3"><b>3</b>Register</button>
+                        <button type="button" class="st" data-go="2"><b>2</b>Register</button>
+                        <button type="button" class="st" data-go="3"><b>3</b>Response</button>
                         <button type="button" class="st" data-go="4"><b>4</b>Facility type</button>
                         <button type="button" class="st" data-go="5"><b>5</b>District HR</button>
                         <button type="button" class="st" data-go="6"><b>6</b>DMO</button>
@@ -256,7 +256,7 @@
                             <div class="stage-tag"><i class="fa-solid fa-hospital"></i> Facility level</div>
                             <div class="stage-body">
 
-                                <div class="node" data-seq="1" data-step="1">
+                                <div class="node" data-seq="1" data-step="1" style="--c:#3b82f6; --soft:#eff6ff;">
                                     <span class="badge">1</span>
                                     <span class="node-ico"><i class="fa-solid fa-user-injured"></i></span>
                                     <div class="node-txt">
@@ -266,32 +266,42 @@
                                 </div>
                                 <div class="link"></div>
 
-                                <div class="node" data-seq="2" data-step="2">
+                                <div class="node" data-seq="2" data-step="2" style="--c:#3b82f6; --soft:#eff6ff;">
                                     <span class="badge">2</span>
-                                    <span class="node-ico"><i class="fa-solid fa-truck-medical"></i></span>
-                                    <div class="node-txt">
-                                        <div class="node-title">Immediate Response</div>
-                                        <div class="node-sub">First aid and urgent care</div>
-                                    </div>
-                                </div>
-                                <div class="link"></div>
-
-                                <div class="node" data-seq="3" data-step="3">
-                                    <span class="badge">3</span>
                                     <span class="node-ico"><i class="fa-solid fa-laptop-medical"></i></span>
                                     <div class="node-txt">
                                         <div class="node-title">Register the Injury</div>
                                         <div class="node-sub">Record the case in the system</div>
                                     </div>
                                 </div>
-                                <div class="link"></div>
 
-                                <div class="node decision" data-seq="4" data-step="4">
-                                    <span class="badge"><i class="fa-solid fa-code-branch"></i></span>
-                                    <span class="node-ico"><i class="fa-solid fa-circle-question"></i></span>
-                                    <div class="node-txt">
-                                        <div class="node-title">4. What Type of Facility?</div>
-                                        <div class="node-sub">Decision: determines who reviews first</div>
+                                <!-- Branch out: Immediate Response (parallel) -->
+                                <div class="branches">
+                                    <!-- Left: Immediate Response -->
+                                    <div class="branch" data-branch="all">
+                                        <div class="node" data-seq="3" data-step="3" style="--c:#10b981; --soft:#d1fae5;">
+                                            <span class="badge">3</span>
+                                            <span class="node-ico"><i class="fa-solid fa-truck-medical"></i></span>
+                                            <div class="node-txt">
+                                                <div class="node-title">Immediate Response</div>
+                                                <div class="node-sub">First aid and urgent care</div>
+                                            </div>
+                                        </div>
+                                        <div class="join"></div>
+                                    </div>
+
+                                    <!-- Right: Continue to Decision -->
+                                    <div class="branch" data-branch="all">
+                                        <div class="link"></div>
+                                        <div class="node decision" data-seq="4" data-step="4">
+                                            <span class="badge"><i class="fa-solid fa-code-branch"></i></span>
+                                            <span class="node-ico"><i class="fa-solid fa-circle-question"></i></span>
+                                            <div class="node-txt">
+                                                <div class="node-title">4. What Type of Facility?</div>
+                                                <div class="node-sub">Decision: determines who reviews first</div>
+                                            </div>
+                                        </div>
+                                        <div class="join"></div>
                                     </div>
                                 </div>
 
