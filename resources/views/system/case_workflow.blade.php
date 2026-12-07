@@ -10,294 +10,599 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
     <style>
+        :root {
+            --brand: #079b6d;
+            --brand-dark: #057a56;
+            --brand-soft: #e9f8f3;
+            --ink: #101a31;
+            --text: #263149;
+            --muted: #718096;
+            --line: #e1e7ee;
+            --line-strong: #cbd5e1;
+            --bg: #f5f7fa;
+            --amber: #f59e0b;
+        }
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { margin: 0; background: #f5f7fa; color: #263149; font: 14px Inter, 'Segoe UI', Arial, sans-serif; }
-        .page { max-width: 1600px; margin: auto; padding: 35px 25px 70px; }
-        
-        /* Header */
-        .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 25px; }
+        html { scroll-behavior: smooth; }
+        body { background: var(--bg); color: var(--text); font: 14px/1.5 Inter, 'Segoe UI', Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+        .page { max-width: 1280px; margin: auto; padding: 35px 25px 70px; }
+        button { font-family: inherit; }
+        :focus-visible { outline: 3px solid rgba(7,155,109,.45); outline-offset: 2px; }
+
+        /* ---------- Header ---------- */
+        .header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 24px; }
         .head { display: flex; gap: 14px; }
-        .icon { width: 46px; height: 46px; border-radius: 12px; background: #e9f8f3; color: #079b6d; display: grid; place-items: center; font-size: 22px; }
-        .title { margin: 0; color: #101a31; font-size: 24px; font-weight: 750; }
-        .sub { margin-top: 5px; color: #718096; font-size: 13px; }
-        .case { display: inline-block; margin-top: 9px; padding: 5px 10px; border-radius: 6px; background: #eef2f6; color: #5d687b; font-size: 11px; font-weight: 700; }
-        .back { padding: 10px 17px; border: 1px solid #ccd6df; border-radius: 8px; background: white; color: #101a31; font-weight: 650; font-size: 12px; text-decoration: none; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 6px; }
-        .back:hover { background: #f8fafb; }
-        
-        /* Card */
-        .card { background: #fff; border: 1px solid #e1e7ee; border-radius: 14px; box-shadow: 0 8px 25px rgba(16,26,49,.06); overflow: hidden; margin-bottom: 22px; }
-        .chead { padding: 18px 22px; border-bottom: 1px solid #e1e7ee; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-        .ctitle { display: flex; align-items: center; gap: 9px; color: #101a31; font-size: 12px; font-weight: 750; text-transform: uppercase; letter-spacing: .55px; }
-        .cbody { padding: 30px; }
-        
-        /* Tabs */
-        .tabs { display: flex; gap: 8px; padding: 0 22px; border-bottom: 1px solid #e1e7ee; overflow-x: auto; }
-        .tab { padding: 12px 20px; border: none; background: transparent; color: #8a95a5; font-size: 12px; font-weight: 650; cursor: pointer; border-bottom: 3px solid transparent; transition: all 0.2s; white-space: nowrap; }
-        .tab.active { color: #079b6d; border-bottom-color: #079b6d; }
+        .icon { width: 48px; height: 48px; flex: none; border-radius: 13px; background: var(--brand-soft); color: var(--brand); display: grid; place-items: center; font-size: 22px; }
+        .title { color: var(--ink); font-size: 26px; font-weight: 800; letter-spacing: -.3px; line-height: 1.2; }
+        .sub { margin-top: 5px; color: var(--muted); font-size: 13px; max-width: 560px; }
+        .case { display: inline-block; margin-top: 10px; padding: 4px 10px; border-radius: 6px; background: #eef2f6; color: #5d687b; font-size: 11px; font-weight: 700; }
+        .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+        .btn { padding: 10px 16px; border: 1px solid #ccd6df; border-radius: 9px; background: #fff; color: var(--ink); font-weight: 650; font-size: 12px; text-decoration: none; cursor: pointer; transition: all .2s; display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+        .btn:hover { background: #f8fafb; border-color: #b9c6d2; }
+        .btn.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+        .btn.primary:hover { background: var(--brand-dark); }
+
+        /* ---------- Summary stats ---------- */
+        .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 22px; }
+        .stat { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: flex; align-items: center; gap: 12px; }
+        .stat i { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; background: var(--brand-soft); color: var(--brand); font-size: 15px; }
+        .stat b { display: block; font-size: 20px; line-height: 1.1; color: var(--ink); font-weight: 800; }
+        .stat span { font-size: 11px; color: var(--muted); font-weight: 600; }
+
+        /* ---------- Card & tabs ---------- */
+        .card { background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 8px 25px rgba(16,26,49,.06); overflow: hidden; }
+        .tabs { display: flex; gap: 6px; padding: 0 18px; border-bottom: 1px solid var(--line); overflow-x: auto; background: #fbfcfd; }
+        .tab { padding: 15px 18px; border: none; background: transparent; color: #8a95a5; font-size: 12.5px; font-weight: 650; cursor: pointer; border-bottom: 3px solid transparent; transition: color .2s, border-color .2s; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; }
+        .tab .lvl { width: 22px; height: 22px; border-radius: 50%; background: #eef2f6; color: #8a95a5; display: grid; place-items: center; font-size: 11px; font-weight: 800; transition: all .2s; }
+        .tab small { font-weight: 500; opacity: .75; }
+        .tab.active { color: var(--brand); border-bottom-color: var(--brand); }
+        .tab.active .lvl { background: var(--brand); color: #fff; }
         .tab:hover:not(.active) { color: #4e596c; }
-        
         .tab-content { display: none; }
-        .tab-content.active { display: block; }
-        
-        /* Workflow Diagram */
-        .workflow { max-width: 100%; overflow-x: auto; padding: 20px; }
-        .workflow-container { min-width: 800px; }
-        
-        .workflow-title { font-size: 18px; font-weight: 700; color: #101a31; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #e1e7ee; }
-        
-        .flow-row { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; }
-        
-        .flow-step { background: #fff; border: 2px solid #e1e7ee; border-radius: 12px; padding: 16px 20px; min-width: 200px; position: relative; transition: all 0.3s; }
-        .flow-step:hover { border-color: #079b6d; box-shadow: 0 4px 16px rgba(7, 155, 109, 0.15); transform: translateY(-2px); }
-        
-        .flow-step.start { border-color: #3b82f6; background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%); }
-        .flow-step.supervisor { border-color: #8b5cf6; background: linear-gradient(135deg, #ede9fe 0%, #ddd6fe 100%); }
-        .flow-step.resolved { border-color: #079b6d; background: linear-gradient(135deg, #064e3b 0%, #065f46 100%); font-weight: 700; }
-        
-        .flow-step-label { font-size: 11px; font-weight: 700; color: #8a95a5; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
-        .flow-step-title { font-size: 14px; font-weight: 700; color: #101a31; margin-bottom: 4px; }
-        
-        .flow-arrow { color: #cbd5e1; font-size: 24px; flex-shrink: 0; }
-        
-        .flow-condition { background: #fef3c7; border: 2px dashed #f59e0b; border-radius: 8px; padding: 12px 16px; font-size: 11px; color: #92400e; font-weight: 600; margin: 10px 0; }
-        
-        /* Coming Soon */
-        .coming-soon { text-align: center; padding: 80px 20px; }
-        .coming-soon i { font-size: 64px; color: #cbd5e1; margin-bottom: 20px; }
-        .coming-soon h3 { font-size: 24px; font-weight: 700; color: #4e596c; margin-bottom: 10px; }
-        .coming-soon p { color: #8a95a5; font-size: 14px; }
-        
-        /* Responsive */
+        .tab-content.active { display: block; animation: fade .35s ease; }
+        @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+        .cbody { padding: 28px 30px 36px; }
+
+        /* ---------- Toolbar ---------- */
+        .toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; margin-bottom: 22px; }
+        .workflow-title { font-size: 17px; font-weight: 750; color: var(--ink); display: flex; align-items: center; gap: 10px; }
+        .workflow-title i { color: var(--brand); }
+        .workflow-title small { display: block; font-size: 12px; font-weight: 500; color: var(--muted); margin-top: 2px; }
+        .tools { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+        .seg { display: inline-flex; background: #eef2f6; border-radius: 10px; padding: 3px; }
+        .seg button { border: 0; background: transparent; padding: 7px 12px; border-radius: 8px; font-size: 12px; font-weight: 650; color: #5d687b; cursor: pointer; transition: all .2s; }
+        .seg button.on { background: #fff; color: var(--ink); box-shadow: 0 1px 4px rgba(16,26,49,.12); }
+
+        /* ---------- Stepper ---------- */
+        .stepper { display: flex; gap: 6px; overflow-x: auto; padding: 4px 2px 14px; margin-bottom: 8px; }
+        .st { flex: 1 0 auto; min-width: 96px; border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 8px 10px; cursor: pointer; display: flex; align-items: center; gap: 8px; text-align: left; transition: all .2s; font-size: 11px; font-weight: 650; color: #5d687b; }
+        .st b { width: 22px; height: 22px; border-radius: 50%; background: #eef2f6; display: grid; place-items: center; font-size: 11px; color: #5d687b; flex: none; transition: all .2s; }
+        .st:hover { border-color: var(--brand); color: var(--ink); }
+        .st.on { border-color: var(--brand); background: var(--brand-soft); color: var(--brand-dark); }
+        .st.on b { background: var(--brand); color: #fff; }
+        .st.done b { background: #d1fae5; color: var(--brand-dark); }
+
+        /* ---------- Diagram ---------- */
+        .diagram { max-width: 880px; margin: 0 auto; }
+
+        .stage { border-radius: 18px; padding: 16px 18px 22px; background: var(--soft); border: 1px solid color-mix(in srgb, var(--c) 22%, white); position: relative; }
+        .stage-tag { display: inline-flex; align-items: center; gap: 7px; padding: 4px 11px; border-radius: 999px; background: var(--c); color: #fff; font-size: 10.5px; font-weight: 800; letter-spacing: .7px; text-transform: uppercase; margin-bottom: 16px; }
+        .stage-body { display: flex; flex-direction: column; align-items: center; }
+
+        /* Node */
+        .node { width: min(360px, 100%); display: flex; align-items: center; gap: 13px; padding: 13px 16px; background: #fff; border: 1.5px solid color-mix(in srgb, var(--c) 35%, white); border-radius: 14px; box-shadow: 0 2px 8px rgba(16,26,49,.06); position: relative; transition: transform .25s, box-shadow .25s, border-color .25s, opacity .3s; cursor: default; }
+        .node:hover { transform: translateY(-2px); border-color: var(--c); box-shadow: 0 8px 22px color-mix(in srgb, var(--c) 22%, transparent); }
+        .badge { width: 32px; height: 32px; border-radius: 50%; flex: none; display: grid; place-items: center; background: var(--c); color: #fff; font-size: 12px; font-weight: 800; box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 16%, white); }
+        .node-ico { width: 38px; height: 38px; border-radius: 10px; flex: none; display: grid; place-items: center; background: var(--soft); color: var(--c); font-size: 16px; }
+        .node-txt { min-width: 0; }
+        .node-title { font-weight: 750; font-size: 14px; color: var(--ink); line-height: 1.25; }
+        .node-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; line-height: 1.3; }
+        .node.active { border-color: var(--c); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 25%, transparent), 0 10px 26px color-mix(in srgb, var(--c) 28%, transparent); transform: scale(1.03); z-index: 2; }
+        .node.done::after { content: "\f00c"; font-family: "Font Awesome 6 Free"; font-weight: 900; position: absolute; top: -8px; right: -8px; width: 20px; height: 20px; border-radius: 50%; background: var(--brand); color: #fff; font-size: 9px; display: grid; place-items: center; border: 2px solid #fff; }
+        .node.pulse { animation: pulse .9s ease 2; }
+        @keyframes pulse { 50% { box-shadow: 0 0 0 8px color-mix(in srgb, var(--c) 30%, transparent); } }
+
+        .node.final { background: linear-gradient(135deg, #064e3b, #047857); border-color: #047857; }
+        .node.final .node-title { color: #fff; }
+        .node.final .node-sub { color: #a7f3d0; }
+        .node.final .node-ico { background: rgba(255,255,255,.14); color: #fff; }
+        .node.final .badge { background: #fff; color: #047857; box-shadow: 0 0 0 4px rgba(255,255,255,.18); }
+
+        .node.decision { background: #fffbeb; border: 2px dashed var(--amber); --c: #d97706; --soft: #fef3c7; }
+        .node.decision .node-title { color: #92400e; }
+        .node.decision .node-sub { color: #b45309; }
+
+        /* Connector links */
+        .link { width: 2px; height: 30px; background: var(--line-strong); margin: 0 auto; position: relative; flex: none; }
+        .link::after { content: ""; position: absolute; bottom: -1px; left: 50%; transform: translateX(-50%); border: 5px solid transparent; border-top: 7px solid var(--line-strong); border-bottom: 0; }
+        .link.long { height: 38px; }
+        .between { display: flex; justify-content: center; }
+        .handoff { display: flex; flex-direction: column; align-items: center; gap: 0; }
+        .handoff .lbl { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; color: #8a95a5; background: var(--bg); padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line); margin: -1px 0; z-index: 1; }
+
+        /* Branching */
+        .branches { display: grid; grid-template-columns: 1fr 1fr; width: 100%; margin-top: 0; }
+        .branch { position: relative; padding: 34px 10px 34px; display: flex; flex-direction: column; align-items: center; transition: opacity .3s, filter .3s; }
+        .branch::before, .branch::after, .branch .join { content: ""; position: absolute; background: var(--line-strong); }
+        /* top split lines */
+        .branch::before { top: 0; height: 2px; }
+        .branch:first-child::before { left: 50%; right: 0; }
+        .branch:last-child::before { left: 0; right: 50%; }
+        .branch::after { top: 0; left: calc(50% - 1px); width: 2px; height: 34px; }
+        /* bottom merge lines */
+        .branch .join { bottom: 0; height: 2px; }
+        .branch:first-child .join { left: 50%; right: 0; }
+        .branch:last-child .join { left: 0; right: 50%; }
+        .branch .join::before { content: ""; position: absolute; left: calc(50% - 1px); bottom: 0; width: 2px; height: 34px; background: var(--line-strong); }
+        .branch:first-child .join::before { left: 0; }
+        .branch:last-child .join::before { left: auto; right: 0; }
+        .branch.dim { opacity: .28; filter: grayscale(1); }
+
+        .branch-head { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: #fff; border: 2px solid #3b82f6; color: #1e40af; font-weight: 750; font-size: 12.5px; text-align: center; margin-bottom: 0; }
+        .branch .node { width: min(300px, 100%); }
+        .branch-note { font-size: 11px; color: var(--muted); margin: 7px 0 0; text-align: center; max-width: 260px; }
+
+        .merge-spacer { height: 0; }
+
+        /* Legend */
+        .legend { display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; margin-top: 26px; padding-top: 18px; border-top: 1px dashed var(--line); font-size: 11.5px; color: var(--muted); font-weight: 600; }
+        .legend span { display: inline-flex; align-items: center; gap: 7px; }
+        .legend i.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+        /* ---------- Coming soon ---------- */
+        .coming-soon { text-align: center; padding: 60px 20px 50px; max-width: 520px; margin: auto; }
+        .coming-soon .big { width: 92px; height: 92px; border-radius: 26px; background: #f1f5f9; color: #94a3b8; display: grid; place-items: center; font-size: 38px; margin: 0 auto 22px; }
+        .coming-soon h3 { font-size: 22px; font-weight: 800; color: var(--ink); margin-bottom: 8px; }
+        .chips { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 12px 0 20px; }
+        .chip { padding: 5px 12px; border-radius: 999px; background: #eef2f6; color: #4e596c; font-size: 12px; font-weight: 650; }
+        .pill-soon { display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; border-radius: 999px; background: #fffbeb; border: 1px dashed var(--amber); color: #92400e; font-size: 12px; font-weight: 700; }
+        .ghost { margin: 28px auto 0; display: flex; flex-direction: column; align-items: center; gap: 10px; opacity: .55; }
+        .ghost div { height: 14px; border-radius: 7px; background: linear-gradient(90deg, #eef2f6, #f8fafc, #eef2f6); background-size: 200% 100%; animation: shimmer 1.6s infinite linear; }
+        @keyframes shimmer { to { background-position: -200% 0; } }
+
+        /* ---------- Responsive ---------- */
         @media (max-width: 900px) {
-            .flow-row { flex-direction: column; }
-            .flow-arrow { transform: rotate(90deg); }
+            .stats { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 720px) {
+            .branches { grid-template-columns: 1fr; }
+            .branch::before, .branch .join { display: none; }
+            .branch { padding: 20px 0; }
+            .branch::after { height: 20px; }
+            .branch .join::before { display: none; }
+            .branch + .branch { border-top: 1px dashed var(--line-strong); }
         }
         @media (max-width: 650px) {
-            .page { padding: 22px 15px; }
-            .header { flex-direction: column; gap: 15px; }
-            .back { width: 100%; text-align: center; justify-content: center; }
-            .cbody { padding: 20px 15px; }
+            .page { padding: 22px 14px 50px; }
+            .header { flex-direction: column; }
+            .actions { width: 100%; }
+            .actions .btn { flex: 1; justify-content: center; }
+            .cbody { padding: 20px 14px 26px; }
+            .title { font-size: 22px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            * { animation: none !important; transition: none !important; }
+            html { scroll-behavior: auto; }
+        }
+        @media print {
+            body { background: #fff; }
+            .actions, .tabs, .toolbar .tools, .stepper, .stats { display: none !important; }
+            .card { box-shadow: none; border: 0; }
+            .tab-content { display: none !important; }
+            .tab-content.active { display: block !important; }
+            .node, .stage { break-inside: avoid; }
         }
     </style>
 </head>
 <body>
     <div class="page">
+
         <!-- Header -->
-        <div class="header">
+        <header class="header">
             <div class="head">
                 <div class="icon"><i class="fa-solid fa-route"></i></div>
                 <div>
                     <h1 class="title">Case Workflow</h1>
-                    <div class="sub">Visual diagram showing how cases flow through different facility types</div>
-                    <span class="case">System Configuration</span>
+                    <p class="sub">Visual diagram showing how cases flow through different facility types, from the point of injury to final review.</p>
+                    <span class="case"><i class="fa-solid fa-gear"></i>&nbsp; System Configuration</span>
                 </div>
             </div>
-            <a href="{{ route('dashboards.super_admin') }}" class="back"><i class="fa-solid fa-arrow-left"></i> Back to Dashboard</a>
-        </div>
+            <div class="actions">
+                <button type="button" class="btn" id="printBtn"><i class="fa-solid fa-print"></i> Print</button>
+                <a href="{{ route('dashboards.super_admin') }}" class="btn"><i class="fa-solid fa-arrow-left"></i> Back to Dashboard</a>
+            </div>
+        </header>
+
+        <!-- Summary -->
+        <section class="stats" aria-label="Workflow summary">
+            <div class="stat"><i class="fa-solid fa-list-ol"></i><div><b>8</b><span>Workflow steps</span></div></div>
+            <div class="stat"><i class="fa-solid fa-layer-group"></i><div><b>4</b><span>Administrative levels</span></div></div>
+            <div class="stat"><i class="fa-solid fa-code-branch"></i><div><b>2</b><span>Facility entry paths</span></div></div>
+            <div class="stat"><i class="fa-solid fa-circle-check"></i><div><b>1 of 4</b><span>Level diagrams published</span></div></div>
+        </section>
 
         <!-- Workflow Card -->
-        <div class="card">
-            <div class="tabs">
-                <button class="tab active" onclick="switchTab('primary')">Level 1: Primary (RHC, Clinics)</button>
-                <button class="tab" onclick="switchTab('secondary')">Level 2: Secondary (District)</button>
-                <button class="tab" onclick="switchTab('tertiary')">Level 3: Tertiary (Provincial)</button>
-                <button class="tab" onclick="switchTab('quaternary')">Level 4: Quaternary (Central)</button>
+        <main class="card">
+            <div class="tabs" role="tablist" aria-label="Facility levels">
+                <button class="tab active" role="tab" id="tab-primary" aria-selected="true" aria-controls="primary" data-level="primary"><span class="lvl">1</span> Primary <small>(RHC, Clinics)</small></button>
+                <button class="tab" role="tab" id="tab-secondary" aria-selected="false" aria-controls="secondary" data-level="secondary" tabindex="-1"><span class="lvl">2</span> Secondary <small>(District)</small></button>
+                <button class="tab" role="tab" id="tab-tertiary" aria-selected="false" aria-controls="tertiary" data-level="tertiary" tabindex="-1"><span class="lvl">3</span> Tertiary <small>(Provincial)</small></button>
+                <button class="tab" role="tab" id="tab-quaternary" aria-selected="false" aria-controls="quaternary" data-level="quaternary" tabindex="-1"><span class="lvl">4</span> Quaternary <small>(Central)</small></button>
             </div>
 
-            <!-- Level 1: Primary Facilities Workflow -->
-            <div id="primary" class="tab-content active">
+            <!-- ================= Level 1: Primary ================= -->
+            <div id="primary" class="tab-content active" role="tabpanel" aria-labelledby="tab-primary">
                 <div class="cbody">
-                    <div class="workflow">
-                        <div class="workflow-container">
-                            <div class="workflow-title">
-                                <i class="fa-solid fa-house-chimney-medical"></i> Injury on Duty (IOD) Reporting Flow - Primary-Level Health Facilities in Zimbabwe
-                            </div>
 
-                            <!-- Step 1: Injury Occurs -->
-                            <div class="flow-row" style="justify-content: center; margin-bottom: 20px;">
-                                <div class="flow-step start">
-                                    <div class="flow-step-label">1</div>
-                                    <div class="flow-step-title"><i class="fa-solid fa-user-injured"></i> Injury Occurs</div>
+                    <div class="toolbar">
+                        <div class="workflow-title">
+                            <i class="fa-solid fa-house-chimney-medical"></i>
+                            <div>
+                                Injury on Duty (IOD) Reporting Flow
+                                <small>Primary-level health facilities in Zimbabwe</small>
+                            </div>
+                        </div>
+                        <div class="tools">
+                            <div class="seg" role="group" aria-label="Highlight facility path" id="pathSeg">
+                                <button type="button" class="on" data-path="all">Both paths</button>
+                                <button type="button" data-path="hospital">Polyclinic / Rural Hosp.</button>
+                                <button type="button" data-path="rhc">RHC / Clinic / Post</button>
+                            </div>
+                            <button type="button" class="btn primary" id="playBtn"><i class="fa-solid fa-play"></i> <span>Walk through</span></button>
+                        </div>
+                    </div>
+
+                    <!-- Stepper -->
+                    <nav class="stepper" id="stepper" aria-label="Jump to step">
+                        <button type="button" class="st" data-go="1"><b>1</b>Injury</button>
+                        <button type="button" class="st" data-go="2"><b>2</b>Response</button>
+                        <button type="button" class="st" data-go="3"><b>3</b>Register</button>
+                        <button type="button" class="st" data-go="4"><b>4</b>Facility type</button>
+                        <button type="button" class="st" data-go="5"><b>5</b>District HR</button>
+                        <button type="button" class="st" data-go="6"><b>6</b>DMO</button>
+                        <button type="button" class="st" data-go="7"><b>7</b>PMD</button>
+                        <button type="button" class="st" data-go="8"><b>8</b>HSC</button>
+                    </nav>
+
+                    <div class="diagram" id="diagram" data-path="all">
+
+                        <!-- ===== Stage: Facility ===== -->
+                        <section class="stage" style="--c:#3b82f6; --soft:#eff6ff;">
+                            <div class="stage-tag"><i class="fa-solid fa-hospital"></i> Facility level</div>
+                            <div class="stage-body">
+
+                                <div class="node" data-seq="1" data-step="1">
+                                    <span class="badge">1</span>
+                                    <span class="node-ico"><i class="fa-solid fa-user-injured"></i></span>
+                                    <div class="node-txt">
+                                        <div class="node-title">Injury Occurs</div>
+                                        <div class="node-sub">Health worker is injured on duty</div>
+                                    </div>
                                 </div>
-                            </div>
-                            <div style="text-align: center; margin-bottom: 20px;">
-                                <i class="fa-solid fa-arrow-down flow-arrow" style="transform: rotate(90deg);"></i>
-                            </div>
+                                <div class="link"></div>
 
-                            <!-- Step 2: Immediate Response -->
-                            <div class="flow-row" style="justify-content: center; margin-bottom: 20px;">
-                                <div class="flow-step" style="background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%); border-color: #3b82f6;">
-                                    <div class="flow-step-label">2</div>
-                                    <div class="flow-step-title"><i class="fa-solid fa-first-aid"></i> Immediate Response</div>
+                                <div class="node" data-seq="2" data-step="2">
+                                    <span class="badge">2</span>
+                                    <span class="node-ico"><i class="fa-solid fa-truck-medical"></i></span>
+                                    <div class="node-txt">
+                                        <div class="node-title">Immediate Response</div>
+                                        <div class="node-sub">First aid and urgent care</div>
+                                    </div>
                                 </div>
-                            </div>
-                            <div style="text-align: center; margin-bottom: 20px;">
-                                <i class="fa-solid fa-arrow-down flow-arrow" style="transform: rotate(90deg);"></i>
-                            </div>
+                                <div class="link"></div>
 
-                            <!-- Step 3: Register the Injury -->
-                            <div class="flow-row" style="justify-content: center; margin-bottom: 20px;">
-                                <div class="flow-step start">
-                                    <div class="flow-step-label">3</div>
-                                    <div class="flow-step-title"><i class="fa-solid fa-laptop-medical"></i> Register the Injury</div>
+                                <div class="node" data-seq="3" data-step="3">
+                                    <span class="badge">3</span>
+                                    <span class="node-ico"><i class="fa-solid fa-laptop-medical"></i></span>
+                                    <div class="node-txt">
+                                        <div class="node-title">Register the Injury</div>
+                                        <div class="node-sub">Record the case in the system</div>
+                                    </div>
                                 </div>
-                            </div>
-                            <div style="text-align: center; margin-bottom: 20px;">
-                                <i class="fa-solid fa-arrow-down flow-arrow" style="transform: rotate(90deg);"></i>
-                            </div>
+                                <div class="link"></div>
 
-                            <!-- Step 4: Decision - What Type of Facility? -->
-                            <div class="flow-condition" style="max-width: 400px; margin: 0 auto 30px;">
-                                <div style="font-weight: 700; text-align: center; font-size: 14px;">4. What Type of Facility?</div>
-                            </div>
+                                <div class="node decision" data-seq="4" data-step="4">
+                                    <span class="badge"><i class="fa-solid fa-code-branch"></i></span>
+                                    <span class="node-ico"><i class="fa-solid fa-circle-question"></i></span>
+                                    <div class="node-txt">
+                                        <div class="node-title">4. What Type of Facility?</div>
+                                        <div class="node-sub">Decision: determines who reviews first</div>
+                                    </div>
+                                </div>
 
-                            <!-- Two Branches Side by Side -->
-                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 30px;">
-                                <!-- Left Branch: Polyclinic / Rural Hospital -->
-                                <div>
-                                    <div style="text-align: center; margin-bottom: 15px;">
-                                        <div style="background: #dbeafe; border: 2px solid #3b82f6; border-radius: 20px; padding: 10px; display: inline-block; font-weight: 700; color: #1e40af;">
-                                            Polyclinic / Rural Hospital
+                                <!-- Branches -->
+                                <div class="branches">
+                                    <!-- Left: Polyclinic / Rural Hospital -->
+                                    <div class="branch" data-branch="hospital">
+                                        <div class="branch-head"><i class="fa-solid fa-hospital"></i> Polyclinic / Rural Hospital</div>
+                                        <div class="link"></div>
+                                        <div class="node" data-seq="5" data-step="4">
+                                            <span class="badge">4a</span>
+                                            <span class="node-ico"><i class="fa-solid fa-clipboard-check"></i></span>
+                                            <div class="node-txt">
+                                                <div class="node-title">Departmental Supervisor</div>
+                                                <div class="node-sub">First-line review</div>
+                                            </div>
                                         </div>
-                                    </div>
-                                    <div style="text-align: center; margin-bottom: 15px;">
-                                        <i class="fa-solid fa-arrow-down flow-arrow" style="transform: rotate(90deg);"></i>
-                                    </div>
-                                    <div class="flow-step supervisor" style="margin-bottom: 15px;">
-                                        <div class="flow-step-title"><i class="fa-solid fa-clipboard-check"></i> Departmental Supervisor</div>
-                                    </div>
-                                    <div style="text-align: center; margin-bottom: 15px;">
-                                        <i class="fa-solid fa-arrow-down flow-arrow" style="transform: rotate(90deg);"></i>
-                                    </div>
-                                    <div class="flow-step supervisor">
-                                        <div class="flow-step-title"><i class="fa-solid fa-magnifying-glass"></i> Facility Manager / Matron</div>
-                                    </div>
-                                </div>
-
-                                <!-- Right Branch: RHC / Clinic / Health Post -->
-                                <div>
-                                    <div style="text-align: center; margin-bottom: 15px;">
-                                        <div style="background: #dbeafe; border: 2px solid #3b82f6; border-radius: 20px; padding: 10px; display: inline-block; font-weight: 700; color: #1e40af;">
-                                            RHC / Clinic / Health Post
+                                        <div class="link"></div>
+                                        <div class="node" data-seq="6" data-step="4">
+                                            <span class="badge">4b</span>
+                                            <span class="node-ico"><i class="fa-solid fa-user-tie"></i></span>
+                                            <div class="node-txt">
+                                                <div class="node-title">Facility Manager / Matron</div>
+                                                <div class="node-sub">Facility-level review</div>
+                                            </div>
                                         </div>
+                                        <div class="join"></div>
                                     </div>
-                                    <div style="text-align: center; margin-bottom: 15px;">
-                                        <i class="fa-solid fa-arrow-down flow-arrow" style="transform: rotate(90deg);"></i>
+
+                                    <!-- Right: RHC / Clinic / Health Post -->
+                                    <div class="branch" data-branch="rhc">
+                                        <div class="branch-head"><i class="fa-solid fa-house-medical"></i> RHC / Clinic / Health Post</div>
+                                        <div class="link"></div>
+                                        <div class="node" data-seq="5" data-step="4">
+                                            <span class="badge">4a</span>
+                                            <span class="node-ico"><i class="fa-solid fa-user-nurse"></i></span>
+                                            <div class="node-txt">
+                                                <div class="node-title">Sister-in-Charge</div>
+                                                <div class="node-sub">First-line review</div>
+                                            </div>
+                                        </div>
+                                        <div class="link"></div>
+                                        <div class="node" data-seq="6" data-step="4">
+                                            <span class="badge">4b</span>
+                                            <span class="node-ico"><i class="fa-solid fa-share-from-square"></i></span>
+                                            <div class="node-txt">
+                                                <div class="node-title">Redirect to MoHCC District HR</div>
+                                                <div class="node-sub">Hand-off to the district</div>
+                                            </div>
+                                        </div>
+                                        <div class="join"></div>
                                     </div>
-                                    <div class="flow-step supervisor" style="margin-bottom: 15px;">
-                                        <div class="flow-step-title"><i class="fa-solid fa-user-nurse"></i> Sister-in-Charge</div>
+                                </div>
+
+                            </div>
+                        </section>
+
+                        <div class="between"><div class="handoff"><div class="link long"></div></div></div>
+
+                        <!-- ===== Stage: District ===== -->
+                        <section class="stage" style="--c:#db2777; --soft:#fdf2f8;">
+                            <div class="stage-tag"><i class="fa-solid fa-map-location-dot"></i> District level</div>
+                            <div class="stage-body">
+                                <div class="node" data-seq="7" data-step="5">
+                                    <span class="badge">5</span>
+                                    <span class="node-ico"><i class="fa-solid fa-users"></i></span>
+                                    <div class="node-txt">
+                                        <div class="node-title">District HR</div>
+                                        <div class="node-sub">MoHCC District Human Resources</div>
                                     </div>
-                                    <div style="text-align: center; margin-bottom: 15px;">
-                                        <i class="fa-solid fa-arrow-down flow-arrow" style="transform: rotate(90deg);"></i>
+                                </div>
+                                <div class="link"></div>
+                                <div class="node" data-seq="8" data-step="6" style="--c:#059669; --soft:#ecfdf5;">
+                                    <span class="badge">6</span>
+                                    <span class="node-ico"><i class="fa-solid fa-user-doctor"></i></span>
+                                    <div class="node-txt">
+                                        <div class="node-title">DMO</div>
+                                        <div class="node-sub">District Medical Officer</div>
                                     </div>
-                                    <div class="flow-step" style="background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%); border-color: #6366f1;">
-                                        <div class="flow-step-title"><i class="fa-solid fa-users"></i> Redirect to MoHCC District HR</div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <div class="between"><div class="handoff"><div class="link long"></div></div></div>
+
+                        <!-- ===== Stage: Provincial ===== -->
+                        <section class="stage" style="--c:#4f46e5; --soft:#eef2ff;">
+                            <div class="stage-tag"><i class="fa-solid fa-city"></i> Provincial level</div>
+                            <div class="stage-body">
+                                <div class="node" data-seq="9" data-step="7">
+                                    <span class="badge">7</span>
+                                    <span class="node-ico"><i class="fa-solid fa-stethoscope"></i></span>
+                                    <div class="node-txt">
+                                        <div class="node-title">PMD</div>
+                                        <div class="node-sub">Provincial Medical Director</div>
                                     </div>
                                 </div>
                             </div>
+                        </section>
 
-                            <!-- Branches Converge -->
-                            <div style="text-align: center; margin: 30px 0;">
-                                <div style="display: flex; align-items: center; justify-content: center; gap: 20px;">
-                                    <div style="height: 2px; width: 150px; background: #cbd5e1;"></div>
-                                    <i class="fa-solid fa-arrow-down flow-arrow" style="transform: rotate(90deg);"></i>
-                                    <div style="height: 2px; width: 150px; background: #cbd5e1;"></div>
+                        <div class="between"><div class="handoff"><div class="link long"></div></div></div>
+
+                        <!-- ===== Stage: National ===== -->
+                        <section class="stage" style="--c:#047857; --soft:#ecfdf5;">
+                            <div class="stage-tag"><i class="fa-solid fa-flag"></i> National level</div>
+                            <div class="stage-body">
+                                <div class="node final" data-seq="10" data-step="8">
+                                    <span class="badge">8</span>
+                                    <span class="node-ico"><i class="fa-solid fa-landmark"></i></span>
+                                    <div class="node-txt">
+                                        <div class="node-title">Health Service Commission</div>
+                                        <div class="node-sub">Final stage of the reporting flow</div>
+                                    </div>
                                 </div>
                             </div>
+                        </section>
 
-                            <!-- Step 5: District HR -->
-                            <div class="flow-row" style="justify-content: center; margin-bottom: 20px;">
-                                <div class="flow-step" style="background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%); border-color: #ec4899;">
-                                    <div class="flow-step-label">5</div>
-                                    <div class="flow-step-title"><i class="fa-solid fa-users"></i> District HR</div>
-                                </div>
-                            </div>
-                            <div style="text-align: center; margin-bottom: 20px;">
-                                <i class="fa-solid fa-arrow-down flow-arrow" style="transform: rotate(90deg);"></i>
-                            </div>
-
-                            <!-- Step 6: DMO -->
-                            <div class="flow-row" style="justify-content: center; margin-bottom: 20px;">
-                                <div class="flow-step" style="background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%); border-color: #10b981;">
-                                    <div class="flow-step-label">6</div>
-                                    <div class="flow-step-title"><i class="fa-solid fa-user-doctor"></i> DMO</div>
-                                </div>
-                            </div>
-                            <div style="text-align: center; margin-bottom: 20px;">
-                                <i class="fa-solid fa-arrow-down flow-arrow" style="transform: rotate(90deg);"></i>
-                            </div>
-
-                            <!-- Step 7: PMD -->
-                            <div class="flow-row" style="justify-content: center; margin-bottom: 20px;">
-                                <div class="flow-step" style="background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%); border-color: #6366f1;">
-                                    <div class="flow-step-label">7</div>
-                                    <div class="flow-step-title"><i class="fa-solid fa-stethoscope"></i> PMD</div>
-                                </div>
-                            </div>
-                            <div style="text-align: center; margin-bottom: 20px;">
-                                <i class="fa-solid fa-arrow-down flow-arrow" style="transform: rotate(90deg);"></i>
-                            </div>
-
-                            <!-- Step 8: Health Service Commission -->
-                            <div class="flow-row" style="justify-content: center;">
-                                <div class="flow-step resolved" style="max-width: 500px;">
-                                    <div class="flow-step-label" style="color: #d1fae5;">8</div>
-                                    <div class="flow-step-title" style="color: white;"><i class="fa-solid fa-landmark"></i> Health Service Commission</div>
-                                </div>
-                            </div>
+                        <div class="legend" aria-label="Legend">
+                            <span><i class="dot" style="background:#3b82f6"></i> Facility</span>
+                            <span><i class="dot" style="background:#db2777"></i> District</span>
+                            <span><i class="dot" style="background:#4f46e5"></i> Provincial</span>
+                            <span><i class="dot" style="background:#047857"></i> National</span>
+                            <span><i class="dot" style="background:#d97706"></i> Decision point</span>
+                            <span><i class="fa-solid fa-circle-info"></i> RHC = Rural Health Centre · MoHCC = Ministry of Health and Child Care</span>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Level 2: Secondary Facilities Workflow -->
-            <div id="secondary" class="tab-content">
+            <!-- ================= Level 2 ================= -->
+            <div id="secondary" class="tab-content" role="tabpanel" aria-labelledby="tab-secondary">
                 <div class="cbody">
                     <div class="coming-soon">
-                        <i class="fa-solid fa-hospital"></i>
+                        <div class="big"><i class="fa-solid fa-hospital"></i></div>
                         <h3>Level 2: Secondary Level Facilities</h3>
-                        <p>District Hospitals · Mission Hospitals</p>
-                        <p style="margin-top: 15px; color: #cbd5e1;">Official workflow diagram coming soon</p>
+                        <div class="chips"><span class="chip">District Hospitals</span><span class="chip">Mission Hospitals</span></div>
+                        <span class="pill-soon"><i class="fa-solid fa-hourglass-half"></i> Official workflow diagram coming soon</span>
+                        <div class="ghost" aria-hidden="true"><div style="width:200px"></div><div style="width:2px;height:22px"></div><div style="width:240px"></div><div style="width:2px;height:22px"></div><div style="width:180px"></div></div>
                     </div>
                 </div>
             </div>
 
-            <!-- Level 3: Tertiary Facilities Workflow -->
-            <div id="tertiary" class="tab-content">
+            <!-- ================= Level 3 ================= -->
+            <div id="tertiary" class="tab-content" role="tabpanel" aria-labelledby="tab-tertiary">
                 <div class="cbody">
                     <div class="coming-soon">
-                        <i class="fa-solid fa-hospital-user"></i>
+                        <div class="big"><i class="fa-solid fa-hospital-user"></i></div>
                         <h3>Level 3: Tertiary Level Facilities</h3>
-                        <p>Provincial Hospitals · General Hospitals</p>
-                        <p style="margin-top: 15px; color: #cbd5e1;">Official workflow diagram coming soon</p>
+                        <div class="chips"><span class="chip">Provincial Hospitals</span><span class="chip">General Hospitals</span></div>
+                        <span class="pill-soon"><i class="fa-solid fa-hourglass-half"></i> Official workflow diagram coming soon</span>
+                        <div class="ghost" aria-hidden="true"><div style="width:200px"></div><div style="width:2px;height:22px"></div><div style="width:240px"></div><div style="width:2px;height:22px"></div><div style="width:180px"></div></div>
                     </div>
                 </div>
             </div>
 
-            <!-- Level 4: Quaternary Facilities Workflow -->
-            <div id="quaternary" class="tab-content">
+            <!-- ================= Level 4 ================= -->
+            <div id="quaternary" class="tab-content" role="tabpanel" aria-labelledby="tab-quaternary">
                 <div class="cbody">
                     <div class="coming-soon">
-                        <i class="fa-solid fa-building"></i>
+                        <div class="big"><i class="fa-solid fa-building"></i></div>
                         <h3>Level 4: Quaternary Level Facilities</h3>
-                        <p>Central Hospitals · Specialised Hospitals</p>
-                        <p style="margin-top: 15px; color: #cbd5e1;">Official workflow diagram coming soon</p>
+                        <div class="chips"><span class="chip">Central Hospitals</span><span class="chip">Specialised Hospitals</span></div>
+                        <span class="pill-soon"><i class="fa-solid fa-hourglass-half"></i> Official workflow diagram coming soon</span>
+                        <div class="ghost" aria-hidden="true"><div style="width:200px"></div><div style="width:2px;height:22px"></div><div style="width:240px"></div><div style="width:2px;height:22px"></div><div style="width:180px"></div></div>
                     </div>
                 </div>
             </div>
-        </div>
+        </main>
     </div>
 
     <script>
-        function switchTab(level) {
-            // Hide all tabs and content
-            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-            
-            // Show selected tab and content
-            event.target.classList.add('active');
-            document.getElementById(level).classList.add('active');
-        }
+        (function () {
+            'use strict';
+
+            /* ---------- Tabs (accessible, keyboard + hash aware) ---------- */
+            var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+            var panels = Array.prototype.slice.call(document.querySelectorAll('.tab-content'));
+
+            function activate(tab, focus) {
+                tabs.forEach(function (t) {
+                    var on = t === tab;
+                    t.classList.toggle('active', on);
+                    t.setAttribute('aria-selected', on ? 'true' : 'false');
+                    t.tabIndex = on ? 0 : -1;
+                });
+                panels.forEach(function (p) {
+                    p.classList.toggle('active', p.id === tab.getAttribute('aria-controls'));
+                });
+                if (focus) tab.focus();
+                stopWalk();
+                try { history.replaceState(null, '', '#' + tab.dataset.level); } catch (e) {}
+            }
+
+            tabs.forEach(function (tab, i) {
+                tab.addEventListener('click', function () { activate(tab); });
+                tab.addEventListener('keydown', function (e) {
+                    var n = null;
+                    if (e.key === 'ArrowRight') n = tabs[(i + 1) % tabs.length];
+                    if (e.key === 'ArrowLeft') n = tabs[(i - 1 + tabs.length) % tabs.length];
+                    if (e.key === 'Home') n = tabs[0];
+                    if (e.key === 'End') n = tabs[tabs.length - 1];
+                    if (n) { e.preventDefault(); activate(n, true); }
+                });
+            });
+
+            var initial = tabs.filter(function (t) { return t.dataset.level === location.hash.slice(1); })[0];
+            if (initial) activate(initial);
+
+            /* ---------- Path filter ---------- */
+            var diagram = document.getElementById('diagram');
+            var branches = Array.prototype.slice.call(diagram.querySelectorAll('.branch'));
+            var segBtns = Array.prototype.slice.call(document.querySelectorAll('#pathSeg button'));
+
+            segBtns.forEach(function (b) {
+                b.addEventListener('click', function () {
+                    var p = b.dataset.path;
+                    diagram.dataset.path = p;
+                    segBtns.forEach(function (x) { x.classList.toggle('on', x === b); });
+                    branches.forEach(function (br) {
+                        br.classList.toggle('dim', p !== 'all' && br.dataset.branch !== p);
+                    });
+                    stopWalk();
+                });
+            });
+
+            /* ---------- Stepper: jump to step ---------- */
+            var stepBtns = Array.prototype.slice.call(document.querySelectorAll('#stepper .st'));
+
+            function markStep(n, done) {
+                stepBtns.forEach(function (b) {
+                    var v = +b.dataset.go;
+                    b.classList.toggle('on', v === n);
+                    b.classList.toggle('done', !!done && v < n);
+                });
+            }
+
+            stepBtns.forEach(function (b) {
+                b.addEventListener('click', function () {
+                    stopWalk();
+                    var n = +b.dataset.go;
+                    var nodes = Array.prototype.slice.call(diagram.querySelectorAll('.node[data-step="' + n + '"]'))
+                        .filter(function (el) { return !el.closest('.branch.dim'); });
+                    if (!nodes.length) return;
+                    markStep(n);
+                    nodes[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    nodes.forEach(function (el) {
+                        el.classList.remove('pulse');
+                        void el.offsetWidth;
+                        el.classList.add('pulse');
+                    });
+                });
+            });
+
+            /* ---------- Guided walkthrough ---------- */
+            var playBtn = document.getElementById('playBtn');
+            var timer = null, seq = 0, MAX_SEQ = 10;
+
+            function clearState() {
+                diagram.querySelectorAll('.node').forEach(function (n) { n.classList.remove('active', 'done', 'pulse'); });
+                markStep(-1);
+            }
+
+            function setPlaying(on) {
+                playBtn.querySelector('i').className = on ? 'fa-solid fa-stop' : 'fa-solid fa-play';
+                playBtn.querySelector('span').textContent = on ? 'Stop' : 'Walk through';
+            }
+
+            function stopWalk() {
+                if (timer) { clearInterval(timer); timer = null; setPlaying(false); }
+            }
+
+            function tick() {
+                // mark previous as done
+                diagram.querySelectorAll('.node.active').forEach(function (n) { n.classList.remove('active'); n.classList.add('done'); });
+                seq++;
+                if (seq > MAX_SEQ) { stopWalk(); markStep(9, true); stepBtns.forEach(function (b) { b.classList.add('done'); b.classList.remove('on'); }); return; }
+                var nodes = Array.prototype.slice.call(diagram.querySelectorAll('.node[data-seq="' + seq + '"]'))
+                    .filter(function (el) { return !el.closest('.branch.dim'); });
+                if (!nodes.length) { return tick(); }
+                nodes.forEach(function (n) { n.classList.add('active'); });
+                markStep(+nodes[0].dataset.step, true);
+                nodes[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+
+            playBtn.addEventListener('click', function () {
+                if (timer) { stopWalk(); return; }
+                clearState();
+                seq = 0;
+                setPlaying(true);
+                tick();
+                timer = setInterval(tick, 1300);
+            });
+
+            /* ---------- Print ---------- */
+            document.getElementById('printBtn').addEventListener('click', function () { window.print(); });
+        })();
     </script>
 </body>
 </html>
