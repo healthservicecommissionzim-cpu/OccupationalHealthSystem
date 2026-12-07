@@ -42,6 +42,13 @@
         .btn.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
         .btn.primary:hover { background: var(--brand-dark); }
 
+        /* ---------- Summary stats ---------- */
+        .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 22px; }
+        .stat { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: flex; align-items: center; gap: 12px; }
+        .stat i { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; background: var(--brand-soft); color: var(--brand); font-size: 15px; }
+        .stat b { display: block; font-size: 20px; line-height: 1.1; color: var(--ink); font-weight: 800; }
+        .stat span { font-size: 11px; color: var(--muted); font-weight: 600; }
+
         /* ---------- Card & tabs ---------- */
         .card { background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 8px 25px rgba(16,26,49,.06); overflow: hidden; }
         .tabs { display: flex; gap: 6px; padding: 0 18px; border-bottom: 1px solid var(--line); overflow-x: auto; background: #fbfcfd; }
@@ -111,56 +118,6 @@
         .link.long { height: 38px; }
         .between { display: flex; justify-content: center; }
         .handoff { display: flex; flex-direction: column; align-items: center; gap: 0; }
-
-        /* Animated flow lines */
-        .flow-line {
-            position: absolute;
-            background: linear-gradient(90deg, transparent 0%, var(--brand) 50%, transparent 100%);
-            background-size: 200% 100%;
-            animation: flowPulse 2s ease-in-out infinite;
-        }
-        .flow-line-h { height: 2px; }
-        .flow-line-v { width: 2px; }
-        
-        @keyframes flowPulse {
-            0%, 100% { background-position: -100% 0; opacity: 0.4; }
-            50% { background-position: 100% 0; opacity: 1; }
-        }
-
-        /* Animated data packet dots */
-        .data-packet {
-            position: absolute;
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: var(--brand);
-            box-shadow: 0 0 8px rgba(7, 155, 109, 0.6);
-            animation: dataFlow 3s ease-in-out infinite;
-        }
-        
-        @keyframes dataFlow {
-            0% { transform: translateX(-10px); opacity: 0; }
-            10% { opacity: 1; }
-            90% { opacity: 1; }
-            100% { transform: translateX(calc(100% + 10px)); opacity: 0; }
-        }
-        
-        @keyframes dataFlowVertical {
-            0% { transform: translateY(-10px); opacity: 0; }
-            10% { opacity: 1; }
-            90% { opacity: 1; }
-            100% { transform: translateY(calc(100% + 10px)); opacity: 0; }
-        }
-
-        /* Simultaneous parallel animation for 3a and 3b */
-        [data-seq="3"].parallel-animate {
-            animation: parallelGlow 3s ease-in-out infinite;
-        }
-        
-        @keyframes parallelGlow {
-            0%, 100% { box-shadow: 0 2px 8px rgba(16,26,49,.06); }
-            50% { box-shadow: 0 0 20px rgba(7, 155, 109, 0.4), 0 2px 8px rgba(16,26,49,.06); }
-        }
         .handoff .lbl { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; color: #8a95a5; background: var(--bg); padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line); margin: -1px 0; z-index: 1; }
 
         /* Branching */
@@ -209,23 +166,11 @@
         }
         @media (max-width: 720px) {
             .branches { grid-template-columns: 1fr; }
-            .diagram > div[style*="grid-template-columns: 1fr 1fr 1fr"] { grid-template-columns: 1fr !important; }
             .branch::before, .branch .join { display: none; }
             .branch { padding: 20px 0; }
             .branch::after { height: 20px; }
             .branch .join::before { display: none; }
             .branch + .branch { border-top: 1px dashed var(--line-strong); }
-            /* Side protruding nodes - stack vertically on mobile */
-            div[style*="position: absolute"][style*="translateX"] {
-                position: static !important;
-                transform: none !important;
-                width: 100% !important;
-                max-width: 300px;
-                margin: 10px auto !important;
-            }
-            div[style*="position: absolute"][style*="translateX"] + div + div[style*="position: absolute"] {
-                margin-top: 10px !important;
-            }
         }
         @media (max-width: 650px) {
             .page { padding: 22px 14px 50px; }
@@ -238,11 +183,10 @@
         @media (prefers-reduced-motion: reduce) {
             * { animation: none !important; transition: none !important; }
             html { scroll-behavior: auto; }
-            .data-packet, .flow-line, .parallel-animate { animation: none !important; }
         }
         @media print {
             body { background: #fff; }
-            .actions, .tabs, .toolbar .tools, .stepper { display: none !important; }
+            .actions, .tabs, .toolbar .tools, .stepper, .stats { display: none !important; }
             .card { box-shadow: none; border: 0; }
             .tab-content { display: none !important; }
             .tab-content.active { display: block !important; }
@@ -268,6 +212,14 @@
                 <a href="{{ route('dashboards.super_admin') }}" class="btn"><i class="fa-solid fa-arrow-left"></i> Back to Dashboard</a>
             </div>
         </header>
+
+        <!-- Summary -->
+        <section class="stats" aria-label="Workflow summary">
+            <div class="stat"><i class="fa-solid fa-list-ol"></i><div><b>8</b><span>Workflow steps</span></div></div>
+            <div class="stat"><i class="fa-solid fa-layer-group"></i><div><b>4</b><span>Administrative levels</span></div></div>
+            <div class="stat"><i class="fa-solid fa-code-branch"></i><div><b>2</b><span>Facility entry paths</span></div></div>
+            <div class="stat"><i class="fa-solid fa-circle-check"></i><div><b>1 of 4</b><span>Level diagrams published</span></div></div>
+        </section>
 
         <!-- Workflow Card -->
         <main class="card">
@@ -303,8 +255,8 @@
                     <!-- Stepper -->
                     <nav class="stepper" id="stepper" aria-label="Jump to step">
                         <button type="button" class="st" data-go="1"><b>1</b>Injury</button>
-                        <button type="button" class="st" data-go="2"><b>2</b>Register</button>
-                        <button type="button" class="st" data-go="3"><b>3</b>Response</button>
+                        <button type="button" class="st" data-go="2"><b>2</b>Response</button>
+                        <button type="button" class="st" data-go="3"><b>3</b>Register</button>
                         <button type="button" class="st" data-go="4"><b>4</b>Facility type</button>
                         <button type="button" class="st" data-go="5"><b>5</b>District HR</button>
                         <button type="button" class="st" data-go="6"><b>6</b>DMO</button>
@@ -319,7 +271,7 @@
                             <div class="stage-tag"><i class="fa-solid fa-hospital"></i> Facility level</div>
                             <div class="stage-body">
 
-                                <div class="node" data-seq="1" data-step="1" style="--c:#3b82f6; --soft:#eff6ff;">
+                                <div class="node" data-seq="1" data-step="1">
                                     <span class="badge">1</span>
                                     <span class="node-ico"><i class="fa-solid fa-user-injured"></i></span>
                                     <div class="node-txt">
@@ -329,57 +281,26 @@
                                 </div>
                                 <div class="link"></div>
 
-                                <!-- Register node with side branches -->
-                                <div style="position: relative; display: flex; justify-content: center; align-items: center; margin: 20px 0;">
-                                    <!-- Left side: Immediate Response -->
-                                    <div style="position: absolute; left: 0; transform: translateX(-110%); width: 180px;">
-                                        <div class="node parallel-animate" data-seq="3" data-step="3" style="--c:#10b981; --soft:#d1fae5;">
-                                            <span class="badge">3a</span>
-                                            <span class="node-ico"><i class="fa-solid fa-truck-medical"></i></span>
-                                            <div class="node-txt">
-                                                <div class="node-title" style="font-size: 12px;">Immediate Response</div>
-                                                <div class="node-sub" style="font-size: 10px;">First aid care</div>
-                                            </div>
-                                        </div>
-                                        <!-- Animated connecting line -->
-                                        <div style="position: absolute; top: 50%; right: -20px; width: 20px; height: 2px; background: var(--line-strong);">
-                                            <div class="data-packet" style="top: -3px; left: 0;"></div>
-                                        </div>
-                                    </div>
-
-                                    <!-- Center: Register node -->
-                                    <div class="node" data-seq="2" data-step="2" style="--c:#3b82f6; --soft:#eff6ff; position: relative; z-index: 2;">
-                                        <span class="badge">2</span>
-                                        <span class="node-ico"><i class="fa-solid fa-laptop-medical"></i></span>
-                                        <div class="node-txt">
-                                            <div class="node-title">Register the Injury</div>
-                                            <div class="node-sub">Record the case in the system</div>
-                                        </div>
-                                        <!-- Pulse indicator showing data flowing out to sides -->
-                                        <div style="position: absolute; left: 0; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -15px; border-radius: 50%; background: var(--brand); animation: pulse 2s ease-in-out infinite;"></div>
-                                        <div style="position: absolute; right: 0; top: 50%; width: 10px; height: 10px; margin: -5px -15px 0 0; border-radius: 50%; background: var(--brand); animation: pulse 2s ease-in-out infinite;"></div>
-                                    </div>
-
-                                    <!-- Right side: Witness Statements -->
-                                    <div style="position: absolute; right: 0; transform: translateX(110%); width: 180px;">
-                                        <div class="node parallel-animate" data-seq="3" data-step="3" style="--c:#f59e0b; --soft:#fef3c7;">
-                                            <span class="badge">3b</span>
-                                            <span class="node-ico"><i class="fa-solid fa-users-viewfinder"></i></span>
-                                            <div class="node-txt">
-                                                <div class="node-title" style="font-size: 12px;">Witness Statements</div>
-                                                <div class="node-sub" style="font-size: 10px;">Collect reports</div>
-                                            </div>
-                                        </div>
-                                        <!-- Animated connecting line -->
-                                        <div style="position: absolute; top: 50%; left: -20px; width: 20px; height: 2px; background: var(--line-strong);">
-                                            <div class="data-packet" style="top: -3px; left: 0; animation-delay: 0.1s;"></div>
-                                        </div>
+                                <div class="node" data-seq="2" data-step="2">
+                                    <span class="badge">2</span>
+                                    <span class="node-ico"><i class="fa-solid fa-truck-medical"></i></span>
+                                    <div class="node-txt">
+                                        <div class="node-title">Immediate Response</div>
+                                        <div class="node-sub">First aid and urgent care</div>
                                     </div>
                                 </div>
-
                                 <div class="link"></div>
 
-                                <!-- Decision: What Type of Facility -->
+                                <div class="node" data-seq="3" data-step="3">
+                                    <span class="badge">3</span>
+                                    <span class="node-ico"><i class="fa-solid fa-laptop-medical"></i></span>
+                                    <div class="node-txt">
+                                        <div class="node-title">Register the Injury</div>
+                                        <div class="node-sub">Record the case in the system</div>
+                                    </div>
+                                </div>
+                                <div class="link"></div>
+
                                 <div class="node decision" data-seq="4" data-step="4">
                                     <span class="badge"><i class="fa-solid fa-code-branch"></i></span>
                                     <span class="node-ico"><i class="fa-solid fa-circle-question"></i></span>
@@ -475,21 +396,12 @@
                         <section class="stage" style="--c:#4f46e5; --soft:#eef2ff;">
                             <div class="stage-tag"><i class="fa-solid fa-city"></i> Provincial level</div>
                             <div class="stage-body">
-                                <div class="node" data-seq="9" data-step="7" style="--c:#4f46e5; --soft:#eef2ff;">
+                                <div class="node" data-seq="9" data-step="7">
                                     <span class="badge">7</span>
                                     <span class="node-ico"><i class="fa-solid fa-stethoscope"></i></span>
                                     <div class="node-txt">
                                         <div class="node-title">PMD</div>
                                         <div class="node-sub">Provincial Medical Director</div>
-                                    </div>
-                                </div>
-
-                                <!-- CC Notification -->
-                                <div style="margin-top: 16px; padding: 10px 14px; background: #fef3c7; border: 1px dashed #f59e0b; border-radius: 10px; max-width: 360px; display: flex; align-items: center; gap: 10px;">
-                                    <i class="fa-solid fa-copy" style="color: #d97706; font-size: 16px;"></i>
-                                    <div style="font-size: 11.5px; color: #92400e;">
-                                        <strong style="font-weight: 700;">CC: HR Notified</strong><br>
-                                        <span style="font-size: 10.5px; color: #b45309;">HR receives copy to stay in the loop</span>
                                     </div>
                                 </div>
                             </div>
