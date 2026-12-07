@@ -144,6 +144,13 @@
             90% { opacity: 1; }
             100% { transform: translateX(calc(100% + 10px)); opacity: 0; }
         }
+        
+        @keyframes dataFlowVertical {
+            0% { transform: translateY(-10px); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(calc(100% + 10px)); opacity: 0; }
+        }
 
         /* Simultaneous parallel animation for 3a and 3b */
         [data-seq="3"].parallel-animate {
