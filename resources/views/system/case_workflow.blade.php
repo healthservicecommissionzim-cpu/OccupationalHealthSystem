@@ -126,7 +126,7 @@
                             </div>
                             
                             <div style="background: #f0f9ff; border: 2px solid #3b82f6; border-radius: 10px; padding: 15px; margin-bottom: 20px;">
-                                <strong style="color: #1e40af;">Facilities:</strong> Rural Health Centres, Rural Hospitals, Clinics, Polyclinics, Health Posts<br>
+                                <strong style="color: #1e40af;">Facilities:</strong> Rural Health Centres (RHC), Clinics, Health Posts, Rural Hospitals, Polyclinics<br>
                                 <strong style="color: #1e40af;">Characteristics:</strong> Basic community care level, no onsite HR department
                             </div>
 
@@ -134,56 +134,77 @@
                             <div class="flow-row">
                                 <div class="flow-step start">
                                     <div class="flow-step-label">Step 1</div>
-                                    <div class="flow-step-title"><i class="fa-solid fa-file-medical"></i> Incident Reported</div>
-                                    <div class="flow-step-desc">Worker reports injury/incident via system</div>
+                                    <div class="flow-step-title"><i class="fa-solid fa-user-injured"></i> Injury Occurs</div>
+                                    <div class="flow-step-desc">Worker is injured while on duty</div>
                                 </div>
                                 <i class="fa-solid fa-arrow-right flow-arrow"></i>
-                                <div class="flow-step supervisor">
+                                <div class="flow-step" style="background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%); border-color: #3b82f6;">
                                     <div class="flow-step-label">Step 2</div>
-                                    <div class="flow-step-title"><i class="fa-solid fa-user-nurse"></i> Sister-in-Charge</div>
-                                    <div class="flow-step-desc">Senior nurse/officer in charge reviews and investigates</div>
+                                    <div class="flow-step-title"><i class="fa-solid fa-first-aid"></i> Immediate Response</div>
+                                    <div class="flow-step-desc">First aid provided, record incident in register</div>
                                 </div>
                                 <i class="fa-solid fa-arrow-right flow-arrow"></i>
-                                <div class="flow-step hr">
+                                <div class="flow-step start">
                                     <div class="flow-step-label">Step 3</div>
-                                    <div class="flow-step-title"><i class="fa-solid fa-users"></i> District HR</div>
-                                    <div class="flow-step-desc">Case escalated to District HR for processing</div>
+                                    <div class="flow-step-title"><i class="fa-solid fa-laptop-medical"></i> Register the Injury</div>
+                                    <div class="flow-step-desc">Details entered in system (within 24 hours)</div>
                                 </div>
                             </div>
 
                             <div class="flow-condition">
-                                <i class="fa-solid fa-code-branch"></i> <strong>Decision Point:</strong> Does case require medical assessment?
+                                <i class="fa-solid fa-code-branch"></i> <strong>Decision Point:</strong> What Type of Facility?
                             </div>
 
+                            <!-- Branch 1: Polyclinic / Rural Hospital -->
                             <div class="flow-branch">
-                                <div style="font-weight: 700; color: #10b981; margin-bottom: 10px;">
-                                    <i class="fa-solid fa-check-circle"></i> YES - Medical Assessment Required
+                                <div style="font-weight: 700; color: #3b82f6; margin-bottom: 10px;">
+                                    <i class="fa-solid fa-hospital"></i> Polyclinic / Rural Hospital
                                 </div>
                                 <div class="flow-row">
-                                    <div class="flow-step dmo">
-                                        <div class="flow-step-label">Step 4</div>
-                                        <div class="flow-step-title"><i class="fa-solid fa-user-doctor"></i> DMO Panel</div>
-                                        <div class="flow-step-desc">District Medical Officer assesses fitness to work</div>
+                                    <div class="flow-step supervisor">
+                                        <div class="flow-step-label">Step 4A</div>
+                                        <div class="flow-step-title"><i class="fa-solid fa-user-tie"></i> Departmental Supervisor</div>
+                                        <div class="flow-step-desc">Verifies duty roster and witness statements</div>
                                     </div>
                                     <i class="fa-solid fa-arrow-right flow-arrow"></i>
-                                    <div class="flow-step resolved">
-                                        <div class="flow-step-label">Final</div>
-                                        <div class="flow-step-title"><i class="fa-solid fa-check-double"></i> Case Resolved</div>
-                                        <div class="flow-step-desc">Medical decision issued, case closed</div>
+                                    <div class="flow-step supervisor">
+                                        <div class="flow-step-label">Step 5A</div>
+                                        <div class="flow-step-title"><i class="fa-solid fa-user-gear"></i> Facility Manager / Matron</div>
+                                        <div class="flow-step-desc">Reviews investigation, approves within 24-48 hours</div>
                                     </div>
                                 </div>
                             </div>
 
+                            <!-- Branch 2: RHC / Clinic / Health Post -->
                             <div class="flow-branch" style="margin-top: 15px;">
-                                <div style="font-weight: 700; color: #8b5cf6; margin-bottom: 10px;">
-                                    <i class="fa-solid fa-times-circle"></i> NO - Administrative Only
+                                <div style="font-weight: 700; color: #10b981; margin-bottom: 10px;">
+                                    <i class="fa-solid fa-clinic-medical"></i> RHC / Clinic / Health Post
                                 </div>
                                 <div class="flow-row">
-                                    <div class="flow-step resolved">
-                                        <div class="flow-step-label">Final</div>
-                                        <div class="flow-step-title"><i class="fa-solid fa-check-double"></i> Case Resolved</div>
-                                        <div class="flow-step-desc">District HR closes case administratively</div>
+                                    <div class="flow-step supervisor">
+                                        <div class="flow-step-label">Step 4B</div>
+                                        <div class="flow-step-title"><i class="fa-solid fa-user-nurse"></i> Sister-in-Charge</div>
+                                        <div class="flow-step-desc">Verifies duty status and witness accounts</div>
                                     </div>
+                                    <i class="fa-solid fa-arrow-right flow-arrow"></i>
+                                    <div class="flow-step hr" style="background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%); border-color: #6366f1;">
+                                        <div class="flow-step-label">Step 5B</div>
+                                        <div class="flow-step-title"><i class="fa-solid fa-users"></i> Redirect to MoHCC District HR</div>
+                                        <div class="flow-step-desc">Case forwarded for further processing</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Both paths converge -->
+                            <div style="margin-top: 20px; text-align: center; font-weight: 700; color: #059669;">
+                                <i class="fa-solid fa-arrow-down"></i> Both Paths Converge <i class="fa-solid fa-arrow-down"></i>
+                            </div>
+
+                            <div class="flow-row" style="margin-top: 15px; justify-content: center;">
+                                <div class="flow-step resolved" style="background: linear-gradient(135deg, #064e3b 0%, #065f46 100%); border-color: #047857; color: white;">
+                                    <div class="flow-step-label" style="color: #d1fae5;">Final Step</div>
+                                    <div class="flow-step-title" style="color: white;"><i class="fa-solid fa-check-double"></i> Follow Through</div>
+                                    <div class="flow-step-desc" style="color: #d1fae5;">MoHCC District HR collects payslip and medical report, checks documents before claim processed</div>
                                 </div>
                             </div>
                         </div>
@@ -192,24 +213,24 @@
                     <!-- Legend -->
                     <div class="legend">
                         <div class="legend-item">
+                            <div class="legend-box" style="background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%); border-color: #10b981;"></div>
+                            <span>Injury Occurs / Register</span>
+                        </div>
+                        <div class="legend-item">
                             <div class="legend-box" style="background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%); border-color: #3b82f6;"></div>
-                            <span>Incident Reported</span>
+                            <span>Immediate Response</span>
                         </div>
                         <div class="legend-item">
                             <div class="legend-box" style="background: linear-gradient(135deg, #ede9fe 0%, #ddd6fe 100%); border-color: #8b5cf6;"></div>
-                            <span>Sister-in-Charge</span>
+                            <span>Supervisor / Sister-in-Charge</span>
                         </div>
                         <div class="legend-item">
-                            <div class="legend-box" style="background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%); border-color: #ec4899;"></div>
-                            <span>District HR</span>
+                            <div class="legend-box" style="background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%); border-color: #6366f1;"></div>
+                            <span>Redirect to District HR</span>
                         </div>
                         <div class="legend-item">
-                            <div class="legend-box" style="background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%); border-color: #10b981;"></div>
-                            <span>DMO Panel</span>
-                        </div>
-                        <div class="legend-item">
-                            <div class="legend-box" style="background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%); border-color: #079b6d;"></div>
-                            <span>Resolved/Closed</span>
+                            <div class="legend-box" style="background: linear-gradient(135deg, #064e3b 0%, #065f46 100%); border-color: #047857;"></div>
+                            <span>MoHCC District HR Follow Through</span>
                         </div>
                     </div>
                 </div>
