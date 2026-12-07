@@ -42,13 +42,6 @@
         .btn.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
         .btn.primary:hover { background: var(--brand-dark); }
 
-        /* ---------- Summary stats ---------- */
-        .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 22px; }
-        .stat { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: flex; align-items: center; gap: 12px; }
-        .stat i { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; background: var(--brand-soft); color: var(--brand); font-size: 15px; }
-        .stat b { display: block; font-size: 20px; line-height: 1.1; color: var(--ink); font-weight: 800; }
-        .stat span { font-size: 11px; color: var(--muted); font-weight: 600; }
-
         /* ---------- Card & tabs ---------- */
         .card { background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 8px 25px rgba(16,26,49,.06); overflow: hidden; }
         .tabs { display: flex; gap: 6px; padding: 0 18px; border-bottom: 1px solid var(--line); overflow-x: auto; background: #fbfcfd; }
@@ -186,7 +179,7 @@
         }
         @media print {
             body { background: #fff; }
-            .actions, .tabs, .toolbar .tools, .stepper, .stats { display: none !important; }
+            .actions, .tabs, .toolbar .tools, .stepper { display: none !important; }
             .card { box-shadow: none; border: 0; }
             .tab-content { display: none !important; }
             .tab-content.active { display: block !important; }
@@ -212,14 +205,6 @@
                 <a href="{{ route('dashboards.super_admin') }}" class="btn"><i class="fa-solid fa-arrow-left"></i> Back to Dashboard</a>
             </div>
         </header>
-
-        <!-- Summary -->
-        <section class="stats" aria-label="Workflow summary">
-            <div class="stat"><i class="fa-solid fa-list-ol"></i><div><b>8</b><span>Workflow steps</span></div></div>
-            <div class="stat"><i class="fa-solid fa-layer-group"></i><div><b>4</b><span>Administrative levels</span></div></div>
-            <div class="stat"><i class="fa-solid fa-code-branch"></i><div><b>2</b><span>Facility entry paths</span></div></div>
-            <div class="stat"><i class="fa-solid fa-circle-check"></i><div><b>1 of 4</b><span>Level diagrams published</span></div></div>
-        </section>
 
         <!-- Workflow Card -->
         <main class="card">
