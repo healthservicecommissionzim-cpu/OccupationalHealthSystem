@@ -165,6 +165,17 @@
             .branch::after { height: 20px; }
             .branch .join::before { display: none; }
             .branch + .branch { border-top: 1px dashed var(--line-strong); }
+            /* Side protruding nodes - stack vertically on mobile */
+            div[style*="position: absolute"][style*="translateX"] {
+                position: static !important;
+                transform: none !important;
+                width: 100% !important;
+                max-width: 300px;
+                margin: 10px auto !important;
+            }
+            div[style*="position: absolute"][style*="translateX"] + div + div[style*="position: absolute"] {
+                margin-top: 10px !important;
+            }
         }
         @media (max-width: 650px) {
             .page { padding: 22px 14px 50px; }
@@ -267,55 +278,56 @@
                                 </div>
                                 <div class="link"></div>
 
-                                <div class="node" data-seq="2" data-step="2" style="--c:#3b82f6; --soft:#eff6ff;">
-                                    <span class="badge">2</span>
-                                    <span class="node-ico"><i class="fa-solid fa-laptop-medical"></i></span>
-                                    <div class="node-txt">
-                                        <div class="node-title">Register the Injury</div>
-                                        <div class="node-sub">Record the case in the system</div>
-                                    </div>
-                                </div>
-
-                                <!-- Branch out: Parallel activities -->
-                                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; width: 100%; margin-top: 0;">
-                                    <!-- Left: Immediate Response -->
-                                    <div class="branch" data-branch="all">
+                                <!-- Register node with side branches -->
+                                <div style="position: relative; display: flex; justify-content: center; align-items: center; margin: 20px 0;">
+                                    <!-- Left side: Immediate Response -->
+                                    <div style="position: absolute; left: 0; transform: translateX(-110%); width: 180px;">
                                         <div class="node" data-seq="3" data-step="3" style="--c:#10b981; --soft:#d1fae5;">
                                             <span class="badge">3a</span>
                                             <span class="node-ico"><i class="fa-solid fa-truck-medical"></i></span>
                                             <div class="node-txt">
-                                                <div class="node-title">Immediate Response</div>
-                                                <div class="node-sub">First aid and urgent care</div>
+                                                <div class="node-title" style="font-size: 12px;">Immediate Response</div>
+                                                <div class="node-sub" style="font-size: 10px;">First aid care</div>
                                             </div>
                                         </div>
-                                        <div class="join"></div>
+                                        <!-- Connecting line -->
+                                        <div style="position: absolute; top: 50%; right: -20px; width: 20px; height: 2px; background: var(--line-strong);"></div>
                                     </div>
 
-                                    <!-- Center: Witness Statements -->
-                                    <div class="branch" data-branch="all">
+                                    <!-- Center: Register node -->
+                                    <div class="node" data-seq="2" data-step="2" style="--c:#3b82f6; --soft:#eff6ff; position: relative; z-index: 2;">
+                                        <span class="badge">2</span>
+                                        <span class="node-ico"><i class="fa-solid fa-laptop-medical"></i></span>
+                                        <div class="node-txt">
+                                            <div class="node-title">Register the Injury</div>
+                                            <div class="node-sub">Record the case in the system</div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Right side: Witness Statements -->
+                                    <div style="position: absolute; right: 0; transform: translateX(110%); width: 180px;">
                                         <div class="node" data-seq="3" data-step="3" style="--c:#f59e0b; --soft:#fef3c7;">
                                             <span class="badge">3b</span>
                                             <span class="node-ico"><i class="fa-solid fa-users-viewfinder"></i></span>
                                             <div class="node-txt">
-                                                <div class="node-title">Witness Statements</div>
-                                                <div class="node-sub">Collect witness reports</div>
+                                                <div class="node-title" style="font-size: 12px;">Witness Statements</div>
+                                                <div class="node-sub" style="font-size: 10px;">Collect reports</div>
                                             </div>
                                         </div>
-                                        <div class="join"></div>
+                                        <!-- Connecting line -->
+                                        <div style="position: absolute; top: 50%; left: -20px; width: 20px; height: 2px; background: var(--line-strong);"></div>
                                     </div>
+                                </div>
 
-                                    <!-- Right: Continue to Decision -->
-                                    <div class="branch" data-branch="all">
-                                        <div class="link"></div>
-                                        <div class="node decision" data-seq="4" data-step="4">
-                                            <span class="badge"><i class="fa-solid fa-code-branch"></i></span>
-                                            <span class="node-ico"><i class="fa-solid fa-circle-question"></i></span>
-                                            <div class="node-txt">
-                                                <div class="node-title">4. What Type of Facility?</div>
-                                                <div class="node-sub">Decision: determines who reviews first</div>
-                                            </div>
-                                        </div>
-                                        <div class="join"></div>
+                                <div class="link"></div>
+
+                                <!-- Decision: What Type of Facility -->
+                                <div class="node decision" data-seq="4" data-step="4">
+                                    <span class="badge"><i class="fa-solid fa-code-branch"></i></span>
+                                    <span class="node-ico"><i class="fa-solid fa-circle-question"></i></span>
+                                    <div class="node-txt">
+                                        <div class="node-title">4. What Type of Facility?</div>
+                                        <div class="node-sub">Decision: determines who reviews first</div>
                                     </div>
                                 </div>
 
