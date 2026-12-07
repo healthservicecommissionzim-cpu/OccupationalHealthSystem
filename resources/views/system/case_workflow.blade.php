@@ -205,11 +205,44 @@
                                 </div>
                             </div>
 
-                            <!-- Step 5: Follow Through -->
+                            <!-- Step 5: District HR -->
+                            <div class="flow-row" style="justify-content: center; margin-bottom: 20px;">
+                                <div class="flow-step" style="background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%); border-color: #ec4899;">
+                                    <div class="flow-step-label">5</div>
+                                    <div class="flow-step-title"><i class="fa-solid fa-users"></i> District HR</div>
+                                </div>
+                            </div>
+                            <div style="text-align: center; margin-bottom: 20px;">
+                                <i class="fa-solid fa-arrow-down flow-arrow" style="transform: rotate(90deg);"></i>
+                            </div>
+
+                            <!-- Step 6: DMO -->
+                            <div class="flow-row" style="justify-content: center; margin-bottom: 20px;">
+                                <div class="flow-step" style="background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%); border-color: #10b981;">
+                                    <div class="flow-step-label">6</div>
+                                    <div class="flow-step-title"><i class="fa-solid fa-user-doctor"></i> DMO</div>
+                                </div>
+                            </div>
+                            <div style="text-align: center; margin-bottom: 20px;">
+                                <i class="fa-solid fa-arrow-down flow-arrow" style="transform: rotate(90deg);"></i>
+                            </div>
+
+                            <!-- Step 7: PMD -->
+                            <div class="flow-row" style="justify-content: center; margin-bottom: 20px;">
+                                <div class="flow-step" style="background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%); border-color: #6366f1;">
+                                    <div class="flow-step-label">7</div>
+                                    <div class="flow-step-title"><i class="fa-solid fa-stethoscope"></i> PMD</div>
+                                </div>
+                            </div>
+                            <div style="text-align: center; margin-bottom: 20px;">
+                                <i class="fa-solid fa-arrow-down flow-arrow" style="transform: rotate(90deg);"></i>
+                            </div>
+
+                            <!-- Step 8: Health Service Commission -->
                             <div class="flow-row" style="justify-content: center;">
                                 <div class="flow-step resolved" style="max-width: 500px;">
-                                    <div class="flow-step-label" style="color: #d1fae5;">5</div>
-                                    <div class="flow-step-title" style="color: white;"><i class="fa-solid fa-check-circle"></i> Follow Through</div>
+                                    <div class="flow-step-label" style="color: #d1fae5;">8</div>
+                                    <div class="flow-step-title" style="color: white;"><i class="fa-solid fa-landmark"></i> Health Service Commission</div>
                                 </div>
                             </div>
                         </div>
