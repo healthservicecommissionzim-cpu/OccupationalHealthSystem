@@ -686,7 +686,7 @@
                             <span class="node-ico"><i class="fa-solid fa-laptop-medical"></i></span>
                             <div class="node-txt">
                                 <div class="node-title">Register the Injury</div>
-                                <div class="node-sub">Logged by worker, witness, or health staff</div>
+                                <div class="node-sub">Logged in system by worker or witness</div>
                             </div>
                         </div>
 
@@ -694,13 +694,13 @@
                             <div class="data-packet" style="top: 0; left: -3px; animation: dataFlowVertical 2s ease-in-out infinite; animation-delay: 0.4s;"></div>
                         </div>
 
-                        <!-- Step 3: Report to Immediate Supervisor -->
+                        <!-- Report to Immediate Supervisor -->
                         <div class="node" data-seq="3" data-step="3" style="--c:#8b5cf6; --soft:#f3e8ff;">
                             <span class="badge">2</span>
                             <span class="node-ico"><i class="fa-solid fa-user-tie"></i></span>
                             <div class="node-txt">
-                                <div class="node-title">Report to Immediate Supervisor</div>
-                                <div class="node-sub">Line manager notified about the incident</div>
+                                <div class="node-title">Immediate Supervisor</div>
+                                <div class="node-sub">Line manager notified</div>
                             </div>
                         </div>
 
@@ -708,13 +708,13 @@
                             <div class="data-packet" style="top: 0; left: -3px; animation: dataFlowVertical 2s ease-in-out infinite; animation-delay: 0.5s;"></div>
                         </div>
 
-                        <!-- Step 4: Departmental Head -->
+                        <!-- Departmental Head -->
                         <div class="node" data-seq="4" data-step="4" style="--c:#10b981; --soft:#d1fae5;">
                             <span class="badge">3</span>
                             <span class="node-ico"><i class="fa-solid fa-users"></i></span>
                             <div class="node-txt">
                                 <div class="node-title">Departmental Head</div>
-                                <div class="node-sub">Reviews the case and forwards the report</div>
+                                <div class="node-sub">Reviews and forwards report</div>
                             </div>
                         </div>
 
@@ -722,61 +722,22 @@
                             <div class="data-packet" style="top: 0; left: -3px; animation: dataFlowVertical 2s ease-in-out infinite; animation-delay: 0.6s;"></div>
                         </div>
 
-                        <!-- Step 5: Through Departmental Structure -->
-                        <div style="background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); border: 2px solid #10b981; border-radius: 16px; padding: 20px; margin: 20px 0;">
-                            <div style="font-weight: 800; color: #065f46; margin-bottom: 12px; font-size: 13px; text-align: center; text-transform: uppercase; letter-spacing: 1px;">
-                                <i class="fa-solid fa-sitemap"></i> Through the Departmental Structure
-                            </div>
-                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 8px; margin-top: 12px;">
-                                <div style="background: white; padding: 8px 10px; border-radius: 8px; border: 1px solid #10b981; text-align: center; font-size: 10px; font-weight: 600; color: #047857;">
-                                    <i class="fa-solid fa-stethoscope" style="display: block; font-size: 14px; margin-bottom: 4px;"></i>
-                                    Clinical Services
-                                </div>
-                                <div style="background: white; padding: 8px 10px; border-radius: 8px; border: 1px solid #10b981; text-align: center; font-size: 10px; font-weight: 600; color: #047857;">
-                                    <i class="fa-solid fa-user-nurse" style="display: block; font-size: 14px; margin-bottom: 4px;"></i>
-                                    Nursing Services
-                                </div>
-                                <div style="background: white; padding: 8px 10px; border-radius: 8px; border: 1px solid #10b981; text-align: center; font-size: 10px; font-weight: 600; color: #047857;">
-                                    <i class="fa-solid fa-pills" style="display: block; font-size: 14px; margin-bottom: 4px;"></i>
-                                    Pharmacy
-                                </div>
-                                <div style="background: white; padding: 8px 10px; border-radius: 8px; border: 1px solid #10b981; text-align: center; font-size: 10px; font-weight: 600; color: #047857;">
-                                    <i class="fa-solid fa-hospital-user" style="display: block; font-size: 14px; margin-bottom: 4px;"></i>
-                                    Health Services Admin
-                                </div>
-                                <div style="background: white; padding: 8px 10px; border-radius: 8px; border: 1px solid #10b981; text-align: center; font-size: 10px; font-weight: 600; color: #047857;">
-                                    <i class="fa-solid fa-sack-dollar" style="display: block; font-size: 14px; margin-bottom: 4px;"></i>
-                                    Finance
-                                </div>
-                                <div style="background: white; padding: 8px 10px; border-radius: 8px; border: 1px solid #10b981; text-align: center; font-size: 10px; font-weight: 600; color: #047857;">
-                                    <i class="fa-solid fa-users" style="display: block; font-size: 14px; margin-bottom: 4px;"></i>
-                                    Human Resources
-                                </div>
-                                <div style="background: white; padding: 8px 10px; border-radius: 8px; border: 1px solid #10b981; text-align: center; font-size: 10px; font-weight: 600; color: #047857;">
-                                    <i class="fa-solid fa-flask" style="display: block; font-size: 14px; margin-bottom: 4px;"></i>
-                                    Laboratory
-                                </div>
-                                <div style="background: white; padding: 8px 10px; border-radius: 8px; border: 1px solid #10b981; text-align: center; font-size: 10px; font-weight: 600; color: #047857;">
-                                    <i class="fa-solid fa-shield-halved" style="display: block; font-size: 14px; margin-bottom: 4px;"></i>
-                                    Risk Management
-                                </div>
-                            </div>
-                            <div style="margin-top: 12px; padding: 8px 12px; background: #ecfdf5; border-radius: 8px; text-align: center; font-size: 10px; color: #065f46; font-style: italic;">
-                                Case routed through relevant departments based on incident type
-                            </div>
+                        <!-- Through Departments (simple note) -->
+                        <div style="text-align: center; padding: 12px 20px; margin: 10px auto; max-width: 480px; background: #f0fdf4; border: 1px solid #86efac; border-radius: 10px; font-size: 11.5px; color: #166534; font-weight: 600;">
+                            <i class="fa-solid fa-route"></i> Routed through relevant departments (HR, Finance, Nursing, etc.)
                         </div>
 
                         <div class="link" style="position: relative;">
                             <div class="data-packet" style="top: 0; left: -3px; animation: dataFlowVertical 2s ease-in-out infinite; animation-delay: 0.7s;"></div>
                         </div>
 
-                        <!-- Step 6: Executive Assistant -->
+                        <!-- Executive Assistant -->
                         <div class="node" data-seq="5" data-step="5" style="--c:#3b82f6; --soft:#dbeafe;">
                             <span class="badge">4</span>
                             <span class="node-ico"><i class="fa-solid fa-clipboard-user"></i></span>
                             <div class="node-txt">
                                 <div class="node-title">Executive Assistant</div>
-                                <div class="node-sub">Coordinates process and submits report to DMO</div>
+                                <div class="node-sub">Coordinates & submits to DMO</div>
                             </div>
                         </div>
 
@@ -850,45 +811,37 @@
                         </div></div></div>
 
                         <!-- Provincial Medical Director -->
-                        <section class="stage" style="--c:#4f46e5; --soft:#eef2ff;">
-                            <div class="stage-body">
-                                <div class="node" data-seq="10" data-step="7" style="--c:#4f46e5; --soft:#eef2ff;">
-                                    <span class="badge">6</span>
-                                    <span class="node-ico"><i class="fa-solid fa-stethoscope"></i></span>
-                                    <div class="node-txt">
-                                        <div class="node-title">Provincial Medical Director (PMD)</div>
-                                        <div class="node-sub">Provincial-level review and endorsement</div>
-                                    </div>
-                                </div>
-
-                                <!-- CC Notification -->
-                                <div style="margin-top: 16px; padding: 10px 14px; background: #fef3c7; border: 1px dashed #f59e0b; border-radius: 10px; max-width: 360px; display: flex; align-items: center; gap: 10px;">
-                                    <i class="fa-solid fa-copy" style="color: #d97706; font-size: 16px;"></i>
-                                    <div style="font-size: 11.5px; color: #92400e;">
-                                        <strong style="font-weight: 700;">CC: HSC National IOD Unit</strong><br>
-                                        <span style="font-size: 10.5px; color: #b45309;">Approves IOD leave & benefits</span>
-                                    </div>
-                                </div>
+                        <div class="node" data-seq="10" data-step="7" style="--c:#4f46e5; --soft:#eef2ff;">
+                            <span class="badge">6</span>
+                            <span class="node-ico"><i class="fa-solid fa-stethoscope"></i></span>
+                            <div class="node-txt">
+                                <div class="node-title">Provincial Medical Director (PMD)</div>
+                                <div class="node-sub">Provincial-level review</div>
                             </div>
-                        </section>
+                        </div>
+
+                        <!-- CC Notification -->
+                        <div style="margin-top: 16px; padding: 10px 14px; background: #fef3c7; border: 1px dashed #f59e0b; border-radius: 10px; max-width: 360px; display: flex; align-items: center; gap: 10px; margin-left: auto; margin-right: auto;">
+                            <i class="fa-solid fa-copy" style="color: #d97706; font-size: 16px;"></i>
+                            <div style="font-size: 11.5px; color: #92400e;">
+                                <strong style="font-weight: 700;">CC: HSC National IOD Unit</strong><br>
+                                <span style="font-size: 10.5px; color: #b45309;">Approves IOD leave & benefits</span>
+                            </div>
+                        </div>
 
                         <div class="between"><div class="handoff"><div class="link long" style="position: relative;">
                             <div class="data-packet" style="top: 10px; left: -3px; animation: dataFlowVertical 2s ease-in-out infinite; animation-delay: 1.4s;"></div>
                         </div></div></div>
 
                         <!-- NSSA Compensation -->
-                        <section class="stage">
-                            <div class="stage-body">
-                                <div class="node final" data-seq="11" data-step="8" style="--c:#047857; --soft:#ecfdf5;">
-                                    <span class="badge">7</span>
-                                    <span class="node-ico"><i class="fa-solid fa-landmark-flag"></i></span>
-                                    <div class="node-txt">
-                                        <div class="node-title">NSSA WCIF</div>
-                                        <div class="node-sub">External compensation (within 14 days)</div>
-                                    </div>
-                                </div>
+                        <div class="node final" data-seq="11" data-step="8" style="--c:#047857; --soft:#ecfdf5;">
+                            <span class="badge">7</span>
+                            <span class="node-ico"><i class="fa-solid fa-landmark-flag"></i></span>
+                            <div class="node-txt">
+                                <div class="node-title">NSSA WCIF</div>
+                                <div class="node-sub">External compensation (within 14 days)</div>
                             </div>
-                        </section>
+                        </div>
 
                         <!-- Health Service Commission - Oversight Panel -->
                         <div style="margin-top: 40px; padding: 24px; background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); border: 2px solid #059669; border-radius: 16px; position: relative;">
