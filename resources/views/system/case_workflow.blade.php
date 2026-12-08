@@ -195,7 +195,7 @@
         .org-link:hover { background: #10b981; border-color: #10b981; color: #fff; }
         .org-modal { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgba(16,26,49,.55); backdrop-filter: blur(3px); }
         .org-modal[hidden] { display: none; }
-        .org-panel { background: #fff; border-radius: 18px; width: min(1180px, 100%); max-height: 100%; display: flex; flex-direction: column; box-shadow: 0 30px 80px rgba(16,26,49,.4); overflow: hidden; animation: fade .25s ease; }
+        .org-panel { background: #fff; border-radius: 18px; width: min(1600px, 98%); max-height: 95vh; display: flex; flex-direction: column; box-shadow: 0 30px 80px rgba(16,26,49,.4); overflow: hidden; animation: fade .25s ease; }
         .org-head { display: flex; justify-content: space-between; gap: 16px; padding: 20px 24px 14px; border-bottom: 1px solid var(--line); }
         .org-head h3 { font-size: 18px; font-weight: 800; color: var(--ink); display: flex; align-items: center; gap: 10px; }
         .org-head h3 i { color: #10b981; }
@@ -214,21 +214,21 @@
         .org-top .ea-wrap { display: flex; align-items: center; }
         .org-top .ea-wrap::before { content: ""; width: 26px; border-top: 2px solid var(--line-strong); }
         .org-bus { width: 2px; height: 26px; background: var(--line-strong); margin: 0 auto; }
-        .org-busline { height: 2px; background: var(--line-strong); margin: 0 auto 0; width: calc(100% - 120px); }
-        .org-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; margin-top: 0; padding-top: 18px; }
-        .org-card { border: 1px solid var(--line); border-radius: 14px; padding: 12px 12px 14px; background: #fff; position: relative; }
-        .org-card::before { content: ""; position: absolute; left: 50%; top: -18px; height: 18px; border-left: 2px solid var(--line-strong); }
-        .org-card > .role.head { display: block; text-align: center; font-weight: 750; margin-bottom: 8px; background: #f1f5f9; border-color: #d6dee8; }
-        .role { display: inline-block; padding: 6px 10px; border: 1px solid #cdd8e4; border-radius: 8px; background: #fff; color: var(--ink); font-size: 12px; font-weight: 600; line-height: 1.3; transition: all .2s; }
+        .org-busline { height: 2px; background: var(--line-strong); margin: 0 auto 0; width: calc(100% - 80px); }
+        .org-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; margin-top: 0; padding-top: 14px; }
+        .org-card { border: 1px solid var(--line); border-radius: 12px; padding: 10px 10px 11px; background: #fff; position: relative; }
+        .org-card::before { content: ""; position: absolute; left: 50%; top: -14px; height: 14px; border-left: 2px solid var(--line-strong); }
+        .org-card > .role.head { display: block; text-align: center; font-weight: 750; margin-bottom: 7px; background: #f1f5f9; border-color: #d6dee8; font-size: 11px; padding: 5px 8px; }
+        .role { display: inline-block; padding: 5px 8px; border: 1px solid #cdd8e4; border-radius: 7px; background: #fff; color: var(--ink); font-size: 11px; font-weight: 600; line-height: 1.3; transition: all .2s; }
         .role.g { background: #dcfce7; border-color: #86efac; }
         .role.u { font-style: italic; color: #64748b; border-style: dashed; }
-        .role.big { background: #064e3b; border-color: #064e3b; color: #fff; font-size: 14px; font-weight: 800; padding: 10px 18px; border-radius: 12px; }
+        .role.big { background: #064e3b; border-color: #064e3b; color: #fff; font-size: 13px; font-weight: 800; padding: 9px 16px; border-radius: 11px; }
         .role.ea { background: #eff6ff; border-color: #93c5fd; }
-        .org ul { list-style: none; margin: 0; padding-left: 18px; }
-        .org li { position: relative; padding-top: 5px; }
-        .org li::before { content: ""; position: absolute; left: -11px; top: 0; bottom: 0; border-left: 2px solid var(--line-strong); }
-        .org li:last-child::before { bottom: auto; height: 21px; }
-        .org li::after { content: ""; position: absolute; left: -11px; top: 21px; width: 11px; border-top: 2px solid var(--line-strong); }
+        .org ul { list-style: none; margin: 0; padding-left: 16px; }
+        .org li { position: relative; padding-top: 4px; font-size: 11px; }
+        .org li::before { content: ""; position: absolute; left: -10px; top: 0; bottom: 0; border-left: 2px solid var(--line-strong); }
+        .org li:last-child::before { bottom: auto; height: 19px; }
+        .org li::after { content: ""; position: absolute; left: -10px; top: 19px; width: 10px; border-top: 2px solid var(--line-strong); }
         .org.show-heads .org-card > .role.head { background: #10b981; border-color: #059669; color: #fff; }
         .org.searching .role { opacity: .3; }
         .org.searching .role.hit { opacity: 1; background: #fef3c7; border-color: #f59e0b; box-shadow: 0 0 0 3px rgba(245,158,11,.25); }
