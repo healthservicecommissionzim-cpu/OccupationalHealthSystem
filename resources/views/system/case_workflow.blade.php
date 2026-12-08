@@ -599,238 +599,292 @@
                         <div class="workflow-title">
                             <i class="fa-solid fa-hospital"></i>
                             <div>
-                                Level 2: Secondary Level Facilities (District & Mission Hospitals)
-                                <small>District Hospitals · Mission Hospitals</small>
+                                Injury on Duty (IOD) Reporting Flow
+                                <small>Secondary-level facilities: District & Mission Hospitals</small>
                             </div>
+                        </div>
+                        <div class="tools">
+                            <div class="seg" role="group" aria-label="Highlight hospital path" id="pathSeg2">
+                                <button type="button" class="on" data-path="all">Both paths</button>
+                                <button type="button" data-path="district">District Hospital</button>
+                                <button type="button" data-path="mission">Mission Hospital</button>
+                            </div>
+                            <button type="button" class="btn primary" id="playBtn2"><i class="fa-solid fa-play"></i> <span>Walk through</span></button>
                         </div>
                     </div>
 
-                    <div class="diagram" style="background: white; padding: 30px; border-radius: 12px;">
-                        
-                        <!-- STAGE 0: Emergency & Statutory Alerts -->
-                        <div style="background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%); border: 2px solid #dc2626; border-radius: 16px; padding: 20px; margin-bottom: 20px;">
-                            <div style="font-weight: 800; color: #991b1b; margin-bottom: 12px; font-size: 14px; text-transform: uppercase; letter-spacing: 1px;">
-                                <i class="fa-solid fa-siren-on"></i> STAGE 0: EMERGENCY & STATUTORY ALERTS (0-24 Hours)
-                            </div>
-                            
-                            <div style="display: flex; gap: 15px; margin-bottom: 10px;">
-                                <div class="node" style="--c:#dc2626; --soft:#fee2e2; flex: 1;">
-                                    <span class="node-ico"><i class="fa-solid fa-hospital"></i></span>
+                    <!-- Stepper -->
+                    <nav class="stepper" id="stepper2" aria-label="Jump to step">
+                        <button type="button" class="st" data-go="1"><b>0</b>Emergency</button>
+                        <button type="button" class="st" data-go="2"><b>1</b>Register</button>
+                        <button type="button" class="st" data-go="3"><b>2</b>Verification</button>
+                        <button type="button" class="st" data-go="4"><b>3</b>Sign-off</button>
+                        <button type="button" class="st" data-go="5"><b>4</b>PMD</button>
+                        <button type="button" class="st" data-go="6"><b>5</b>NSSA</button>
+                        <button type="button" class="st" data-go="7" style="background: #d1fae5; border-color: #059669;"><b><i class="fa-solid fa-eye" style="font-size: 9px;"></i></b>HSC Oversight</button>
+                    </nav>
+
+                    <div class="diagram" id="diagram2" data-path="all">
+
+                        <!-- Emergency Response (Side-protruding) -->
+                        <div style="position: relative; display: flex; justify-content: center; align-items: center; margin: 20px 0;">
+                            <!-- Left side: Emergency Treatment -->
+                            <div style="position: absolute; left: 0; transform: translateX(-110%); width: 215px;">
+                                <div class="node parallel-animate" data-seq="0" data-step="1" style="--c:#dc2626; --soft:#fee2e2;">
+                                    <span class="badge">0a</span>
+                                    <span class="node-ico"><i class="fa-solid fa-truck-medical"></i></span>
                                     <div class="node-txt">
-                                        <div class="node-title" style="font-size: 13px;">Immediate Treatment</div>
-                                        <div class="node-sub" style="font-size: 10px;">Hospital Casualty / Emergency or transfer to Provincial</div>
+                                        <div class="node-title" style="font-size: 12px;">Emergency Treatment</div>
+                                        <div class="node-sub" style="font-size: 10px;">Casualty/Transfer</div>
                                     </div>
                                 </div>
-                                
-                                <div class="node" style="--c:#dc2626; --soft:#fee2e2; flex: 1;">
+                                <!-- Animated connecting line -->
+                                <div style="position: absolute; top: 50%; right: -20px; width: 20px; height: 2px; background: var(--line-strong);">
+                                    <div class="data-packet" style="top: -3px; left: 0;"></div>
+                                </div>
+                            </div>
+
+                            <!-- Center: Injury occurs -->
+                            <div class="node" data-seq="1" data-step="1" style="--c:#3b82f6; --soft:#eff6ff; position: relative; z-index: 2;">
+                                <span class="badge">0</span>
+                                <span class="node-ico"><i class="fa-solid fa-user-injured"></i></span>
+                                <div class="node-txt">
+                                    <div class="node-title">Injury Occurs</div>
+                                    <div class="node-sub">Worker injured at district/mission hospital</div>
+                                </div>
+                                <!-- Pulse indicators -->
+                                <div style="position: absolute; left: 0; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -15px; border-radius: 50%; background: var(--brand); animation: pulse 2s ease-in-out infinite;"></div>
+                                <div style="position: absolute; right: 0; top: 50%; width: 10px; height: 10px; margin: -5px -15px 0 0; border-radius: 50%; background: var(--brand); animation: pulse 2s ease-in-out infinite;"></div>
+                            </div>
+
+                            <!-- Right side: Statutory Alerts -->
+                            <div style="position: absolute; right: 0; transform: translateX(110%); width: 215px;">
+                                <div class="node parallel-animate" data-seq="0" data-step="1" style="--c:#dc2626; --soft:#fee2e2;">
+                                    <span class="badge">0b</span>
                                     <span class="node-ico"><i class="fa-solid fa-shield"></i></span>
                                     <div class="node-txt">
-                                        <div class="node-title" style="font-size: 13px;">Statutory Alerts</div>
-                                        <div class="node-sub" style="font-size: 10px;">Deaths/Severe: Notify ZRP & NSSA within 24hrs</div>
+                                        <div class="node-title" style="font-size: 12px;">Statutory Alerts</div>
+                                        <div class="node-sub" style="font-size: 10px;">ZRP & NSSA (24hrs)</div>
                                     </div>
+                                </div>
+                                <!-- Animated connecting line -->
+                                <div style="position: absolute; top: 50%; left: -20px; width: 20px; height: 2px; background: var(--line-strong);">
+                                    <div class="data-packet" style="top: -3px; left: 0; animation-delay: 0.1s;"></div>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Arrow -->
-                        <div class="link" style="position: relative;">
-                            <div class="data-packet" style="top: 0; left: -3px; animation: dataFlowVertical 2s ease-in-out infinite;"></div>
-                        </div>
-
-                        <!-- STAGE 1: Case Registration -->
-                        <div class="node" style="--c:#0ea5e9; --soft:#e0f2fe;">
-                            <span class="badge">1</span>
-                            <span class="node-ico"><i class="fa-solid fa-laptop-medical"></i></span>
-                            <div class="node-txt">
-                                <div class="node-title">STAGE 1: Case Registration in System</div>
-                                <div class="node-sub">Logged by Injured Worker, Witness, Hospital IPC or Occupational Health Nurse</div>
-                            </div>
-                        </div>
-
-                        <!-- Arrow -->
                         <div class="link" style="position: relative;">
                             <div class="data-packet" style="top: 0; left: -3px; animation: dataFlowVertical 2s ease-in-out infinite; animation-delay: 0.2s;"></div>
                         </div>
 
-                        <!-- STAGE 2: Departmental & Hospital-Level Verification -->
-                        <div style="background: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%); border: 2px solid #8b5cf6; border-radius: 16px; padding: 20px; margin-bottom: 20px;">
-                            <div style="font-weight: 800; color: #6b21a8; margin-bottom: 12px; font-size: 14px; text-transform: uppercase; letter-spacing: 1px;">
-                                <i class="fa-solid fa-clipboard-check"></i> STAGE 2: DEPARTMENTAL & HOSPITAL-LEVEL VERIFICATION
-                            </div>
-                            
-                            <!-- Three parallel tracks -->
-                            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px;">
-                                <!-- 2A: Departmental Supervisor -->
-                                <div style="background: white; padding: 15px; border-radius: 12px; border: 2px solid #8b5cf6;">
-                                    <div style="font-weight: 700; color: #8b5cf6; margin-bottom: 10px; font-size: 12px;">
-                                        [2A] Departmental Supervisor
-                                    </div>
-                                    <div style="font-size: 11px; color: #4c1d95; line-height: 1.5;">
-                                        <strong>Ward/Dept Sister-in-Charge</strong> OR<br>
-                                        Chief Lab Scientist OR<br>
-                                        Pharmacy Manager OR<br>
-                                        Transport Officer<br><br>
-                                        <em style="color: #7c3aed;">Verifies duty roster, task authorization & witness statements</em>
-                                    </div>
-                                </div>
-
-                                <!-- 2B: Hospital Nursing/Clinical Head -->
-                                <div style="background: white; padding: 15px; border-radius: 12px; border: 2px solid #8b5cf6;">
-                                    <div style="font-weight: 700; color: #8b5cf6; margin-bottom: 10px; font-size: 12px;">
-                                        [2B] Hospital Nursing/Clinical Head
-                                    </div>
-                                    <div style="font-size: 11px; color: #4c1d95; line-height: 1.5;">
-                                        <strong>Hospital Matron</strong> (for nursing/ward staff)<br><br>
-                                        <strong>OR</strong><br><br>
-                                        <strong>Government Medical Officer / Clinical Head</strong>
-                                    </div>
-                                </div>
-
-                                <!-- 2C: Hospital HR & Administration -->
-                                <div style="background: white; padding: 15px; border-radius: 12px; border: 2px solid #8b5cf6;">
-                                    <div style="font-weight: 700; color: #8b5cf6; margin-bottom: 10px; font-size: 12px;">
-                                        [2C] Hospital HR & Administration
-                                    </div>
-                                    <div style="font-size: 11px; color: #4c1d95; line-height: 1.5;">
-                                        <strong>Hospital HR / Health Services Administrator (HSA)</strong><br><br>
-                                        Compiles dossier:
-                                        <ul style="margin: 5px 0 0 15px; padding: 0;">
-                                            <li>Attending Doctor's Medical Report</li>
-                                            <li>Current Payslip & Certified ID</li>
-                                            <li>ZRP/Post-Mortem/Death Cert (if fatality)</li>
-                                            <li>NSSA Form WCIF No. 14</li>
-                                        </ul>
-                                    </div>
-                                </div>
+                        <!-- Register Case -->
+                        <div class="node" data-seq="2" data-step="2" style="--c:#0ea5e9; --soft:#e0f2fe;">
+                            <span class="badge">1</span>
+                            <span class="node-ico"><i class="fa-solid fa-laptop-medical"></i></span>
+                            <div class="node-txt">
+                                <div class="node-title">Register the Injury</div>
+                                <div class="node-sub">Logged by worker, witness, IPC or Occ Health Nurse</div>
                             </div>
                         </div>
 
-                        <!-- Arrow -->
                         <div class="link" style="position: relative;">
                             <div class="data-packet" style="top: 0; left: -3px; animation: dataFlowVertical 2s ease-in-out infinite; animation-delay: 0.4s;"></div>
                         </div>
 
-                        <!-- STAGE 3: Executive & Jurisdiction Sign-Off -->
-                        <div style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); border: 2px solid #f59e0b; border-radius: 16px; padding: 20px; margin-bottom: 20px;">
-                            <div style="font-weight: 800; color: #92400e; margin-bottom: 12px; font-size: 14px; text-transform: uppercase; letter-spacing: 1px;">
-                                <i class="fa-solid fa-pen-to-square"></i> STAGE 3: EXECUTIVE & JURISDICTION SIGN-OFF
-                            </div>
-                            
-                            <!-- Decision point -->
-                            <div class="node decision" style="margin-bottom: 20px;">
-                                <span class="badge"><i class="fa-solid fa-code-branch"></i></span>
-                                <span class="node-ico"><i class="fa-solid fa-circle-question"></i></span>
+                        <!-- Departmental Verification (3 parallel) -->
+                        <div style="position: relative; display: flex; justify-content: center; gap: 10px; margin: 20px 0;">
+                            <div class="node parallel-animate" data-seq="3" data-step="3" style="--c:#8b5cf6; --soft:#f3e8ff; width: 200px;">
+                                <span class="badge">2a</span>
+                                <span class="node-ico"><i class="fa-solid fa-clipboard-check"></i></span>
                                 <div class="node-txt">
-                                    <div class="node-title">What Type of Hospital?</div>
-                                    <div class="node-sub">District (MoHCC) or Mission (ZACH/Church)</div>
+                                    <div class="node-title" style="font-size: 11px;">Dept Supervisor</div>
+                                    <div class="node-sub" style="font-size: 9.5px;">Verifies duty roster</div>
                                 </div>
                             </div>
 
-                            <!-- Two tracks -->
-                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
-                                <!-- Track A: District Hospital -->
-                                <div style="background: white; padding: 15px; border-radius: 12px; border: 2px solid #0ea5e9;">
-                                    <div style="text-align: center; background: #0ea5e9; color: white; padding: 8px; border-radius: 8px; margin-bottom: 15px; font-weight: 700; font-size: 12px;">
-                                        <i class="fa-solid fa-building"></i> TRACK A: District Hospital (MoHCC)
-                                    </div>
-                                    <div class="node" style="--c:#0ea5e9; --soft:#e0f2fe; margin-bottom: 0;">
-                                        <span class="badge">3A</span>
-                                        <span class="node-ico"><i class="fa-solid fa-user-doctor"></i></span>
-                                        <div class="node-txt">
-                                            <div class="node-title" style="font-size: 13px;">District Medical Officer (DMO)</div>
-                                            <div class="node-sub" style="font-size: 10px;">Signs off as Hospital & District Head</div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- Track B: Mission Hospital -->
-                                <div style="background: white; padding: 15px; border-radius: 12px; border: 2px solid #10b981;">
-                                    <div style="text-align: center; background: #10b981; color: white; padding: 8px; border-radius: 8px; margin-bottom: 15px; font-weight: 700; font-size: 12px;">
-                                        <i class="fa-solid fa-church"></i> TRACK B: Mission Hospital (ZACH/Church)
-                                    </div>
-                                    <div class="node" style="--c:#10b981; --soft:#d1fae5; margin-bottom: 10px;">
-                                        <span class="badge">3A-M</span>
-                                        <span class="node-ico"><i class="fa-solid fa-user-tie"></i></span>
-                                        <div class="node-txt">
-                                            <div class="node-title" style="font-size: 13px;">Medical Superintendent & Hospital Admin</div>
-                                            <div class="node-sub" style="font-size: 10px;">Signs off on behalf of Mission Authority</div>
-                                        </div>
-                                    </div>
-                                    <div style="text-align: center; margin: 10px 0;">
-                                        <i class="fa-solid fa-arrow-down" style="color: #10b981; font-size: 18px;"></i>
-                                    </div>
-                                    <div class="node" style="--c:#10b981; --soft:#d1fae5; margin-bottom: 0;">
-                                        <span class="badge">3B-M</span>
-                                        <span class="node-ico"><i class="fa-solid fa-user-doctor"></i></span>
-                                        <div class="node-txt">
-                                            <div class="node-title" style="font-size: 13px;">District Medical Officer (DMO)</div>
-                                            <div class="node-sub" style="font-size: 10px;">Countersigns for District oversight & HSC link</div>
-                                        </div>
-                                    </div>
+                            <div class="node parallel-animate" data-seq="3" data-step="3" style="--c:#8b5cf6; --soft:#f3e8ff; width: 200px;">
+                                <span class="badge">2b</span>
+                                <span class="node-ico"><i class="fa-solid fa-user-nurse"></i></span>
+                                <div class="node-txt">
+                                    <div class="node-title" style="font-size: 11px;">Matron/Clinical</div>
+                                    <div class="node-sub" style="font-size: 9.5px;">Hospital head review</div>
                                 </div>
                             </div>
 
-                            <!-- Tracks converge -->
-                            <div style="text-align: center; margin-top: 20px;">
-                                <div style="display: flex; align-items: center; justify-content: center; gap: 20px;">
-                                    <div style="height: 2px; width: 150px; background: #f59e0b;"></div>
-                                    <i class="fa-solid fa-arrow-down" style="color: #f59e0b; font-size: 20px;"></i>
-                                    <div style="height: 2px; width: 150px; background: #f59e0b;"></div>
+                            <div class="node parallel-animate" data-seq="3" data-step="3" style="--c:#8b5cf6; --soft:#f3e8ff; width: 200px;">
+                                <span class="badge">2c</span>
+                                <span class="node-ico"><i class="fa-solid fa-folder-open"></i></span>
+                                <div class="node-txt">
+                                    <div class="node-title" style="font-size: 11px;">Hospital HR/HSA</div>
+                                    <div class="node-sub" style="font-size: 9.5px;">Compiles dossier</div>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Arrow -->
                         <div class="link" style="position: relative;">
                             <div class="data-packet" style="top: 0; left: -3px; animation: dataFlowVertical 2s ease-in-out infinite; animation-delay: 0.6s;"></div>
                         </div>
 
-                        <!-- STAGE 4: Provincial & National Escalation -->
-                        <div style="background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%); border: 2px solid #3b82f6; border-radius: 16px; padding: 20px; margin-bottom: 20px;">
-                            <div style="font-weight: 800; color: #1e40af; margin-bottom: 12px; font-size: 14px; text-transform: uppercase; letter-spacing: 1px;">
-                                <i class="fa-solid fa-layer-group"></i> STAGE 4: PROVINCIAL & NATIONAL ESCALATION
-                            </div>
-                            
-                            <div class="node" style="--c:#4f46e5; --soft:#eef2ff; margin-bottom: 15px;">
-                                <span class="badge">4A</span>
-                                <span class="node-ico"><i class="fa-solid fa-stethoscope"></i></span>
-                                <div class="node-txt">
-                                    <div class="node-title">Provincial Medical Director (PMD)</div>
-                                    <div class="node-sub">Audits complete dossier & grants Provincial endorsement (via Provincial HR)</div>
-                                </div>
-                            </div>
-
-                            <div style="text-align: center; margin: 15px 0;">
-                                <i class="fa-solid fa-arrow-down" style="color: #3b82f6; font-size: 20px;"></i>
-                            </div>
-
-                            <div class="node" style="--c:#059669; --soft:#d1fae5;">
-                                <span class="badge">4B</span>
-                                <span class="node-ico"><i class="fa-solid fa-landmark"></i></span>
-                                <div class="node-txt">
-                                    <div class="node-title">Health Service Commission (HSC)</div>
-                                    <div class="node-sub">National IOD / Pensions Unit: Approves IOD Sick Leave, medical refunds & SSB survivor/pension benefits</div>
-                                </div>
-                            </div>
-
-                            <div style="margin-top: 10px; padding: 8px 12px; background: #fffbeb; border: 1px dashed #f59e0b; border-radius: 8px; font-size: 11px; color: #92400e;">
-                                <strong>Note:</strong> Purely Mission-paid contract staff route via Mission HR directly to NSSA
-                            </div>
-                        </div>
-
-                        <!-- Arrow -->
-                        <div class="link" style="position: relative;">
-                            <div class="data-packet" style="top: 0; left: -3px; animation: dataFlowVertical 2s ease-in-out infinite; animation-delay: 0.8s;"></div>
-                        </div>
-
-                        <!-- STAGE 5: External Statutory Compensation -->
-                        <div class="node final">
-                            <span class="badge">5</span>
-                            <span class="node-ico"><i class="fa-solid fa-landmark-flag"></i></span>
+                        <!-- Decision: Hospital Type -->
+                        <div class="node decision" data-seq="4" data-step="4">
+                            <span class="badge"><i class="fa-solid fa-code-branch"></i></span>
+                            <span class="node-ico"><i class="fa-solid fa-circle-question"></i></span>
                             <div class="node-txt">
-                                <div class="node-title">STAGE 5: External Statutory Compensation (Within 14 Days)</div>
-                                <div class="node-sub">NSSA (Workers' Compensation Insurance Fund — WCIF): Assigns permanent Claim Number; pays medical bills, disability, or survivor grants</div>
+                                <div class="node-title">Hospital Type?</div>
+                                <div class="node-sub">District (MoHCC) or Mission (ZACH)</div>
                             </div>
+                        </div>
+
+                        <!-- Branches: District vs Mission -->
+                        <div class="branches">
+                            <!-- Left: District Hospital -->
+                            <div class="branch" data-branch="district">
+                                <div class="branch-head"><i class="fa-solid fa-building"></i> District Hospital</div>
+                                <div class="link" style="position: relative;">
+                                    <div class="data-packet" style="top: 0; left: -3px; animation: dataFlowVertical 2s ease-in-out infinite; animation-delay: 0.8s;"></div>
+                                </div>
+                                <div class="node" data-seq="5" data-step="4" style="--c:#0ea5e9; --soft:#e0f2fe;">
+                                    <span class="badge">3</span>
+                                    <span class="node-ico"><i class="fa-solid fa-user-doctor"></i></span>
+                                    <div class="node-txt">
+                                        <div class="node-title">District Medical Officer</div>
+                                        <div class="node-sub">Signs as Hospital & District Head</div>
+                                    </div>
+                                </div>
+                                <div class="join"></div>
+                            </div>
+
+                            <!-- Right: Mission Hospital -->
+                            <div class="branch" data-branch="mission">
+                                <div class="branch-head"><i class="fa-solid fa-church"></i> Mission Hospital</div>
+                                <div class="link" style="position: relative;">
+                                    <div class="data-packet" style="top: 0; left: -3px; animation: dataFlowVertical 2s ease-in-out infinite; animation-delay: 0.9s;"></div>
+                                </div>
+                                <div class="node" data-seq="6" data-step="4" style="--c:#10b981; --soft:#d1fae5;">
+                                    <span class="badge">3a</span>
+                                    <span class="node-ico"><i class="fa-solid fa-user-tie"></i></span>
+                                    <div class="node-txt">
+                                        <div class="node-title">Medical Superintendent</div>
+                                        <div class="node-sub">Mission authority sign-off</div>
+                                    </div>
+                                </div>
+                                <div class="link" style="position: relative;">
+                                    <div class="data-packet" style="top: 0; left: -3px; animation: dataFlowVertical 2s ease-in-out infinite; animation-delay: 1.0s;"></div>
+                                </div>
+                                <div class="node" data-seq="7" data-step="4" style="--c:#10b981; --soft:#d1fae5;">
+                                    <span class="badge">3b</span>
+                                    <span class="node-ico"><i class="fa-solid fa-user-doctor"></i></span>
+                                    <div class="node-txt">
+                                        <div class="node-title">DMO Countersign</div>
+                                        <div class="node-sub">District oversight & HSC link</div>
+                                    </div>
+                                </div>
+                                <div class="join"></div>
+                            </div>
+                        </div>
+
+                        <div class="between"><div class="handoff"><div class="link long" style="position: relative;">
+                            <div class="data-packet" style="top: 10px; left: -3px; animation: dataFlowVertical 2s ease-in-out infinite; animation-delay: 1.1s;"></div>
+                        </div></div></div>
+
+                        <!-- Provincial Medical Director -->
+                        <section class="stage" style="--c:#4f46e5; --soft:#eef2ff;">
+                            <div class="stage-body">
+                                <div class="node" data-seq="8" data-step="5" style="--c:#4f46e5; --soft:#eef2ff;">
+                                    <span class="badge">4</span>
+                                    <span class="node-ico"><i class="fa-solid fa-stethoscope"></i></span>
+                                    <div class="node-txt">
+                                        <div class="node-title">Provincial Medical Director (PMD)</div>
+                                        <div class="node-sub">Audits dossier & Provincial endorsement</div>
+                                    </div>
+                                </div>
+
+                                <!-- CC Notification -->
+                                <div style="margin-top: 16px; padding: 10px 14px; background: #fef3c7; border: 1px dashed #f59e0b; border-radius: 10px; max-width: 360px; display: flex; align-items: center; gap: 10px;">
+                                    <i class="fa-solid fa-copy" style="color: #d97706; font-size: 16px;"></i>
+                                    <div style="font-size: 11.5px; color: #92400e;">
+                                        <strong style="font-weight: 700;">CC: HSC National IOD Unit</strong><br>
+                                        <span style="font-size: 10.5px; color: #b45309;">Approves IOD leave & benefits</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <div class="between"><div class="handoff"><div class="link long" style="position: relative;">
+                            <div class="data-packet" style="top: 10px; left: -3px; animation: dataFlowVertical 2s ease-in-out infinite; animation-delay: 1.3s;"></div>
+                        </div></div></div>
+
+                        <!-- NSSA Compensation -->
+                        <section class="stage">
+                            <div class="stage-body">
+                                <div class="node final" data-seq="9" data-step="6" style="--c:#047857; --soft:#ecfdf5;">
+                                    <span class="badge">5</span>
+                                    <span class="node-ico"><i class="fa-solid fa-landmark-flag"></i></span>
+                                    <div class="node-txt">
+                                        <div class="node-title">NSSA WCIF</div>
+                                        <div class="node-sub">External compensation (within 14 days)</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Health Service Commission - Oversight Panel -->
+                        <div style="margin-top: 40px; padding: 24px; background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); border: 2px solid #059669; border-radius: 16px; position: relative;">
+                            <!-- Oversight badge -->
+                            <div style="position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: #059669; color: white; padding: 4px 16px; border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;">
+                                <i class="fa-solid fa-eye"></i> OVERSIGHT & ACCOUNTABILITY
+                            </div>
+
+                            <!-- HSC Panel -->
+                            <div style="display: flex; flex-direction: column; align-items: center; gap: 16px; margin-top: 12px;">
+                                <div class="node" style="--c:#047857; --soft:#ecfdf5; border: 3px solid #059669; box-shadow: 0 8px 30px rgba(5, 150, 105, 0.3); max-width: 500px;">
+                                    <span class="badge" style="background: #059669; box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.2);">
+                                        <i class="fa-solid fa-landmark"></i>
+                                    </span>
+                                    <span class="node-ico" style="background: #d1fae5; color: #047857;"><i class="fa-solid fa-users-gear"></i></span>
+                                    <div class="node-txt">
+                                        <div class="node-title" style="font-size: 16px;">Health Service Commission (HSC)</div>
+                                        <div class="node-sub" style="color: #047857; font-weight: 600;">Accounting Manager of All Cases</div>
+                                    </div>
+                                </div>
+
+                                <!-- Description Box -->
+                                <div style="max-width: 600px; text-align: center; padding: 16px 20px; background: white; border-radius: 12px; border: 1px dashed #059669;">
+                                    <div style="display: flex; align-items: start; gap: 12px;">
+                                        <i class="fa-solid fa-circle-info" style="color: #059669; font-size: 20px; margin-top: 2px; flex-shrink: 0;"></i>
+                                        <div style="text-align: left;">
+                                            <div style="font-weight: 700; color: #047857; margin-bottom: 6px; font-size: 13px;">
+                                                Bird's Eye View of All Cases
+                                            </div>
+                                            <div style="font-size: 12px; color: #065f46; line-height: 1.6;">
+                                                The HSC maintains complete oversight and monitoring of <strong>all cases</strong> from registration through closure. 
+                                                It tracks case progress, ensures compliance, and provides accountability across all facility levels. 
+                                                While shown here for reference, HSC oversight is <strong>continuous throughout the entire workflow</strong>, not a final sequential step.
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Visual representation of oversight -->
+                                <div style="display: flex; gap: 8px; align-items: center; margin-top: 8px;">
+                                    <div style="width: 80px; height: 2px; background: linear-gradient(90deg, transparent, #059669);"></div>
+                                    <div style="font-size: 10px; color: #059669; font-weight: 700; letter-spacing: 0.5px; white-space: nowrap;">
+                                        <i class="fa-solid fa-chart-line"></i> MONITORS FROM REGISTRATION TO CLOSURE
+                                    </div>
+                                    <div style="width: 80px; height: 2px; background: linear-gradient(90deg, #059669, transparent);"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="legend" aria-label="Legend">
+                            <span><i class="dot" style="background:#3b82f6"></i> Hospital</span>
+                            <span><i class="dot" style="background:#8b5cf6"></i> Verification</span>
+                            <span><i class="dot" style="background:#0ea5e9"></i> District</span>
+                            <span><i class="dot" style="background:#10b981"></i> Mission</span>
+                            <span><i class="dot" style="background:#4f46e5"></i> Provincial</span>
+                            <span><i class="dot" style="background:#059669"></i> HSC Oversight</span>
+                            <span><i class="fa-solid fa-circle-info"></i> DMO = District Medical Officer · WCIF = Workers' Compensation Insurance Fund</span>
                         </div>
 
                     </div>
@@ -987,6 +1041,96 @@
                 tick();
                 timer = setInterval(tick, 1300);
             });
+
+            /* ---------- Level 2: Path filter ---------- */
+            var diagram2 = document.getElementById('diagram2');
+            if (diagram2) {
+                var branches2 = Array.prototype.slice.call(diagram2.querySelectorAll('.branch'));
+                var segBtns2 = Array.prototype.slice.call(document.querySelectorAll('#pathSeg2 button'));
+
+                segBtns2.forEach(function (b) {
+                    b.addEventListener('click', function () {
+                        var p = b.dataset.path;
+                        diagram2.dataset.path = p;
+                        segBtns2.forEach(function (x) { x.classList.toggle('on', x === b); });
+                        branches2.forEach(function (br) {
+                            br.classList.toggle('dim', p !== 'all' && br.dataset.branch !== p);
+                        });
+                        stopWalk2();
+                    });
+                });
+            }
+
+            /* ---------- Level 2: Stepper ---------- */
+            var stepBtns2 = Array.prototype.slice.call(document.querySelectorAll('#stepper2 .st'));
+
+            function markStep2(n, done) {
+                stepBtns2.forEach(function (b) {
+                    var v = +b.dataset.go;
+                    b.classList.toggle('on', v === n);
+                    b.classList.toggle('done', !!done && v < n);
+                });
+            }
+
+            stepBtns2.forEach(function (b) {
+                b.addEventListener('click', function () {
+                    stopWalk2();
+                    var n = +b.dataset.go;
+                    var nodes = Array.prototype.slice.call(diagram2.querySelectorAll('.node[data-step="' + n + '"]'))
+                        .filter(function (el) { return !el.closest('.branch.dim'); });
+                    if (!nodes.length) return;
+                    markStep2(n);
+                    nodes[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    nodes.forEach(function (el) {
+                        el.classList.remove('pulse');
+                        void el.offsetWidth;
+                        el.classList.add('pulse');
+                    });
+                });
+            });
+
+            /* ---------- Level 2: Guided walkthrough ---------- */
+            var playBtn2 = document.getElementById('playBtn2');
+            var timer2 = null, seq2 = 0, MAX_SEQ2 = 10;
+
+            function clearState2() {
+                if (diagram2) {
+                    diagram2.querySelectorAll('.node').forEach(function (n) { n.classList.remove('active', 'done', 'pulse'); });
+                }
+                markStep2(-1);
+            }
+
+            function setPlaying2(on) {
+                playBtn2.querySelector('i').className = on ? 'fa-solid fa-stop' : 'fa-solid fa-play';
+                playBtn2.querySelector('span').textContent = on ? 'Stop' : 'Walk through';
+            }
+
+            function stopWalk2() {
+                if (timer2) { clearInterval(timer2); timer2 = null; setPlaying2(false); }
+            }
+
+            function tick2() {
+                diagram2.querySelectorAll('.node.active').forEach(function (n) { n.classList.remove('active'); n.classList.add('done'); });
+                seq2++;
+                if (seq2 > MAX_SEQ2) { stopWalk2(); markStep2(7, true); stepBtns2.forEach(function (b) { b.classList.add('done'); b.classList.remove('on'); }); return; }
+                var nodes = Array.prototype.slice.call(diagram2.querySelectorAll('.node[data-seq="' + seq2 + '"]'))
+                    .filter(function (el) { return !el.closest('.branch.dim'); });
+                if (!nodes.length) { return tick2(); }
+                nodes.forEach(function (n) { n.classList.add('active'); });
+                markStep2(+nodes[0].dataset.step, true);
+                nodes[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+
+            if (playBtn2) {
+                playBtn2.addEventListener('click', function () {
+                    if (timer2) { stopWalk2(); return; }
+                    clearState2();
+                    seq2 = 0;
+                    setPlaying2(true);
+                    tick2();
+                    timer2 = setInterval(tick2, 1300);
+                });
+            }
 
             /* ---------- Print ---------- */
             document.getElementById('printBtn').addEventListener('click', function () { window.print(); });
