@@ -186,6 +186,7 @@
         .branch-note { font-size: 11px; color: var(--muted); margin: 7px 0 0; text-align: center; max-width: 260px; }
 
         .merge-spacer { height: 0; }
+        .branch .fill { flex: 1; width: 2px; background: var(--line-strong); min-height: 14px; }
 
         /* Legend */
         .legend { display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; margin-top: 26px; padding-top: 18px; border-top: 1px dashed var(--line); font-size: 11.5px; color: var(--muted); font-weight: 600; }
@@ -627,6 +628,7 @@
                     </nav>
 
                     <div class="diagram" id="diagram2" data-path="all">
+                    <div class="stage-body">
 
                         <!-- Injury Occurs -->
                         <div class="node" data-seq="1" data-step="1" style="--c:#3b82f6; --soft:#eff6ff;">
@@ -646,7 +648,7 @@
                         <div style="position: relative; display: flex; justify-content: center; align-items: center; margin: 20px 0;">
                             <!-- Left side: Emergency Treatment -->
                             <div style="position: absolute; left: 0; transform: translateX(-110%); width: 215px;">
-                                <div class="node parallel-animate" data-seq="0" data-step="1" style="--c:#dc2626; --soft:#fee2e2;">
+                                <div class="node parallel-animate" data-seq="3" data-step="1" style="--c:#dc2626; --soft:#fee2e2;">
                                     <span class="badge">0a</span>
                                     <span class="node-ico"><i class="fa-solid fa-truck-medical"></i></span>
                                     <div class="node-txt">
@@ -675,7 +677,7 @@
 
                             <!-- Right side: Statutory Alerts -->
                             <div style="position: absolute; right: 0; transform: translateX(110%); width: 215px;">
-                                <div class="node parallel-animate" data-seq="0" data-step="1" style="--c:#dc2626; --soft:#fee2e2;">
+                                <div class="node parallel-animate" data-seq="3" data-step="1" style="--c:#dc2626; --soft:#fee2e2;">
                                     <span class="badge">0b</span>
                                     <span class="node-ico"><i class="fa-solid fa-shield"></i></span>
                                     <div class="node-txt">
@@ -695,7 +697,7 @@
                         </div>
 
                         <!-- Report to Immediate Supervisor -->
-                        <div class="node" data-seq="3" data-step="3" style="--c:#8b5cf6; --soft:#f3e8ff;">
+                        <div class="node" data-seq="4" data-step="3" style="--c:#8b5cf6; --soft:#f3e8ff;">
                             <span class="badge">2</span>
                             <span class="node-ico"><i class="fa-solid fa-user-tie"></i></span>
                             <div class="node-txt">
@@ -709,7 +711,7 @@
                         </div>
 
                         <!-- Departmental Head -->
-                        <div class="node" data-seq="4" data-step="4" style="--c:#10b981; --soft:#d1fae5;">
+                        <div class="node" data-seq="5" data-step="4" style="--c:#10b981; --soft:#d1fae5;">
                             <span class="badge">3</span>
                             <span class="node-ico"><i class="fa-solid fa-users"></i></span>
                             <div class="node-txt">
@@ -732,7 +734,7 @@
                         </div>
 
                         <!-- Executive Assistant -->
-                        <div class="node" data-seq="5" data-step="5" style="--c:#3b82f6; --soft:#dbeafe;">
+                        <div class="node" data-seq="6" data-step="5" style="--c:#3b82f6; --soft:#dbeafe;">
                             <span class="badge">4</span>
                             <span class="node-ico"><i class="fa-solid fa-clipboard-user"></i></span>
                             <div class="node-txt">
@@ -746,7 +748,7 @@
                         </div>
 
                         <!-- Decision: Hospital Type -->
-                        <div class="node decision" data-seq="6" data-step="6">
+                        <div class="node decision" data-seq="7" data-step="6">
                             <span class="badge"><i class="fa-solid fa-code-branch"></i></span>
                             <span class="node-ico"><i class="fa-solid fa-circle-question"></i></span>
                             <div class="node-txt">
@@ -763,7 +765,7 @@
                                 <div class="link" style="position: relative;">
                                     <div class="data-packet" style="top: 0; left: -3px; animation: dataFlowVertical 2s ease-in-out infinite; animation-delay: 0.9s;"></div>
                                 </div>
-                                <div class="node" data-seq="7" data-step="6" style="--c:#059669; --soft:#d1fae5;">
+                                <div class="node" data-seq="8" data-step="6" style="--c:#059669; --soft:#d1fae5;">
                                     <span class="badge">5</span>
                                     <span class="node-ico"><i class="fa-solid fa-user-doctor"></i></span>
                                     <div class="node-txt">
@@ -774,6 +776,7 @@
                                 <div class="branch-note" style="margin-top: 8px; font-size: 10px; color: #047857; font-weight: 600;">
                                     <i class="fa-solid fa-check-circle"></i> Per official IOD flow: DMO ensures follow-up actions
                                 </div>
+                                <div class="fill"></div>
                                 <div class="join"></div>
                             </div>
 
@@ -844,7 +847,7 @@
                         </div>
 
                         <!-- Health Service Commission - Oversight Panel -->
-                        <div style="margin-top: 40px; padding: 24px; background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); border: 2px solid #059669; border-radius: 16px; position: relative;">
+                        <div style="width: 100%; margin-top: 40px; padding: 24px; background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); border: 2px solid #059669; border-radius: 16px; position: relative;">
                             <!-- Oversight badge -->
                             <div style="position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: #059669; color: white; padding: 4px 16px; border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;">
                                 <i class="fa-solid fa-eye"></i> OVERSIGHT & ACCOUNTABILITY
@@ -852,7 +855,7 @@
 
                             <!-- HSC Panel -->
                             <div style="display: flex; flex-direction: column; align-items: center; gap: 16px; margin-top: 12px;">
-                                <div class="node" style="--c:#047857; --soft:#ecfdf5; border: 3px solid #059669; box-shadow: 0 8px 30px rgba(5, 150, 105, 0.3); max-width: 500px;">
+                                <div class="node" data-seq="12" data-step="9" style="--c:#047857; --soft:#ecfdf5; border: 3px solid #059669; box-shadow: 0 8px 30px rgba(5, 150, 105, 0.3); max-width: 500px;">
                                     <span class="badge" style="background: #059669; box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.2);">
                                         <i class="fa-solid fa-landmark"></i>
                                     </span>
@@ -890,6 +893,8 @@
                                 </div>
                             </div>
                         </div>
+
+                        </div><!-- /stage-body -->
 
                         <div class="legend" aria-label="Legend">
                             <span><i class="dot" style="background:#3b82f6"></i> Hospital</span>
@@ -1105,7 +1110,7 @@
 
             /* ---------- Level 2: Guided walkthrough ---------- */
             var playBtn2 = document.getElementById('playBtn2');
-            var timer2 = null, seq2 = 0, MAX_SEQ2 = 10;
+            var timer2 = null, seq2 = 0, MAX_SEQ2 = 12;
 
             function clearState2() {
                 if (diagram2) {
@@ -1126,7 +1131,7 @@
             function tick2() {
                 diagram2.querySelectorAll('.node.active').forEach(function (n) { n.classList.remove('active'); n.classList.add('done'); });
                 seq2++;
-                if (seq2 > MAX_SEQ2) { stopWalk2(); markStep2(7, true); stepBtns2.forEach(function (b) { b.classList.add('done'); b.classList.remove('on'); }); return; }
+                if (seq2 > MAX_SEQ2) { stopWalk2(); markStep2(-1); stepBtns2.forEach(function (b) { b.classList.add('done'); b.classList.remove('on'); }); return; }
                 var nodes = Array.prototype.slice.call(diagram2.querySelectorAll('.node[data-seq="' + seq2 + '"]'))
                     .filter(function (el) { return !el.closest('.branch.dim'); });
                 if (!nodes.length) { return tick2(); }
