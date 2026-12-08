@@ -208,7 +208,7 @@
         .org-count { font-size: 11.5px; color: var(--muted); font-weight: 600; }
         .org-body { padding: 22px 24px; overflow-x: auto; overflow-y: auto; }
         .org { min-width: fit-content; }
-        .org-grid { display: grid; grid-template-columns: repeat(auto-fit, 180px); gap: 10px; margin-top: 0; padding-top: 14px; min-width: max-content; }
+        .org-grid { display: flex; flex-wrap: nowrap; gap: 10px; margin-top: 0; padding-top: 14px; }
         
         /* Horizontal scroll indicator */
         .org-body::-webkit-scrollbar { height: 10px; width: 10px; }
@@ -224,7 +224,7 @@
         .org-top .ea-wrap::before { content: ""; width: 26px; border-top: 2px solid var(--line-strong); }
         .org-bus { width: 2px; height: 26px; background: var(--line-strong); margin: 0 auto; }
         .org-busline { height: 2px; background: var(--line-strong); margin: 0 auto 0; width: calc(100% - 80px); }
-        .org-card { border: 1px solid var(--line); border-radius: 12px; padding: 10px 10px 11px; background: #fff; position: relative; }
+        .org-card { border: 1px solid var(--line); border-radius: 12px; padding: 10px 10px 11px; background: #fff; position: relative; width: 180px; flex-shrink: 0; }
         .org-card::before { content: ""; position: absolute; left: 50%; top: -14px; height: 14px; border-left: 2px solid var(--line-strong); }
         .org-card > .role.head { display: block; text-align: center; font-weight: 750; margin-bottom: 7px; background: #f1f5f9; border-color: #d6dee8; font-size: 11px; padding: 5px 8px; }
         .role { display: inline-block; padding: 5px 8px; border: 1px solid #cdd8e4; border-radius: 7px; background: #fff; color: var(--ink); font-size: 11px; font-weight: 600; line-height: 1.3; transition: all .2s; }
