@@ -206,7 +206,16 @@
         .org-bar input[type=search] { flex: 1; min-width: 180px; max-width: 320px; padding: 8px 12px; border: 1px solid #ccd6df; border-radius: 9px; font: inherit; font-size: 12.5px; }
         .org-chk { font-size: 12px; font-weight: 650; color: #4e596c; display: inline-flex; gap: 7px; align-items: center; cursor: pointer; }
         .org-count { font-size: 11.5px; color: var(--muted); font-weight: 600; }
-        .org-body { padding: 22px 24px; overflow: auto; }
+        .org-body { padding: 22px 24px; overflow-x: auto; overflow-y: auto; }
+        .org { min-width: fit-content; }
+        .org-grid { display: grid; grid-template-columns: repeat(auto-fit, 180px); gap: 10px; margin-top: 0; padding-top: 14px; min-width: max-content; }
+        
+        /* Horizontal scroll indicator */
+        .org-body::-webkit-scrollbar { height: 10px; width: 10px; }
+        .org-body::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 10px; }
+        .org-body::-webkit-scrollbar-thumb { background: #10b981; border-radius: 10px; }
+        .org-body::-webkit-scrollbar-thumb:hover { background: #059669; }
+        
         .org-foot { padding: 11px 24px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
         .org-foot .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px; margin-right: 6px; }
 
@@ -215,7 +224,6 @@
         .org-top .ea-wrap::before { content: ""; width: 26px; border-top: 2px solid var(--line-strong); }
         .org-bus { width: 2px; height: 26px; background: var(--line-strong); margin: 0 auto; }
         .org-busline { height: 2px; background: var(--line-strong); margin: 0 auto 0; width: calc(100% - 80px); }
-        .org-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; margin-top: 0; padding-top: 14px; }
         .org-card { border: 1px solid var(--line); border-radius: 12px; padding: 10px 10px 11px; background: #fff; position: relative; }
         .org-card::before { content: ""; position: absolute; left: 50%; top: -14px; height: 14px; border-left: 2px solid var(--line-strong); }
         .org-card > .role.head { display: block; text-align: center; font-weight: 750; margin-bottom: 7px; background: #f1f5f9; border-color: #d6dee8; font-size: 11px; padding: 5px 8px; }
@@ -1004,6 +1012,7 @@
                 <span><i class="sw" style="background:#dcfce7;border:1px solid #86efac"></i>Green box in the original scan</span>
                 <span><i class="sw" style="background:#fff;border:1px dashed #94a3b8"></i>Box with no legible title</span>
                 <span><i class="fa-solid fa-circle-info"></i> Every department head reports to the Medical Superintendent.</span>
+                <span style="margin-left: auto; color: #10b981; font-weight: 700;"><i class="fa-solid fa-arrows-left-right"></i> Scroll horizontally to view all departments</span>
             </div>
         </div>
     </div>
