@@ -327,7 +327,9 @@
                                         <div class="node-sub">Health worker is injured on duty</div>
                                     </div>
                                 </div>
-                                <div class="link"></div>
+                                <div class="link" style="position: relative;">
+                                    <div class="data-packet" style="top: 0; left: -3px; animation: dataFlowVertical 2s ease-in-out infinite; animation-delay: 0.1s;"></div>
+                                </div>
 
                                 <!-- Register node with side branches -->
                                 <div style="position: relative; display: flex; justify-content: center; align-items: center; margin: 20px 0;">
@@ -377,7 +379,9 @@
                                     </div>
                                 </div>
 
-                                <div class="link"></div>
+                                <div class="link" style="position: relative;">
+                                    <div class="data-packet" style="top: 0; left: -3px; animation: dataFlowVertical 2s ease-in-out infinite; animation-delay: 0.3s;"></div>
+                                </div>
 
                                 <!-- Decision: What Type of Facility -->
                                 <div class="node decision" data-seq="4" data-step="4">
@@ -394,8 +398,10 @@
                                     <!-- Left: Polyclinic / Rural Hospital -->
                                     <div class="branch" data-branch="hospital">
                                         <div class="branch-head"><i class="fa-solid fa-hospital"></i> Polyclinic / Rural Hospital</div>
-                                        <div class="link"></div>
-                                        <div class="node" data-seq="5" data-step="4">
+                                        <div class="link" style="position: relative;">
+                                            <div class="data-packet" style="top: 0; left: -3px; animation: dataFlowVertical 2s ease-in-out infinite; animation-delay: 0.5s;"></div>
+                                        </div>
+                                        <div class="node" data-seq="5" data-step="4" style="--c:#8b5cf6; --soft:#f3e8ff;">
                                             <span class="badge">4a</span>
                                             <span class="node-ico"><i class="fa-solid fa-clipboard-check"></i></span>
                                             <div class="node-txt">
@@ -403,8 +409,10 @@
                                                 <div class="node-sub">First-line review</div>
                                             </div>
                                         </div>
-                                        <div class="link"></div>
-                                        <div class="node" data-seq="6" data-step="4">
+                                        <div class="link" style="position: relative;">
+                                            <div class="data-packet" style="top: 0; left: -3px; animation: dataFlowVertical 2s ease-in-out infinite; animation-delay: 0.7s;"></div>
+                                        </div>
+                                        <div class="node" data-seq="6" data-step="4" style="--c:#8b5cf6; --soft:#f3e8ff;">
                                             <span class="badge">4b</span>
                                             <span class="node-ico"><i class="fa-solid fa-user-tie"></i></span>
                                             <div class="node-txt">
@@ -418,8 +426,10 @@
                                     <!-- Right: RHC / Clinic / Health Post -->
                                     <div class="branch" data-branch="rhc">
                                         <div class="branch-head"><i class="fa-solid fa-house-medical"></i> RHC / Clinic / Health Post</div>
-                                        <div class="link"></div>
-                                        <div class="node" data-seq="5" data-step="4">
+                                        <div class="link" style="position: relative;">
+                                            <div class="data-packet" style="top: 0; left: -3px; animation: dataFlowVertical 2s ease-in-out infinite; animation-delay: 0.6s;"></div>
+                                        </div>
+                                        <div class="node" data-seq="5" data-step="4" style="--c:#8b5cf6; --soft:#f3e8ff;">
                                             <span class="badge">4a</span>
                                             <span class="node-ico"><i class="fa-solid fa-user-nurse"></i></span>
                                             <div class="node-txt">
@@ -447,13 +457,15 @@
                             </div>
                         </section>
 
-                        <div class="between"><div class="handoff"><div class="link long"></div></div></div>
+                        <div class="between"><div class="handoff"><div class="link long" style="position: relative;">
+                            <div class="data-packet" style="top: 10px; left: -3px; animation: dataFlowVertical 2s ease-in-out infinite; animation-delay: 0.9s;"></div>
+                        </div></div></div>
 
                         <!-- ===== Stage: District ===== -->
                         <section class="stage" style="--c:#db2777; --soft:#fdf2f8;">
                             <div class="stage-tag"><i class="fa-solid fa-map-location-dot"></i> District level</div>
                             <div class="stage-body">
-                                <div class="node" data-seq="7" data-step="5">
+                                <div class="node" data-seq="7" data-step="5" style="--c:#db2777; --soft:#fdf2f8;">
                                     <span class="badge">5</span>
                                     <span class="node-ico"><i class="fa-solid fa-users"></i></span>
                                     <div class="node-txt">
@@ -461,7 +473,9 @@
                                         <div class="node-sub">MoHCC District Human Resources</div>
                                     </div>
                                 </div>
-                                <div class="link"></div>
+                                <div class="link" style="position: relative;">
+                                    <div class="data-packet" style="top: 0; left: -3px; animation: dataFlowVertical 2s ease-in-out infinite; animation-delay: 1.1s;"></div>
+                                </div>
                                 <div class="node" data-seq="8" data-step="6" style="--c:#059669; --soft:#ecfdf5;">
                                     <span class="badge">6</span>
                                     <span class="node-ico"><i class="fa-solid fa-user-doctor"></i></span>
@@ -473,7 +487,9 @@
                             </div>
                         </section>
 
-                        <div class="between"><div class="handoff"><div class="link long"></div></div></div>
+                        <div class="between"><div class="handoff"><div class="link long" style="position: relative;">
+                            <div class="data-packet" style="top: 10px; left: -3px; animation: dataFlowVertical 2s ease-in-out infinite; animation-delay: 1.3s;"></div>
+                        </div></div></div>
 
                         <!-- ===== Stage: Provincial ===== -->
                         <section class="stage" style="--c:#4f46e5; --soft:#eef2ff;">
