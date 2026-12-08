@@ -14,14 +14,22 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     
-    <!-- Font Awesome - Single source with fallback -->
+    <!-- Font Awesome - Optimized with font-display swap -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     
-    <!-- Tailwind CSS - CDN with config -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome - Optimized with font-display swap -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     
-    <!-- Google Fonts - Optimized with font-display swap -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS - Use pre-compiled version for production -->
+    @if(app()->environment('production'))
+        <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+    @else
+        <script src="https://cdn.tailwindcss.com"></script>
+    @endif
+    
+    <!-- Google Fonts - Optimized with font-display swap and async load -->
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
     
     <!-- Alpine.js - Deferred for non-blocking load (SINGLE INSTANCE) -->
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
@@ -310,7 +318,7 @@
 <aside id="sidebar" class="w-[270px] bg-white border-r border-border flex-shrink-0 flex flex-col h-screen z-20 shadow-sm transition-all duration-300 ease-in-out fixed left-0 top-0 translate-x-0">
     <div class="px-6 py-5 border-b border-border flex items-center gap-3 justify-between">
         <div class="flex items-center gap-3">
-            <img src="{{ asset('images/hsc-logo.png') }}" alt="HSC Logo" class="w-10 h-10 flex-shrink-0">
+            <img src="{{ asset('images/hsc-logo.png') }}" alt="HSC Logo" class="w-10 h-10 flex-shrink-0" width="40" height="46" loading="lazy" decoding="async">
             <div class="leading-tight">
                 <p class="text-[12px] font-bold text-navy leading-tight">Health Service</p>
                 <p class="text-[12px] font-bold text-navy leading-tight">Commission of Zimbabwe</p>
