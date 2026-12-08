@@ -319,7 +319,7 @@
             </div>
             <div class="actions">
                 <button type="button" class="btn" id="printBtn"><i class="fa-solid fa-print"></i> Print</button>
-                <a href="#" class="btn"><i class="fa-solid fa-arrow-left"></i> Back to Dashboard</a>
+                <a href="{{ route('dashboards.super_admin') }}" class="btn"><i class="fa-solid fa-arrow-left"></i> Back to Dashboard</a>
             </div>
         </header>
 
