@@ -628,7 +628,21 @@
 
                     <div class="diagram" id="diagram2" data-path="all">
 
-                        <!-- Emergency Response (Side-protruding) -->
+                        <!-- Injury Occurs -->
+                        <div class="node" data-seq="1" data-step="1" style="--c:#3b82f6; --soft:#eff6ff;">
+                            <span class="badge">0</span>
+                            <span class="node-ico"><i class="fa-solid fa-user-injured"></i></span>
+                            <div class="node-txt">
+                                <div class="node-title">Injury Occurs</div>
+                                <div class="node-sub">Worker injured at district/mission hospital</div>
+                            </div>
+                        </div>
+
+                        <div class="link" style="position: relative;">
+                            <div class="data-packet" style="top: 0; left: -3px; animation: dataFlowVertical 2s ease-in-out infinite; animation-delay: 0.2s;"></div>
+                        </div>
+
+                        <!-- Register node with side branches -->
                         <div style="position: relative; display: flex; justify-content: center; align-items: center; margin: 20px 0;">
                             <!-- Left side: Emergency Treatment -->
                             <div style="position: absolute; left: 0; transform: translateX(-110%); width: 215px;">
@@ -646,15 +660,15 @@
                                 </div>
                             </div>
 
-                            <!-- Center: Injury occurs -->
-                            <div class="node" data-seq="1" data-step="1" style="--c:#3b82f6; --soft:#eff6ff; position: relative; z-index: 2;">
-                                <span class="badge">0</span>
-                                <span class="node-ico"><i class="fa-solid fa-user-injured"></i></span>
+                            <!-- Center: Register node -->
+                            <div class="node" data-seq="2" data-step="2" style="--c:#0ea5e9; --soft:#e0f2fe; position: relative; z-index: 2;">
+                                <span class="badge">1</span>
+                                <span class="node-ico"><i class="fa-solid fa-laptop-medical"></i></span>
                                 <div class="node-txt">
-                                    <div class="node-title">Injury Occurs</div>
-                                    <div class="node-sub">Worker injured at district/mission hospital</div>
+                                    <div class="node-title">Register the Injury</div>
+                                    <div class="node-sub">Logged in system by worker or witness</div>
                                 </div>
-                                <!-- Pulse indicators -->
+                                <!-- Pulse indicator showing data flowing out to sides -->
                                 <div style="position: absolute; left: 0; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -15px; border-radius: 50%; background: var(--brand); animation: pulse 2s ease-in-out infinite;"></div>
                                 <div style="position: absolute; right: 0; top: 50%; width: 10px; height: 10px; margin: -5px -15px 0 0; border-radius: 50%; background: var(--brand); animation: pulse 2s ease-in-out infinite;"></div>
                             </div>
@@ -673,20 +687,6 @@
                                 <div style="position: absolute; top: 50%; left: -20px; width: 20px; height: 2px; background: var(--line-strong);">
                                     <div class="data-packet" style="top: -3px; left: 0; animation-delay: 0.1s;"></div>
                                 </div>
-                            </div>
-                        </div>
-
-                        <div class="link" style="position: relative;">
-                            <div class="data-packet" style="top: 0; left: -3px; animation: dataFlowVertical 2s ease-in-out infinite; animation-delay: 0.2s;"></div>
-                        </div>
-
-                        <!-- Register Case -->
-                        <div class="node" data-seq="2" data-step="2" style="--c:#0ea5e9; --soft:#e0f2fe;">
-                            <span class="badge">1</span>
-                            <span class="node-ico"><i class="fa-solid fa-laptop-medical"></i></span>
-                            <div class="node-txt">
-                                <div class="node-title">Register the Injury</div>
-                                <div class="node-sub">Logged in system by worker or witness</div>
                             </div>
                         </div>
 
