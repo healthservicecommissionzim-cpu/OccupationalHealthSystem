@@ -956,12 +956,160 @@
             <!-- ================= Level 3 ================= -->
             <div id="tertiary" class="tab-content" role="tabpanel" aria-labelledby="tab-tertiary">
                 <div class="cbody">
-                    <div class="coming-soon">
-                        <div class="big"><i class="fa-solid fa-hospital-user"></i></div>
-                        <h3>Level 3: Tertiary Level Facilities</h3>
-                        <div class="chips"><span class="chip">Provincial Hospitals</span><span class="chip">General Hospitals</span></div>
-                        <span class="pill-soon"><i class="fa-solid fa-hourglass-half"></i> Official workflow diagram coming soon</span>
-                        <div class="ghost" aria-hidden="true"><div style="width:200px"></div><div style="width:2px;height:22px"></div><div style="width:240px"></div><div style="width:2px;height:22px"></div><div style="width:180px"></div></div>
+                    <div class="flow-wrap">
+                        <!-- Injury Occurs -->
+                        <div class="node" data-seq="1" data-step="0" style="--c:#dc2626; --soft:#fee2e2;">
+                            <span class="badge">0</span>
+                            <span class="node-ico"><i class="fa-solid fa-triangle-exclamation"></i></span>
+                            <div class="node-txt">
+                                <div class="node-title">Injury Occurs</div>
+                                <div class="node-sub">Accident or incident happens</div>
+                            </div>
+                        </div>
+
+                        <div class="between"><div class="handoff"><div class="link long" style="position: relative;">
+                            <div class="data-packet" style="top: 10px; left: -3px; animation: dataFlowVertical 2s ease-in-out infinite; animation-delay: 0.1s;"></div>
+                        </div></div></div>
+
+                        <!-- Register the Injury -->
+                        <div class="node" data-seq="2" data-step="1" style="--c:#ea580c; --soft:#ffedd5;">
+                            <span class="badge">1</span>
+                            <span class="node-ico"><i class="fa-solid fa-clipboard-list"></i></span>
+                            <div class="node-txt">
+                                <div class="node-title">Register the Injury</div>
+                                <div class="node-sub">Record incident details</div>
+                            </div>
+                        </div>
+
+                        <div class="branches side-prong">
+                            <div class="branch" data-branch="left">
+                                <div class="fill"></div>
+                                <div class="node tiny" style="--c:#dc2626; --soft:#fee2e2;">
+                                    <span class="badge">0a</span>
+                                    <span class="node-ico"><i class="fa-solid fa-truck-medical"></i></span>
+                                    <div class="node-txt">
+                                        <div class="node-title">Emergency Treatment</div>
+                                        <div class="node-sub">Casualty/Transfer</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="branch" data-branch="right">
+                                <div class="fill"></div>
+                                <div class="node tiny" style="--c:#ea580c; --soft:#ffedd5;">
+                                    <span class="badge">1a</span>
+                                    <span class="node-ico"><i class="fa-solid fa-file-medical"></i></span>
+                                    <div class="node-txt">
+                                        <div class="node-title">OHS Accident Book</div>
+                                        <div class="node-sub">Log in facility register</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="between"><div class="handoff"><div class="link long" style="position: relative;">
+                            <div class="data-packet" style="top: 10px; left: -3px; animation: dataFlowVertical 2s ease-in-out infinite; animation-delay: 0.3s;"></div>
+                        </div></div></div>
+
+                        <!-- Immediate Supervisor -->
+                        <div class="node" data-seq="3" data-step="2" style="--c:#2563eb; --soft:#dbeafe;">
+                            <span class="badge">2</span>
+                            <span class="node-ico"><i class="fa-solid fa-user-tie"></i></span>
+                            <div class="node-txt">
+                                <div class="node-title">Immediate Supervisor</div>
+                                <div class="node-sub">First-line acknowledgment</div>
+                            </div>
+                        </div>
+
+                        <div class="between"><div class="handoff"><div class="link long" style="position: relative;">
+                            <div class="data-packet" style="top: 10px; left: -3px; animation: dataFlowVertical 2s ease-in-out infinite; animation-delay: 0.5s;"></div>
+                        </div></div></div>
+
+                        <!-- Departmental Head -->
+                        <div class="node" data-seq="4" data-step="3" style="--c:#7c3aed; --soft:#f3e8ff;">
+                            <span class="badge">3</span>
+                            <span class="node-ico"><i class="fa-solid fa-user-gear"></i></span>
+                            <div class="node-txt">
+                                <div class="node-title">Departmental Head</div>
+                                <div class="node-sub">Department-level review</div>
+                            </div>
+                        </div>
+
+                        <!-- Through Departments (simple note) -->
+                        <div style="text-align: center; padding: 12px 20px; margin: 10px auto; max-width: 480px; background: #f0fdf4; border: 1px solid #86efac; border-radius: 10px; font-size: 11.5px; color: #166534; font-weight: 600;">
+                            <i class="fa-solid fa-route"></i> <span>Routed through relevant departments (HR, Finance, Nursing, etc.)</span>
+                        </div>
+
+                        <div class="link" style="position: relative;">
+                            <div class="data-packet" style="top: 0; left: -3px; animation: dataFlowVertical 2s ease-in-out infinite; animation-delay: 0.7s;"></div>
+                        </div>
+
+                        <!-- Medical Superintendent -->
+                        <div class="node" data-seq="5" data-step="4" style="--c:#10b981; --soft:#d1fae5;">
+                            <span class="badge">4</span>
+                            <span class="node-ico"><i class="fa-solid fa-user-tie"></i></span>
+                            <div class="node-txt">
+                                <div class="node-title">Medical Superintendent</div>
+                                <div class="node-sub">Hospital head · oversees all departments</div>
+                            </div>
+                        </div>
+
+                        <div class="between"><div class="handoff"><div class="link long" style="position: relative;">
+                            <div class="data-packet" style="top: 10px; left: -3px; animation: dataFlowVertical 2s ease-in-out infinite; animation-delay: 0.9s;"></div>
+                        </div></div></div>
+
+                        <!-- Provincial Medical Director -->
+                        <div class="node" data-seq="6" data-step="5" style="--c:#4f46e5; --soft:#eef2ff;">
+                            <span class="badge">5</span>
+                            <span class="node-ico"><i class="fa-solid fa-stethoscope"></i></span>
+                            <div class="node-txt">
+                                <div class="node-title">Provincial Medical Director (PMD)</div>
+                                <div class="node-sub">Provincial-level review</div>
+                            </div>
+                        </div>
+
+                        <!-- CC: HR copied by the PMD -->
+                        <div style="margin: 16px auto 0; padding: 10px 14px; background: #fef3c7; border: 1px dashed #f59e0b; border-radius: 10px; max-width: 360px; display: flex; align-items: center; gap: 10px;">
+                            <i class="fa-solid fa-copy" style="color: #d97706; font-size: 16px;"></i>
+                            <div style="font-size: 11.5px; color: #92400e;">
+                                <strong style="font-weight: 700;">CC: HR</strong><br>
+                                <span style="font-size: 10.5px; color: #b45309;">PMD copies HR</span>
+                            </div>
+                        </div>
+
+                        <div class="between"><div class="handoff"><div class="link long" style="position: relative;">
+                            <div class="data-packet" style="top: 10px; left: -3px; animation: dataFlowVertical 2s ease-in-out infinite; animation-delay: 1.1s;"></div>
+                        </div></div></div>
+
+                        <!-- Health Service Commission - Oversight Panel -->
+                        <div style="width: 100%; margin-top: 40px; padding: 24px; background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); border: 2px solid #059669; border-radius: 16px; position: relative;">
+                            <!-- Oversight badge -->
+                            <div style="position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: #059669; color: white; padding: 4px 16px; border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;">
+                                <i class="fa-solid fa-eye"></i> OVERSIGHT & ACCOUNTABILITY
+                            </div>
+
+                            <!-- HSC Panel -->
+                            <div style="display: flex; flex-direction: column; align-items: center; gap: 16px; margin-top: 12px;">
+                                <div class="node" data-seq="7" data-step="6" style="--c:#047857; --soft:#ecfdf5; border: 3px solid #059669; box-shadow: 0 8px 30px rgba(5, 150, 105, 0.3); max-width: 500px;">
+                                    <span class="badge" style="background: #059669; box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.2);">
+                                        <i class="fa-solid fa-landmark"></i>
+                                    </span>
+                                    <span class="node-ico" style="background: #d1fae5; color: #047857;"><i class="fa-solid fa-users-gear"></i></span>
+                                    <div class="node-txt">
+                                        <div class="node-title" style="font-size: 16px;">Health Service Commission (HSC)</div>
+                                        <div class="node-sub" style="color: #047857; font-weight: 600;">Accounting Manager of All Cases</div>
+                                    </div>
+                                </div>
+
+                                <div style="max-width: 480px; padding: 12px 18px; background: white; border: 1px solid #a7f3d0; border-radius: 8px; font-size: 11px; line-height: 1.6; color: #065f46;">
+                                    <div style="margin-bottom: 6px; font-weight: 700; color: #047857;"><i class="fa-solid fa-info-circle"></i> HSC Mandate</div>
+                                    <ul style="margin: 0; padding-left: 18px;">
+                                        <li>Reviews compliance across all health facilities</li>
+                                        <li>Tracks case outcomes and worker compensation</li>
+                                        <li>Issues policy guidance to MoHCC and facilities</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
