@@ -620,8 +620,9 @@
                         <button type="button" class="st" data-go="2"><b>1</b>Register</button>
                         <button type="button" class="st" data-go="3"><b>2</b>Supervisor</button>
                         <button type="button" class="st" data-go="4"><b>3</b>Dept Head</button>
-                        <button type="button" class="st" data-go="4"><b>4</b>DMO</button>
-                        <button type="button" class="st" data-go="5"><b>5</b>PMD</button>
+                        <button type="button" class="st" data-go="4"><b>4</b>District HR</button>
+                        <button type="button" class="st" data-go="4"><b>5</b>DMO</button>
+                        <button type="button" class="st" data-go="5"><b>6</b>PMD</button>
                         <button type="button" class="st" data-go="6" style="background: #d1fae5; border-color: #059669;"><b><i class="fa-solid fa-eye" style="font-size: 9px;"></i></b>HSC</button>
                     </nav>
 
@@ -749,8 +750,19 @@
                                 <div class="link" style="position: relative;">
                                     <div class="data-packet" style="top: 0; left: -3px; animation: dataFlowVertical 2s ease-in-out infinite; animation-delay: 0.8s;"></div>
                                 </div>
-                                <div class="node" data-seq="7" data-step="4" style="--c:#059669; --soft:#d1fae5;">
+                                <div class="node" data-seq="7" data-step="4" style="--c:#db2777; --soft:#fdf2f8;">
                                     <span class="badge">4</span>
+                                    <span class="node-ico"><i class="fa-solid fa-users"></i></span>
+                                    <div class="node-txt">
+                                        <div class="node-title">District HR</div>
+                                        <div class="node-sub">MoHCC District Human Resources</div>
+                                    </div>
+                                </div>
+                                <div class="link" style="position: relative;">
+                                    <div class="data-packet" style="top: 0; left: -3px; animation: dataFlowVertical 2s ease-in-out infinite; animation-delay: 0.9s;"></div>
+                                </div>
+                                <div class="node" data-seq="8" data-step="4" style="--c:#059669; --soft:#d1fae5;">
+                                    <span class="badge">5</span>
                                     <span class="node-ico"><i class="fa-solid fa-user-doctor"></i></span>
                                     <div class="node-txt">
                                         <div class="node-title">District Medical Officer (DMO)</div>
@@ -768,10 +780,10 @@
                             <div class="branch" data-branch="mission">
                                 <div class="branch-head"><i class="fa-solid fa-church"></i> Mission Hospital (ZACH)</div>
                                 <div class="link" style="position: relative;">
-                                    <div class="data-packet" style="top: 0; left: -3px; animation: dataFlowVertical 2s ease-in-out infinite; animation-delay: 0.9s;"></div>
+                                    <div class="data-packet" style="top: 0; left: -3px; animation: dataFlowVertical 2s ease-in-out infinite; animation-delay: 1.0s;"></div>
                                 </div>
-                                <div class="node" data-seq="7" data-step="4" style="--c:#10b981; --soft:#d1fae5;">
-                                    <span class="badge">4a</span>
+                                <div class="node" data-seq="9" data-step="4" style="--c:#10b981; --soft:#d1fae5;">
+                                    <span class="badge">5a</span>
                                     <span class="node-ico"><i class="fa-solid fa-user-tie"></i></span>
                                     <div class="node-txt">
                                         <div class="node-title">Medical Superintendent</div>
@@ -779,10 +791,10 @@
                                     </div>
                                 </div>
                                 <div class="link" style="position: relative;">
-                                    <div class="data-packet" style="top: 0; left: -3px; animation: dataFlowVertical 2s ease-in-out infinite; animation-delay: 1.0s;"></div>
+                                    <div class="data-packet" style="top: 0; left: -3px; animation: dataFlowVertical 2s ease-in-out infinite; animation-delay: 1.1s;"></div>
                                 </div>
-                                <div class="node" data-seq="8" data-step="4" style="--c:#10b981; --soft:#d1fae5;">
-                                    <span class="badge">4b</span>
+                                <div class="node" data-seq="10" data-step="4" style="--c:#10b981; --soft:#d1fae5;">
+                                    <span class="badge">5b</span>
                                     <span class="node-ico"><i class="fa-solid fa-user-doctor"></i></span>
                                     <div class="node-txt">
                                         <div class="node-title">DMO Countersign</div>
@@ -794,12 +806,12 @@
                         </div>
 
                         <div class="between"><div class="handoff"><div class="link long" style="position: relative;">
-                            <div class="data-packet" style="top: 10px; left: -3px; animation: dataFlowVertical 2s ease-in-out infinite; animation-delay: 1.1s;"></div>
+                            <div class="data-packet" style="top: 10px; left: -3px; animation: dataFlowVertical 2s ease-in-out infinite; animation-delay: 1.2s;"></div>
                         </div></div></div>
 
                         <!-- Provincial Medical Director -->
-                        <div class="node" data-seq="9" data-step="5" style="--c:#4f46e5; --soft:#eef2ff;">
-                            <span class="badge">5</span>
+                        <div class="node" data-seq="11" data-step="5" style="--c:#4f46e5; --soft:#eef2ff;">
+                            <span class="badge">6</span>
                             <span class="node-ico"><i class="fa-solid fa-stethoscope"></i></span>
                             <div class="node-txt">
                                 <div class="node-title">Provincial Medical Director (PMD)</div>
@@ -825,7 +837,7 @@
 
                             <!-- HSC Panel -->
                             <div style="display: flex; flex-direction: column; align-items: center; gap: 16px; margin-top: 12px;">
-                                <div class="node" data-seq="10" data-step="6" style="--c:#047857; --soft:#ecfdf5; border: 3px solid #059669; box-shadow: 0 8px 30px rgba(5, 150, 105, 0.3); max-width: 500px;">
+                                <div class="node" data-seq="12" data-step="6" style="--c:#047857; --soft:#ecfdf5; border: 3px solid #059669; box-shadow: 0 8px 30px rgba(5, 150, 105, 0.3); max-width: 500px;">
                                     <span class="badge" style="background: #059669; box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.2);">
                                         <i class="fa-solid fa-landmark"></i>
                                     </span>
