@@ -858,8 +858,8 @@
                                     <span class="badge">3b</span>
                                     <span class="node-ico"><i class="fa-solid fa-user-doctor"></i></span>
                                     <div class="node-txt">
-                                        <div class="node-title">DMO Countersign</div>
-                                        <div class="node-sub">District oversight & HSC link</div>
+                                        <div class="node-title">DMO</div>
+                                        <div class="node-sub">District Medical Officer</div>
                                     </div>
                                 </div>
                                 <div class="join"></div>
