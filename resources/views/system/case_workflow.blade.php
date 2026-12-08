@@ -437,10 +437,15 @@
                                                 <div class="node-sub">Goes directly to District HR</div>
                                             </div>
                                         </div>
+                                        <!-- Add spacing to match left branch height -->
+                                        <div class="link" style="position: relative;">
+                                            <div class="data-packet" style="top: 0; left: -3px; animation: dataFlowVertical 2s ease-in-out infinite; animation-delay: 0.8s;"></div>
+                                        </div>
+                                        <!-- Empty spacer node to maintain alignment -->
+                                        <div style="height: 94px;"></div>
                                         <!-- 
                                         REMOVED: Redirect to MoHCC District HR step
                                         This intermediary step has been removed - Sister-in-Charge now flows directly to District HR
-                                        <div class="link"></div>
                                         <div class="node" data-seq="6" data-step="4">
                                             <span class="badge">4b</span>
                                             <span class="node-ico"><i class="fa-solid fa-share-from-square"></i></span>
