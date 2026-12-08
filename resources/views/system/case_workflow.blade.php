@@ -309,7 +309,7 @@
                         <button type="button" class="st" data-go="5"><b>5</b>District HR</button>
                         <button type="button" class="st" data-go="6"><b>6</b>DMO</button>
                         <button type="button" class="st" data-go="7"><b>7</b>PMD</button>
-                        <button type="button" class="st" data-go="8"><b>8</b>HSC</button>
+                        <button type="button" class="st" data-go="8" style="background: #d1fae5; border-color: #059669;"><b><i class="fa-solid fa-eye" style="font-size: 9px;"></i></b>HSC Oversight</button>
                     </nav>
 
                     <div class="diagram" id="diagram" data-path="all">
@@ -501,26 +501,69 @@
 
                         <div class="between"><div class="handoff"><div class="link long"></div></div></div>
 
-                        <!-- ===== Stage: National ===== -->
-                        <section class="stage" style="--c:#047857; --soft:#ecfdf5;">
-                            <div class="stage-tag"><i class="fa-solid fa-flag"></i> National level</div>
+                        <!-- ===== Stage: More steps to come ===== -->
+                        <section class="stage" style="--c:#94a3b8; --soft:#f1f5f9;">
+                            <div class="stage-tag"><i class="fa-solid fa-ellipsis"></i> Workflow continues...</div>
                             <div class="stage-body">
-                                <div class="node final" data-seq="10" data-step="8">
-                                    <span class="badge">8</span>
-                                    <span class="node-ico"><i class="fa-solid fa-landmark"></i></span>
-                                    <div class="node-txt">
-                                        <div class="node-title">Health Service Commission</div>
-                                        <div class="node-sub">Final stage of the reporting flow</div>
-                                    </div>
+                                <div style="text-align: center; padding: 20px; color: #64748b; font-size: 13px; font-style: italic;">
+                                    Additional steps in the workflow are being finalized
                                 </div>
                             </div>
                         </section>
+
+                        <!-- Health Service Commission - Oversight Panel -->
+                        <div style="margin-top: 40px; padding: 24px; background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); border: 2px solid #059669; border-radius: 16px; position: relative;">
+                            <!-- Oversight badge -->
+                            <div style="position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: #059669; color: white; padding: 4px 16px; border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;">
+                                <i class="fa-solid fa-eye"></i> OVERSIGHT & ACCOUNTABILITY
+                            </div>
+
+                            <!-- HSC Panel -->
+                            <div style="display: flex; flex-direction: column; align-items: center; gap: 16px; margin-top: 12px;">
+                                <div class="node" style="--c:#047857; --soft:#ecfdf5; border: 3px solid #059669; box-shadow: 0 8px 30px rgba(5, 150, 105, 0.3); max-width: 500px;">
+                                    <span class="badge" style="background: #059669; box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.2);">
+                                        <i class="fa-solid fa-landmark"></i>
+                                    </span>
+                                    <span class="node-ico" style="background: #d1fae5; color: #047857;"><i class="fa-solid fa-users-gear"></i></span>
+                                    <div class="node-txt">
+                                        <div class="node-title" style="font-size: 16px;">Health Service Commission (HSC)</div>
+                                        <div class="node-sub" style="color: #047857; font-weight: 600;">Accounting Manager of All Cases</div>
+                                    </div>
+                                </div>
+
+                                <!-- Description Box -->
+                                <div style="max-width: 600px; text-align: center; padding: 16px 20px; background: white; border-radius: 12px; border: 1px dashed #059669;">
+                                    <div style="display: flex; align-items: start; gap: 12px;">
+                                        <i class="fa-solid fa-circle-info" style="color: #059669; font-size: 20px; margin-top: 2px; flex-shrink: 0;"></i>
+                                        <div style="text-align: left;">
+                                            <div style="font-weight: 700; color: #047857; margin-bottom: 6px; font-size: 13px;">
+                                                Bird's Eye View of All Cases
+                                            </div>
+                                            <div style="font-size: 12px; color: #065f46; line-height: 1.6;">
+                                                The HSC maintains complete oversight and monitoring of <strong>all cases</strong> from registration through closure. 
+                                                It tracks case progress, ensures compliance, and provides accountability across all facility levels. 
+                                                While shown here for reference, HSC oversight is <strong>continuous throughout the entire workflow</strong>, not a final sequential step.
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Visual representation of oversight -->
+                                <div style="display: flex; gap: 8px; align-items: center; margin-top: 8px;">
+                                    <div style="width: 80px; height: 2px; background: linear-gradient(90deg, transparent, #059669);"></div>
+                                    <div style="font-size: 10px; color: #059669; font-weight: 700; letter-spacing: 0.5px; white-space: nowrap;">
+                                        <i class="fa-solid fa-chart-line"></i> MONITORS FROM REGISTRATION TO CLOSURE
+                                    </div>
+                                    <div style="width: 80px; height: 2px; background: linear-gradient(90deg, #059669, transparent);"></div>
+                                </div>
+                            </div>
+                        </div>
 
                         <div class="legend" aria-label="Legend">
                             <span><i class="dot" style="background:#3b82f6"></i> Facility</span>
                             <span><i class="dot" style="background:#db2777"></i> District</span>
                             <span><i class="dot" style="background:#4f46e5"></i> Provincial</span>
-                            <span><i class="dot" style="background:#047857"></i> National</span>
+                            <span><i class="dot" style="background:#059669"></i> HSC Oversight</span>
                             <span><i class="dot" style="background:#d97706"></i> Decision point</span>
                             <span><i class="fa-solid fa-circle-info"></i> RHC = Rural Health Centre · MoHCC = Ministry of Health and Child Care</span>
                         </div>
