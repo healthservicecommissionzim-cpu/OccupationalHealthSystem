@@ -9,7 +9,7 @@
     {{-- Self-contained on purpose: an error page should still render when the CDN, build assets or a slow connection fail. --}}
     <style>
         :root {
-            --bg: #f5f7f6;
+            --bg: #ffffff;
             --surface: #ffffff;
             --ink: #14302b;
             --muted: #51655f;
@@ -22,7 +22,7 @@
         }
         @media (prefers-color-scheme: dark) {
             :root {
-                --bg: #0d1a17;
+                --bg: #ffffff;
                 --surface: #14251f;
                 --ink: #e6f0ec;
                 --muted: #9bb2aa;
@@ -43,7 +43,7 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            background: var(--bg);
+            background: #ffffff;
             color: var(--ink);
             font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
             line-height: 1.6;
@@ -55,6 +55,7 @@
             width: 100%;
             max-width: 56rem;
             text-align: center;
+            padding: 0 1rem;
         }
         .code {
             margin: 0;
@@ -89,14 +90,16 @@
         }
         .btn {
             display: inline-block;
-            padding: .75rem 1.5rem;
-            border-radius: 8px;
-            border: 2px solid var(--brand);
+            padding: .5rem 1rem;
+            border-radius: 6px;
+            border: 1.5px solid var(--brand);
             font: inherit;
-            font-weight: 600;
+            font-size: 0.875rem;
+            font-weight: 500;
             text-decoration: none;
             cursor: pointer;
             transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+            min-width: 120px;
         }
         .btn-primary { background: var(--brand); color: var(--brand-ink); }
         .btn-primary:hover { background: var(--brand-hover); border-color: var(--brand-hover); }
@@ -128,9 +131,7 @@
             <a class="btn btn-secondary" href="javascript:history.back()">Go back</a>
         </div>
 
-        <p class="help">
-            If you came here to report or check on an incident, you can do that from the home page.
-        </p>
+        
     </main>
         <script>
         (function () {

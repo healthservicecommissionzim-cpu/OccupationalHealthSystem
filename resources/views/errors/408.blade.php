@@ -22,7 +22,7 @@
         }
         @media (prefers-color-scheme: dark) {
             :root {
-                --bg: #0d1a17;
+                --bg: #ffffff;
                 --surface: #14251f;
                 --ink: #e6f0ec;
                 --muted: #9bb2aa;
@@ -43,7 +43,7 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            background: var(--bg);
+            background: #ffffff;
             color: var(--ink);
             font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
             line-height: 1.6;
@@ -121,9 +121,7 @@
             <button type="button" class="btn btn-primary" data-action="reload">Try again</button>
             <button type="button" class="btn btn-secondary" data-action="back">Go back</button>
         </div>
-        <p class="help">
-            If you were uploading a document or photo, try a smaller file or a stronger connection.
-        </p>
+        
     </main>
         <script>
         (function () {

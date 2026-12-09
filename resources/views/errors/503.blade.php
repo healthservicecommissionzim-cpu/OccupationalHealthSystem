@@ -22,7 +22,7 @@
         }
         @media (prefers-color-scheme: dark) {
             :root {
-                --bg: #0d1a17;
+                --bg: #ffffff;
                 --surface: #14251f;
                 --ink: #e6f0ec;
                 --muted: #9bb2aa;
@@ -43,7 +43,7 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            background: var(--bg);
+            background: #ffffff;
             color: var(--ink);
             font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
             line-height: 1.6;
@@ -128,9 +128,7 @@
         <div class="actions">
             <button type="button" class="btn btn-primary" data-action="reload">Check again</button>
         </div>
-        <p class="help">
-            If something is urgent, contact your supervisor or system administrator directly.
-        </p>
+        
     </main>
         <script>
         (function () {

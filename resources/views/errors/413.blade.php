@@ -22,7 +22,7 @@
         }
         @media (prefers-color-scheme: dark) {
             :root {
-                --bg: #0d1a17;
+                --bg: #ffffff;
                 --surface: #14251f;
                 --ink: #e6f0ec;
                 --muted: #9bb2aa;
@@ -43,7 +43,7 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            background: var(--bg);
+            background: #ffffff;
             color: var(--ink);
             font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
             line-height: 1.6;
@@ -121,9 +121,7 @@
             <button type="button" class="btn btn-primary" data-action="back">Go back</button>
             <a class="btn btn-secondary" href="{{ url('/') }}">Go to home</a>
         </div>
-        <p class="help">
-            Several files at once can add up to more than one large file, so try attaching them one at a time.
-        </p>
+        
     </main>
         <script>
         (function () {
