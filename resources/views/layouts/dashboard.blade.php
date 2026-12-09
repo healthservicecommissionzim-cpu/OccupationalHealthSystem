@@ -20,12 +20,8 @@
     <!-- Font Awesome - Optimized with font-display swap -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     
-    <!-- Tailwind CSS - Use pre-compiled version for production -->
-    @if(app()->environment('production'))
-        <link rel="stylesheet" href="{{ asset('css/app.css') }}">
-    @else
-        <script src="https://cdn.tailwindcss.com"></script>
-    @endif
+    <!-- Tailwind CSS - Always use CDN for now -->
+    <script src="https://cdn.tailwindcss.com"></script>
     
     <!-- Google Fonts - Optimized with font-display swap and async load -->
     <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
