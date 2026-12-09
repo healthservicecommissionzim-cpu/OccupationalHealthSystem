@@ -23,15 +23,15 @@
         @media (prefers-color-scheme: dark) {
             :root {
                 --bg: #ffffff;
-                --surface: #14251f;
-                --ink: #e6f0ec;
-                --muted: #9bb2aa;
-                --line: #27413a;
-                --brand: #3fb894;
-                --brand-ink: #06231b;
-                --brand-hover: #5fcaa8;
-                --signal: #f0b429;
-                --focus: #5fcaa8;
+                --surface: #ffffff;
+                --ink: #14302b;
+                --muted: #51655f;
+                --line: #d5dfdb;
+                --brand: #10b981;
+                --brand-ink: #ffffff;
+                --brand-hover: #059669;
+                --signal: #c98a00;
+                --focus: #10b981;
             }
         }
         *, *::before, *::after { box-sizing: border-box; }
