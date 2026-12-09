@@ -529,8 +529,8 @@ body{background:#fff}
 <div class="mid">
 <div class="side l">
 <div class="node parallel-animate" data-seq="3" data-step="1" style="--c:#dc2626;--soft:#fee2e2">
-<span class="badge">0a</span><span class="node-ico"><i class="fa-solid fa-truck-medical"></i></span>
-<div class="node-txt"><div class="node-title" style="font-size:12px">Emergency Treatment</div><div class="node-sub" style="font-size:10px">Casualty/Transfer</div></div>
+<span class="badge">0a</span><span class="node-ico"><i class="fa-solid fa-notes-medical"></i></span>
+<div class="node-txt"><div class="node-title" style="font-size:12px">Record First Aid</div><div class="node-sub" style="font-size:10px">Document treatment given</div></div>
 </div>
 <div class="tick"><div class="data-packet" style="top:-3px;left:0"></div></div>
 </div>
@@ -542,8 +542,8 @@ body{background:#fff}
 </div>
 <div class="side r">
 <div class="node parallel-animate" data-seq="3" data-step="1" style="--c:#dc2626;--soft:#fee2e2">
-<span class="badge">0b</span><span class="node-ico"><i class="fa-solid fa-shield"></i></span>
-<div class="node-txt"><div class="node-title" style="font-size:12px">Statutory Alerts</div><div class="node-sub" style="font-size:10px">ZRP &amp; NSSA (24hrs)</div></div>
+<span class="badge">0b</span><span class="node-ico"><i class="fa-solid fa-users"></i></span>
+<div class="node-txt"><div class="node-title" style="font-size:12px">Witness Statement</div><div class="node-sub" style="font-size:10px">Collect witness accounts</div></div>
 </div>
 <div class="tick"><div class="data-packet" style="top:-3px;left:0;animation-delay:.1s"></div></div>
 </div>
