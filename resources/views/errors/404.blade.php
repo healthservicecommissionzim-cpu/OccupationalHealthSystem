@@ -90,16 +90,15 @@
         }
         .btn {
             display: inline-block;
-            padding: .5rem 1rem;
-            border-radius: 6px;
-            border: 1.5px solid var(--brand);
+            padding: 0.5rem 1.25rem;
+            border-radius: 10px;
+            border: 2px solid var(--brand);
             font: inherit;
-            font-size: 0.875rem;
-            font-weight: 500;
+            font-size: 0.9375rem;
+            font-weight: 600;
             text-decoration: none;
             cursor: pointer;
             transition: background-color .15s ease, color .15s ease, border-color .15s ease;
-            min-width: 120px;
         }
         .btn-primary { background: var(--brand); color: var(--brand-ink); }
         .btn-primary:hover { background: var(--brand-hover); border-color: var(--brand-hover); }

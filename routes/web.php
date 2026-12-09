@@ -525,3 +525,60 @@ Route::middleware(['auth', 'approval_status', 'prevent_back', 'must_change_passw
         Route::get('/api/announcements/active-banner', [\App\Http\Controllers\CoS\AnnouncementController::class, 'getActiveBannerAnnouncements'])->name('announcements.active_banner');
     });
 });
+
+
+// ═══════════════════════════════════════════════════════════════════════════
+// TEMPORARY ERROR PAGE TESTING ROUTES - DELETE AFTER TESTING
+// ═══════════════════════════════════════════════════════════════════════════
+if (app()->environment('local')) {
+    // Error page testing dashboard
+    Route::get('/test-errors', function () {
+        return view('system.error_test_index');
+    })->name('error.test.index');
+    
+    // Individual error page tests
+    Route::get('/test-errors/401', function () {
+        abort(401);
+    });
+    
+    Route::get('/test-errors/403', function () {
+        abort(403, 'Your account does not have the required permission: Manage Users (create, edit, and update user accounts). Please contact your system administrator if you believe this is an error.');
+    });
+    
+    Route::get('/test-errors/404', function () {
+        abort(404);
+    });
+    
+    Route::get('/test-errors/405', function () {
+        abort(405);
+    });
+    
+    Route::get('/test-errors/408', function () {
+        abort(408);
+    });
+    
+    Route::get('/test-errors/413', function () {
+        abort(413);
+    });
+    
+    Route::get('/test-errors/419', function () {
+        abort(419);
+    });
+    
+    Route::get('/test-errors/422', function () {
+        abort(422);
+    });
+    
+    Route::get('/test-errors/429', function () {
+        abort(429);
+    });
+    
+    Route::get('/test-errors/500', function () {
+        abort(500);
+    });
+    
+    Route::get('/test-errors/503', function () {
+        abort(503);
+    });
+}
+// ═══════════════════════════════════════════════════════════════════════════
