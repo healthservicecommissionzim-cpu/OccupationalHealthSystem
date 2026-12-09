@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
     <meta name="color-scheme" content="light dark">
-    <title>Access Denied | HSC Occupational Health System</title>
+    <title>Access denied | HSC Occupational Health System</title>
     {{-- Self-contained on purpose: an error page should still render when the CDN, build assets or a slow connection fail. --}}
     <style>
         :root {
@@ -17,8 +17,7 @@
             --brand: #0b6e55;
             --brand-ink: #ffffff;
             --brand-hover: #09594a;
-            --warning: #d97706;
-            --warning-bg: #fef3c7;
+            --signal: #c98a00;
             --focus: #0b6e55;
         }
         @media (prefers-color-scheme: dark) {
@@ -31,8 +30,7 @@
                 --brand: #3fb894;
                 --brand-ink: #06231b;
                 --brand-hover: #5fcaa8;
-                --warning: #fbbf24;
-                --warning-bg: #422006;
+                --signal: #f0b429;
                 --focus: #5fcaa8;
             }
         }
@@ -51,15 +49,7 @@
             line-height: 1.6;
             padding: 2rem;
         }
-        a { 
-            color: var(--brand); 
-            text-decoration: none;
-            font-weight: 500;
-        }
-        a:hover { 
-            color: var(--brand-hover);
-            text-decoration: underline;
-        }
+        a { color: inherit; }
         :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
         main {
             width: 100%;
@@ -72,139 +62,190 @@
             font-weight: 800;
             line-height: .9;
             letter-spacing: -.04em;
-            color: var(--warning);
+            color: var(--brand);
         }
-        .icon-container {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 1.25rem auto 2rem;
-            width: 120px;
-            height: 120px;
-        }
-        .lock-icon {
-            width: 100%;
-            height: 100%;
-            stroke: var(--warning);
-            fill: none;
-            stroke-width: 2;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-        }
-        h1.title { 
-            margin: 0 0 .75rem; 
-            font-size: clamp(1.6rem, 4.5vw, 2.25rem); 
-            line-height: 1.2; 
-            letter-spacing: -.01em; 
-        }
-        .lede { 
-            margin: 0 auto 2rem; 
-            max-width: 38rem; 
-            color: var(--muted); 
-            font-size: 1.0625rem; 
-        }
-        .info-box {
-            background: var(--warning-bg);
-            border: 2px solid var(--warning);
-            border-radius: 8px;
-            padding: 1.25rem;
-            margin: 2rem auto;
-            max-width: 38rem;
+        /* The one memorable element: a healthy trace sweeps left to right, then meets a restricted barrier and goes flat beyond it. */
+        .trace { display: block; width: 100%; height: 90px; margin: 1.25rem auto 2rem; max-width: 600px; }
+        h1.title { margin: 0 0 .75rem; font-size: clamp(1.6rem, 4.5vw, 2.25rem); line-height: 1.2; letter-spacing: -.01em; }
+        .lede { margin: 0 auto; max-width: 38rem; color: var(--muted); font-size: 1.0625rem; }
+        .reason {
+            display: inline-block;
+            margin: 1.25rem auto 0;
+            padding: .5rem .9rem;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-left: 4px solid var(--signal);
+            border-radius: 6px;
+            color: var(--muted);
+            font-size: .95rem;
             text-align: left;
         }
-        .info-box-title {
-            font-weight: 600;
-            color: var(--warning);
-            margin: 0 0 0.5rem;
-            font-size: 0.9375rem;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-        .info-box-content {
-            margin: 0;
-            font-size: 0.9375rem;
-            line-height: 1.5;
-        }
         .actions {
-            margin-top: 2.5rem;
             display: flex;
-            gap: 1rem;
-            justify-content: center;
             flex-wrap: wrap;
+            gap: .75rem;
+            justify-content: center;
+            margin-top: 2rem;
         }
         .btn {
             display: inline-block;
-            padding: 0.75rem 1.5rem;
-            border-radius: 6px;
-            font-weight: 500;
+            padding: .75rem 1.5rem;
+            border-radius: 8px;
+            border: 2px solid var(--brand);
+            font: inherit;
+            font-weight: 600;
             text-decoration: none;
-            transition: all 0.15s ease;
+            cursor: pointer;
+            transition: background-color .15s ease, color .15s ease, border-color .15s ease;
         }
-        .btn-primary {
-            background: var(--brand);
-            color: var(--brand-ink);
-        }
-        .btn-primary:hover {
-            background: var(--brand-hover);
-            text-decoration: none;
-            transform: translateY(-1px);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-        }
-        .btn-secondary {
-            background: var(--surface);
-            color: var(--ink);
-            border: 2px solid var(--line);
-        }
-        .btn-secondary:hover {
-            background: var(--bg);
-            text-decoration: none;
-            border-color: var(--brand);
-        }
+        .btn-primary { background: var(--brand); color: var(--brand-ink); }
+        .btn-primary:hover { background: var(--brand-hover); border-color: var(--brand-hover); }
+        .btn-secondary { background: transparent; color: var(--brand); }
+        .btn-secondary:hover { background: var(--surface); }
+        .help { margin: 2rem auto 0; max-width: 38rem; color: var(--muted); font-size: .9375rem; }
         @media (prefers-reduced-motion: reduce) {
             * { transition: none !important; }
-            .btn-primary:hover { transform: none; }
         }
     </style>
 </head>
 <body>
     <main>
         <p class="code" aria-hidden="true">403</p>
-        
-        <div class="icon-container" role="img" aria-label="Lock icon indicating access is restricted">
-            <svg class="lock-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                <rect x="5" y="11" width="14" height="10" rx="2" ry="2"></rect>
-                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-                <circle cx="12" cy="16" r="1"></circle>
-            </svg>
-        </div>
-
-        <h1 class="title">Access Denied</h1>
-        
+        <canvas id="monitor" class="trace" role="img" aria-label="Heart monitor showing a steady heartbeat that stops at a dashed barrier and continues as a flat line"></canvas>
+        <h1 class="title">You don't have access to this page</h1>
         <p class="lede">
-            You don't have permission to perform this action. This area requires specific privileges that haven't been granted to your account.
+            Your account doesn't have permission to view this area. If you think that's a mistake,
+            ask your system administrator to check your role. Nothing you entered has been lost.
         </p>
 
-        @if(isset($exception) && $exception->getMessage())
-        <div class="info-box">
-            <p class="info-box-title">Why am I seeing this?</p>
-            <p class="info-box-content">
-                {{ $exception->getMessage() }}
-            </p>
-        </div>
+        @if (isset($exception) && trim((string) $exception->getMessage()) !== '')
+            <p class="reason">{{ $exception->getMessage() }}</p>
         @endif
 
         <div class="actions">
-            <a href="javascript:history.back()" class="btn btn-secondary">
-                <span>← Go Back</span>
-            </a>
-            <a href="{{ route('dashboard') }}" class="btn btn-primary">
-                <span>Go to Dashboard</span>
-            </a>
+            <a class="btn btn-primary" href="{{ url('/') }}">Go to home</a>
+            <a class="btn btn-secondary" href="{{ url('/login') }}">Sign in with a different account</a>
+            <a class="btn btn-secondary" href="javascript:history.back()">Go back</a>
         </div>
 
-        <p class="lede" style="margin-top: 3rem; font-size: 0.9375rem;">
-            If you believe you should have access to this feature, please contact your system administrator or the IT support team.
+        <p class="help">
+            If you came here to report or check on an incident, you can do that from the home page.
         </p>
     </main>
+    <script>
+        (function () {
+            var c = document.getElementById('monitor');
+            if (!c || !c.getContext) return;
+            var ctx = c.getContext('2d');
+            var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            var SPEED = 150;    // pixels per second
+            var GAP = 36;       // erased band ahead of the sweep, like a real monitor
+            var PERIOD = 150;   // pixels per heartbeat
+            var BARRIER = 0.62; // barrier position as a fraction of the width
+            var w, h, n, bx, ys, x, wander, last, brand, signal;
+
+            function bump(p, centre, width, amp) {
+                var d = (p - centre) / width;
+                return amp * Math.exp(-d * d);
+            }
+            // One heartbeat: P wave, QRS complex, T wave. Returns a pixel offset from the baseline.
+            function beat(px) {
+                var p = (px % PERIOD) / PERIOD;
+                return -(bump(p, 0.14, 0.035, 7) +
+                         bump(p, 0.30, 0.012, -6) +
+                         bump(p, 0.335, 0.014, 38) +
+                         bump(p, 0.37, 0.014, -10) +
+                         bump(p, 0.60, 0.05, 11));
+            }
+            function sample(i) {
+                if (i < bx) return h / 2 + beat(i) * (h / 90);
+                wander = wander * 0.9 + (Math.random() - 0.5) * 0.7;
+                return h / 2 + wander;
+            }
+            function readColors() {
+                var st = getComputedStyle(document.documentElement);
+                brand = st.getPropertyValue('--brand').trim() || '#0b6e55';
+                signal = st.getPropertyValue('--signal').trim() || '#c98a00';
+            }
+            function setup() {
+                var dpr = window.devicePixelRatio || 1;
+                w = c.clientWidth; h = c.clientHeight;
+                c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                n = Math.max(1, Math.ceil(w));
+                bx = Math.floor(n * BARRIER);
+                ys = new Array(n);
+                x = 0; wander = 0; last = 0;
+                if (reduce) {
+                    for (var i = 0; i < n; i++) ys[i] = sample(i);
+                }
+                readColors();
+                draw();
+            }
+            function drawBarrier() {
+                ctx.save();
+                ctx.strokeStyle = signal;
+                ctx.lineWidth = 2;
+                ctx.setLineDash([6, 6]);
+                ctx.beginPath();
+                ctx.moveTo(bx + .5, 4);
+                ctx.lineTo(bx + .5, h - 4);
+                ctx.stroke();
+                ctx.restore();
+            }
+            function draw() {
+                ctx.clearRect(0, 0, w, h);
+                drawBarrier();
+                ctx.lineWidth = 2.5;
+                ctx.lineJoin = 'round';
+                ctx.strokeStyle = brand;
+                ctx.beginPath();
+                var pen = false;
+                for (var i = 0; i < n; i++) {
+                    if (ys[i] == null) { pen = false; continue; }
+                    if (!pen) { ctx.moveTo(i, ys[i]); pen = true; } else { ctx.lineTo(i, ys[i]); }
+                }
+                ctx.stroke();
+                if (!reduce) {
+                    var ix = Math.floor(x) % n;
+                    if (ys[ix] != null) {
+                        ctx.fillStyle = signal;
+                        ctx.shadowColor = signal;
+                        ctx.shadowBlur = 10;
+                        ctx.beginPath();
+                        ctx.arc(ix, ys[ix], 3.5, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.shadowBlur = 0;
+                    }
+                }
+            }
+            function frame(t) {
+                var dt = Math.min((t - (last || t)) / 1000, 0.05);
+                last = t;
+                var from = Math.floor(x);
+                x += SPEED * dt;
+                var to = Math.floor(x);
+                for (var i = from; i <= to; i++) {
+                    ys[i % n] = sample(i % n);
+                }
+                for (var k = 1; k <= GAP; k++) ys[(to + k) % n] = null;
+                if (x >= n) x -= n;
+                draw();
+                requestAnimationFrame(frame);
+            }
+            setup();
+            if (!reduce) requestAnimationFrame(frame);
+            var timer;
+            window.addEventListener('resize', function () {
+                clearTimeout(timer);
+                timer = setTimeout(setup, 150);
+            });
+            if (window.matchMedia) {
+                var mq = window.matchMedia('(prefers-color-scheme: dark)');
+                var onScheme = function () { readColors(); if (reduce) draw(); };
+                if (mq.addEventListener) mq.addEventListener('change', onScheme);
+            }
+        })();
+    </script>
 </body>
 </html>

@@ -68,6 +68,41 @@
         .trace { display: block; width: 100%; height: 90px; margin: 1.25rem auto 2rem; max-width: 600px; }
         h1.title { margin: 0 0 .75rem; font-size: clamp(1.6rem, 4.5vw, 2.25rem); line-height: 1.2; letter-spacing: -.01em; }
         .lede { margin: 0 auto; max-width: 38rem; color: var(--muted); font-size: 1.0625rem; }
+        .reason-unused {
+            display: inline-block;
+            margin: 1.25rem auto 0;
+            padding: .5rem .9rem;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-left: 4px solid var(--signal);
+            border-radius: 6px;
+            color: var(--muted);
+            font-size: .95rem;
+            text-align: left;
+        }
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .75rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+        .btn {
+            display: inline-block;
+            padding: .75rem 1.5rem;
+            border-radius: 8px;
+            border: 2px solid var(--brand);
+            font: inherit;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+        }
+        .btn-primary { background: var(--brand); color: var(--brand-ink); }
+        .btn-primary:hover { background: var(--brand-hover); border-color: var(--brand-hover); }
+        .btn-secondary { background: transparent; color: var(--brand); }
+        .btn-secondary:hover { background: var(--surface); }
+        .help { margin: 2rem auto 0; max-width: 38rem; color: var(--muted); font-size: .9375rem; }
         @media (prefers-reduced-motion: reduce) {
             * { transition: none !important; }
         }
@@ -82,6 +117,12 @@
             The link may be out of date, or the page may have moved. Nothing you entered has been lost.
             If you came here to report or check on an incident, you can do that below.
         </p>
+
+        <div class="actions">
+            <a class="btn btn-primary" href="{{ url('/') }}">Go to home</a>
+            <a class="btn btn-secondary" href="{{ url('/login') }}">Sign in</a>
+            <a class="btn btn-secondary" href="javascript:history.back()">Go back</a>
+        </div>
     </main>
     <script>
         (function () {
@@ -89,9 +130,30 @@
             if (!c || !c.getContext) return;
             var ctx = c.getContext('2d');
             var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            var SPEED = 150;   // pixels per second
-            var GAP = 36;      // erased band ahead of the sweep, like a real monitor
-            var w, h, n, ys, x, wander, last, brand, signal;
+            var SPEED = 150;    // pixels per second
+            var GAP = 36;       // erased band ahead of the sweep, like a real monitor
+            var PERIOD = 150;   // pixels per heartbeat
+            var BARRIER = 0; // barrier position as a fraction of the width
+            var w, h, n, bx, ys, x, wander, last, brand, signal;
+
+            function bump(p, centre, width, amp) {
+                var d = (p - centre) / width;
+                return amp * Math.exp(-d * d);
+            }
+            // One heartbeat: P wave, QRS complex, T wave. Returns a pixel offset from the baseline.
+            function beat(px) {
+                var p = (px % PERIOD) / PERIOD;
+                return -(bump(p, 0.14, 0.035, 7) +
+                         bump(p, 0.30, 0.012, -6) +
+                         bump(p, 0.335, 0.014, 38) +
+                         bump(p, 0.37, 0.014, -10) +
+                         bump(p, 0.60, 0.05, 11));
+            }
+            function sample(i) {
+                if (i < bx) return h / 2 + beat(i) * (h / 90);
+                wander = wander * 0.9 + (Math.random() - 0.5) * 0.7;
+                return h / 2 + wander;
+            }
             function readColors() {
                 var st = getComputedStyle(document.documentElement);
                 brand = st.getPropertyValue('--brand').trim() || '#0b6e55';
@@ -103,16 +165,30 @@
                 c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
                 ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
                 n = Math.max(1, Math.ceil(w));
+                bx = Math.floor(n * BARRIER);
                 ys = new Array(n);
                 x = 0; wander = 0; last = 0;
                 if (reduce) {
-                    for (var i = 0; i < n; i++) ys[i] = h / 2;
+                    for (var i = 0; i < n; i++) ys[i] = sample(i);
                 }
                 readColors();
                 draw();
             }
+            function drawBarrier() {
+                if (!BARRIER) return;
+                ctx.save();
+                ctx.strokeStyle = signal;
+                ctx.lineWidth = 2;
+                ctx.setLineDash([6, 6]);
+                ctx.beginPath();
+                ctx.moveTo(bx + .5, 4);
+                ctx.lineTo(bx + .5, h - 4);
+                ctx.stroke();
+                ctx.restore();
+            }
             function draw() {
                 ctx.clearRect(0, 0, w, h);
+                drawBarrier();
                 ctx.lineWidth = 2.5;
                 ctx.lineJoin = 'round';
                 ctx.strokeStyle = brand;
@@ -143,9 +219,7 @@
                 x += SPEED * dt;
                 var to = Math.floor(x);
                 for (var i = from; i <= to; i++) {
-                    // Asystole: a flat baseline with only faint electrical drift.
-                    wander = wander * 0.9 + (Math.random() - 0.5) * 0.7;
-                    ys[i % n] = h / 2 + wander;
+                    ys[i % n] = sample(i % n);
                 }
                 for (var k = 1; k <= GAP; k++) ys[(to + k) % n] = null;
                 if (x >= n) x -= n;
