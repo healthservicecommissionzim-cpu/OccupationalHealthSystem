@@ -63,7 +63,7 @@
             font-weight: 800;
             line-height: .9;
             letter-spacing: -.04em;
-            color: var(--brand);
+            color: #10b981;
         }
         /* The one memorable element: a flat line (asystole) sweeping left to right, like a monitor showing no heartbeat. */
         .trace { display: block; width: 100%; height: 90px; margin: 1.25rem auto 2rem; max-width: 600px; }
@@ -90,23 +90,60 @@
         }
         .btn {
             display: inline-block;
-            padding: 0.5rem 1.25rem;
+            padding: 0.625rem 1.25rem;
             border-radius: 10px;
-            border: 2px solid var(--brand);
+            border: 2px solid #10b981;
             font: inherit;
             font-size: 0.9375rem;
             font-weight: 600;
             text-decoration: none;
             cursor: pointer;
-            transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+            transition: all .2s ease;
         }
-        .btn-primary { background: var(--brand); color: var(--brand-ink); }
-        .btn-primary:hover { background: var(--brand-hover); border-color: var(--brand-hover); }
-        .btn-secondary { background: transparent; color: var(--brand); }
-        .btn-secondary:hover { background: var(--surface); }
+        .btn-primary { 
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            border-color: #10b981;
+        }
+        .btn-primary:hover { 
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+        }
+        .btn-secondary { 
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            border-color: #10b981;
+        }
+        .btn-secondary:hover { 
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+        }
         .help { margin: 2rem auto 0; max-width: 38rem; color: var(--muted); font-size: .9375rem; }
         @media (prefers-reduced-motion: reduce) {
             * { transition: none !important; }
+        }
+    
+        @media (max-width: 768px) {
+            .btn {
+                padding: 0.75rem 1.25rem;
+                font-size: 0.875rem;
+                width: auto;
+                min-width: 140px;
+            }
+            
+            .actions {
+                flex-direction: column;
+                width: 100%;
+                max-width: 320px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+            
+            .actions .btn {
+                width: 100%;
+            }
         }
     </style>
 </head>

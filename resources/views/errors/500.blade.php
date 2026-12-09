@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
     <meta name="color-scheme" content="light dark">
-    <title>Could not process request | HSC Occupational Health System</title>
+    <title>Server error | HSC Occupational Health System</title>
     {{-- Self-contained on purpose: an error page should still render when the CDN, build assets or a slow connection fail. --}}
     <style>
         :root {
@@ -62,7 +62,7 @@
             font-weight: 800;
             line-height: .9;
             letter-spacing: -.04em;
-            color: var(--brand);
+            color: #10b981;
         }
         /* The one memorable element: a flat line (asystole) sweeping left to right, like a monitor showing no heartbeat. */
         .trace { display: block; width: 100%; height: 90px; margin: 1.25rem auto 2rem; max-width: 600px; }
@@ -98,23 +98,60 @@
             cursor: pointer;
             transition: background-color .15s ease, color .15s ease, border-color .15s ease;
         }
-        .btn-primary { background: var(--brand); color: var(--brand-ink); }
-        .btn-primary:hover { background: var(--brand-hover); border-color: var(--brand-hover); }
-        .btn-secondary { background: transparent; color: var(--brand); }
-        .btn-secondary:hover { background: var(--surface); }
+        .btn-primary { 
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            border-color: #10b981;
+        }
+        .btn-primary:hover { 
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+        }
+        .btn-secondary { 
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            border-color: #10b981;
+        }
+        .btn-secondary:hover { 
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+        }
         .help { margin: 2rem auto 0; max-width: 38rem; color: var(--muted); font-size: .9375rem; }
         @media (prefers-reduced-motion: reduce) {
             * { transition: none !important; }
+        }
+    
+        @media (max-width: 768px) {
+            .btn {
+                padding: 0.75rem 1.25rem;
+                font-size: 0.875rem;
+                width: auto;
+                min-width: 140px;
+            }
+            
+            .actions {
+                flex-direction: column;
+                width: 100%;
+                max-width: 320px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+            
+            .actions .btn {
+                width: 100%;
+            }
         }
     </style>
 </head>
 <body>
     <main>
-        <p class="code" aria-hidden="true">422</p>
+        <p class="code" aria-hidden="true">500</p>
         <canvas id="monitor" class="trace" role="img" aria-label="Heart monitor showing a flat line (asystole), sweeping continuously from left to right"></canvas>
-        <h1 class="title">We couldn't process that</h1>
+        <h1 class="title">Something went wrong</h1>
         <p class="lede">
-            Some of the information sent wasn't in a form the system could accept. Go back, check what you entered, and submit it again.
+            An unexpected error occurred on the server. Our team has been notified and is working to fix it. Please try again in a few moments.
         </p>
         @if (isset($exception) && trim((string) $exception->getMessage()) !== '')
             <p class="reason">{{ $exception->getMessage() }}</p>

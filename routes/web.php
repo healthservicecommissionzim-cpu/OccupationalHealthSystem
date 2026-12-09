@@ -542,7 +542,7 @@ if (app()->environment('local')) {
     });
     
     Route::get('/test-errors/403', function () {
-        abort(403, 'Your account does not have the required permission: Manage Users (create, edit, and update user accounts). Please contact your system administrator if you believe this is an error.');
+        abort(403);
     });
     
     Route::get('/test-errors/404', function () {
