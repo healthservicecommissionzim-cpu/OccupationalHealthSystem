@@ -23,10 +23,16 @@ class SpamProtectionMiddleware
         if (RateLimiter::tooManyAttempts($key, $maxAttempts)) {
             $seconds = RateLimiter::availableIn($key);
             
-            return response()->json([
-                'message' => 'Too many requests. Please slow down.',
-                'retry_after' => $seconds,
-            ], 429)->header('Retry-After', $seconds);
+            // If API request, return JSON response
+            if ($request->expectsJson() || $request->is('api/*')) {
+                return response()->json([
+                    'message' => 'Too many requests. Please slow down.',
+                    'retry_after' => $seconds,
+                ], 429)->header('Retry-After', $seconds);
+            }
+            
+            // For web requests, show the custom 429 error page
+            abort(429, "Too many attempts. Please try again in {$seconds} seconds.");
         }
 
         // Increment the rate limiter
