@@ -502,7 +502,7 @@ body{background:#fff}
 <div class="toolbar">
 <div class="workflow-title">
 <i class="fa-solid fa-city"></i>
-<div>Injury on Duty (IOD) Reporting Flow<small>Tertiary-level facilities: Provincial Hospitals</small></div>
+<div>Injury on Duty (IOD) Reporting Flow<small>Tertiary-level facilities: Provincial Hospitals and General Hospitals</small></div>
 </div>
 <div class="tools">
 <button type="button" class="btn primary" id="playBtn3"><span class="ico">▶</span> <span class="lbl">Walk through</span></button>
