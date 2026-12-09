@@ -624,8 +624,9 @@ body{background:#fff}
 <button type="button" class="st" data-go="1"><b>0</b>Emergency</button>
 <button type="button" class="st" data-go="2"><b>1</b>Register</button>
 <button type="button" class="st" data-go="3"><b>2</b>Supervisor</button>
-<button type="button" class="st" data-go="4"><b>3</b>CMO</button>
-<button type="button" class="st" data-go="5" style="background:#d1fae5;border-color:#059669"><b><i class="fa-solid fa-eye" style="font-size:9px"></i></b>HSC</button>
+<button type="button" class="st" data-go="4"><b>3</b>Director</button>
+<button type="button" class="st" data-go="5"><b>4</b>CMO</button>
+<button type="button" class="st" data-go="6" style="background:#d1fae5;border-color:#059669"><b><i class="fa-solid fa-eye" style="font-size:9px"></i></b>HSC</button>
 </nav>
 
 <div class="diagram" id="diagram4">
@@ -678,17 +679,64 @@ body{background:#fff}
 
 <div class="link"><div class="data-packet" style="top:0;left:-3px;animation:dataFlowVertical 2s ease-in-out infinite;animation-delay:.7s"></div></div>
 
-<div class="node" data-seq="5" data-step="4" style="--c:#10b981;--soft:#d1fae5">
-<span class="badge">3</span><span class="node-ico"><i class="fa-solid fa-user-md"></i></span>
+<!-- Decision: Department Type -->
+<div class="node decision" data-seq="5" data-step="4">
+<span class="badge"><i class="fa-solid fa-code-branch"></i></span>
+<span class="node-ico"><i class="fa-solid fa-circle-question"></i></span>
+<div class="node-txt">
+<div class="node-title">Department Type?</div>
+<div class="node-sub">Clinical or Non-Clinical</div>
+</div>
+</div>
+
+<!-- Branches: Clinical vs Non-Clinical -->
+<div class="branches">
+<!-- Left: Clinical Departments -->
+<div class="branch" data-branch="clinical">
+<div class="branch-head">Clinical</div>
+<div class="link"><div class="data-packet" style="top:0;left:-3px;animation:dataFlowVertical 2s ease-in-out infinite;animation-delay:.9s"></div></div>
+<div class="node" data-seq="6" data-step="4" style="--c:#6366f1;--soft:#eef2ff">
+<span class="badge">3a</span>
+<span class="node-ico"><i class="fa-solid fa-user-doctor"></i></span>
+<div class="node-txt">
+<div class="node-title">Director Clinical Services</div>
+<div class="node-sub">Clinical departments oversight</div>
+</div>
+</div>
+<div class="fill"></div>
+<div class="join"></div>
+</div>
+
+<!-- Right: Non-Clinical Departments -->
+<div class="branch" data-branch="nonclinical">
+<div class="branch-head">Non-Clinical</div>
+<div class="link"><div class="data-packet" style="top:0;left:-3px;animation:dataFlowVertical 2s ease-in-out infinite;animation-delay:1.0s"></div></div>
+<div class="node" data-seq="6" data-step="4" style="--c:#f59e0b;--soft:#fef3c7">
+<span class="badge">3b</span>
+<span class="node-ico"><i class="fa-solid fa-sack-dollar"></i></span>
+<div class="node-txt">
+<div class="node-title">Director Finance</div>
+<div class="node-sub">Admin, Finance, Procurement</div>
+</div>
+</div>
+<div class="fill"></div>
+<div class="join"></div>
+</div>
+</div>
+
+<div class="between"><div class="handoff"><div class="link long"><div class="data-packet" style="top:10px;left:-3px;animation:dataFlowVertical 2s ease-in-out infinite;animation-delay:1.1s"></div></div></div></div>
+
+<div class="node" data-seq="7" data-step="5" style="--c:#10b981;--soft:#d1fae5">
+<span class="badge">4</span><span class="node-ico"><i class="fa-solid fa-user-md"></i></span>
 <div class="node-txt"><div class="node-title">Chief Medical Officer (CMO)</div><div class="node-sub">Central/Specialised hospital head</div></div>
 </div>
 
-<div class="between"><div class="handoff"><div class="link long"><div class="data-packet" style="top:10px;left:-3px;animation:dataFlowVertical 2s ease-in-out infinite;animation-delay:.9s"></div></div></div></div>
+<div class="between"><div class="handoff"><div class="link long"><div class="data-packet" style="top:10px;left:-3px;animation:dataFlowVertical 2s ease-in-out infinite;animation-delay:1.3s"></div></div></div></div>
 
 <div class="hsc">
 <div class="hsc-badge"><i class="fa-solid fa-eye"></i> Oversight &amp; Accountability</div>
 <div class="hsc-in">
-<div class="node" data-seq="6" data-step="5" style="--c:#047857;--soft:#ecfdf5">
+<div class="node" data-seq="8" data-step="6" style="--c:#047857;--soft:#ecfdf5">
 <span class="badge" style="background:#059669"><i class="fa-solid fa-landmark"></i></span>
 <span class="node-ico" style="background:#d1fae5;color:#047857"><i class="fa-solid fa-users-gear"></i></span>
 <div class="node-txt"><div class="node-title" style="font-size:16px">Health Service Commission (HSC)</div><div class="node-sub" style="color:#047857;font-weight:600">Accounting Manager of All Cases</div></div>
@@ -791,7 +839,7 @@ var stops = [];
 var stop1 = setupFlow($('#diagram'), $('#stepper'), $('#playBtn'), 10);
 var stop2 = setupFlow($('#diagram2'), $('#stepper2'), $('#playBtn2'), 9);
 var stop3 = setupFlow($('#diagram3'), $('#stepper3'), $('#playBtn3'), 7);
-var stop4 = setupFlow($('#diagram4'), $('#stepper4'), $('#playBtn4'), 6);
+var stop4 = setupFlow($('#diagram4'), $('#stepper4'), $('#playBtn4'), 8);
 stops.push(stop1, stop2, stop3, stop4);
 function stopAll() { stops.forEach(function (s) { s(); }); }
 
