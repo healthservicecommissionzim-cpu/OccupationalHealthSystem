@@ -192,6 +192,7 @@ body{background:#fff}
 <button class="tab" role="tab" id="tab-secondary" aria-selected="false" aria-controls="secondary" data-level="secondary" tabindex="-1"><span class="lvl">2</span> Secondary <small>(District)</small></button>
 <button class="tab" role="tab" id="tab-tertiary" aria-selected="false" aria-controls="tertiary" data-level="tertiary" tabindex="-1"><span class="lvl">3</span> Tertiary <small>(Provincial)</small></button>
 <button class="tab" role="tab" id="tab-quaternary" aria-selected="false" aria-controls="quaternary" data-level="quaternary" tabindex="-1"><span class="lvl">4</span> Quaternary <small>(Central)</small></button>
+<button class="tab" role="tab" id="tab-complete" aria-selected="false" aria-controls="complete" data-level="complete" tabindex="-1" style="border-left:2px solid var(--line-strong)"><span class="lvl" style="background:linear-gradient(135deg,#079b6d,#4f46e5);color:#fff"><i class="fa-solid fa-layer-group" style="font-size:11px"></i></span> Complete Flow <small>(All Levels)</small></button>
 </div>
 
 <!-- ================= Level 1: Primary ================= -->
@@ -756,6 +757,224 @@ body{background:#fff}
 </div>
 </div>
 </div>
+
+<!-- ================= Complete Flow: All Levels Combined ================= -->
+<div id="complete" class="tab-content" role="tabpanel" aria-labelledby="tab-complete">
+<div class="cbody">
+<div class="toolbar">
+<div class="workflow-title">
+<i class="fa-solid fa-layer-group"></i>
+<div>Complete IOD Reporting Flow<small>Zimbabwe Health System - All 4 Levels Combined</small></div>
+</div>
+</div>
+
+<div style="margin-bottom:20px;padding:16px;background:linear-gradient(135deg,#f0fdf4,#dbeafe);border:2px solid var(--brand);border-radius:12px">
+<div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+<i class="fa-solid fa-info-circle" style="color:var(--brand);font-size:20px"></i>
+<div style="font-size:13px;font-weight:700;color:var(--ink)">Understanding the Complete Workflow</div>
+</div>
+<div style="font-size:12px;color:var(--text);line-height:1.6">
+This comprehensive view shows how injury cases flow through Zimbabwe's 4-level health facility hierarchy. Each level has its own reporting structure, with cases ultimately reaching the <strong>Health Service Commission (HSC)</strong> for oversight and accountability. The workflow varies by facility type and department.
+</div>
+</div>
+
+<div class="diagram" id="diagram5">
+<div class="stage-body">
+
+<!-- LEVEL 1: PRIMARY -->
+<div style="padding:20px;background:linear-gradient(135deg,#f0f9ff,#e0f2fe);border:2px solid #0ea5e9;border-radius:16px;margin-bottom:30px">
+<div style="display:flex;align-items:center;gap:10px;margin-bottom:16px">
+<div style="width:32px;height:32px;border-radius:8px;background:#0ea5e9;color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px">1</div>
+<div style="font-size:16px;font-weight:800;color:#075985">LEVEL 1: PRIMARY FACILITIES</div>
+<div style="margin-left:auto;font-size:11px;color:#0369a1;font-weight:600">RHC • Clinics • Rural Hospitals • Polyclinics</div>
+</div>
+
+<div class="node" style="--c:#3b82f6;--soft:#dbeafe;margin-bottom:12px">
+<span class="badge">1.0</span><span class="node-ico"><i class="fa-solid fa-user-injured"></i></span>
+<div class="node-txt"><div class="node-title">Injury Occurs</div><div class="node-sub">At primary facility</div></div>
+</div>
+
+<div style="display:flex;gap:12px;margin:12px 0">
+<div class="node tiny" style="--c:#0ea5e9;--soft:#e0f2fe;flex:1">
+<span class="badge">→</span><span class="node-ico"><i class="fa-solid fa-laptop-medical"></i></span>
+<div class="node-txt"><div class="node-title" style="font-size:11px">Register</div></div>
+</div>
+<div class="node tiny" style="--c:#0ea5e9;--soft:#e0f2fe;flex:1">
+<span class="badge">→</span><span class="node-ico"><i class="fa-solid fa-user-tie"></i></span>
+<div class="node-txt"><div class="node-title" style="font-size:11px">Supervisor</div></div>
+</div>
+<div class="node tiny" style="--c:#0ea5e9;--soft:#e0f2fe;flex:1">
+<span class="badge">→</span><span class="node-ico"><i class="fa-solid fa-user-gear"></i></span>
+<div class="node-txt"><div class="node-title" style="font-size:11px">Facility Head</div></div>
+</div>
+</div>
+
+<div style="text-align:center;margin:12px 0;padding:8px;background:#f0f9ff;border:1px dashed #0ea5e9;border-radius:8px;font-size:11px;font-weight:600;color:#0369a1">
+<i class="fa-solid fa-code-branch"></i> Splits: Polyclinic/Rural Hospital → <strong>MoH</strong> • RHC/Clinic → <strong>DMO</strong>
+</div>
+
+<div class="node" style="--c:#0ea5e9;--soft:#e0f2fe;max-width:400px;margin:12px auto 0">
+<span class="badge">1.F</span><span class="node-ico"><i class="fa-solid fa-building-shield"></i></span>
+<div class="node-txt"><div class="node-title">Ministry of Health (MoH) or DMO</div><div class="node-sub">Depending on facility type</div></div>
+</div>
+</div>
+
+<!-- LEVEL 2: SECONDARY -->
+<div style="padding:20px;background:linear-gradient(135deg,#fef3c7,#fef9c3);border:2px solid #f59e0b;border-radius:16px;margin-bottom:30px">
+<div style="display:flex;align-items:center;gap:10px;margin-bottom:16px">
+<div style="width:32px;height:32px;border-radius:8px;background:#f59e0b;color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px">2</div>
+<div style="font-size:16px;font-weight:800;color:#92400e">LEVEL 2: SECONDARY FACILITIES</div>
+<div style="margin-left:auto;font-size:11px;color:#b45309;font-weight:600">District Hospitals • Mission Hospitals</div>
+</div>
+
+<div class="node" style="--c:#f59e0b;--soft:#fef3c7;margin-bottom:12px">
+<span class="badge">2.0</span><span class="node-ico"><i class="fa-solid fa-user-injured"></i></span>
+<div class="node-txt"><div class="node-title">Injury Occurs</div><div class="node-sub">At secondary facility</div></div>
+</div>
+
+<div style="display:flex;gap:12px;margin:12px 0">
+<div class="node tiny" style="--c:#f59e0b;--soft:#fef3c7;flex:1">
+<span class="badge">→</span><span class="node-ico"><i class="fa-solid fa-laptop-medical"></i></span>
+<div class="node-txt"><div class="node-title" style="font-size:11px">Register</div></div>
+</div>
+<div class="node tiny" style="--c:#f59e0b;--soft:#fef3c7;flex:1">
+<span class="badge">→</span><span class="node-ico"><i class="fa-solid fa-user-tie"></i></span>
+<div class="node-txt"><div class="node-title" style="font-size:11px">Supervisor</div></div>
+</div>
+<div class="node tiny" style="--c:#f59e0b;--soft:#fef3c7;flex:1">
+<span class="badge">→</span><span class="node-ico"><i class="fa-solid fa-user-gear"></i></span>
+<div class="node-txt"><div class="node-title" style="font-size:11px">Dept Head</div></div>
+</div>
+</div>
+
+<div style="text-align:center;margin:12px 0;padding:8px;background:#fef9c3;border:1px dashed #f59e0b;border-radius:8px;font-size:11px;font-weight:600;color:#92400e">
+<i class="fa-solid fa-code-branch"></i> Splits: District → <strong>District HR + DMO</strong> • Mission → <strong>Med. Superintendent + DMO</strong>
+</div>
+
+<div class="node" style="--c:#4f46e5;--soft:#eef2ff;max-width:400px;margin:12px auto 0">
+<span class="badge">2.F</span><span class="node-ico"><i class="fa-solid fa-stethoscope"></i></span>
+<div class="node-txt"><div class="node-title">Provincial Medical Director (PMD)</div><div class="node-sub">Provincial-level review</div></div>
+</div>
+</div>
+
+<!-- LEVEL 3: TERTIARY -->
+<div style="padding:20px;background:linear-gradient(135deg,#f3e8ff,#ede9fe);border:2px solid #8b5cf6;border-radius:16px;margin-bottom:30px">
+<div style="display:flex;align-items:center;gap:10px;margin-bottom:16px">
+<div style="width:32px;height:32px;border-radius:8px;background:#8b5cf6;color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px">3</div>
+<div style="font-size:16px;font-weight:800;color:#5b21b6">LEVEL 3: TERTIARY FACILITIES</div>
+<div style="margin-left:auto;font-size:11px;color:#6d28d9;font-weight:600">Provincial Hospitals • General Hospitals</div>
+</div>
+
+<div class="node" style="--c:#8b5cf6;--soft:#f3e8ff;margin-bottom:12px">
+<span class="badge">3.0</span><span class="node-ico"><i class="fa-solid fa-user-injured"></i></span>
+<div class="node-txt"><div class="node-title">Injury Occurs</div><div class="node-sub">At tertiary facility</div></div>
+</div>
+
+<div style="display:flex;gap:12px;margin:12px 0">
+<div class="node tiny" style="--c:#8b5cf6;--soft:#f3e8ff;flex:1">
+<span class="badge">→</span><span class="node-ico"><i class="fa-solid fa-laptop-medical"></i></span>
+<div class="node-txt"><div class="node-title" style="font-size:11px">Register</div></div>
+</div>
+<div class="node tiny" style="--c:#8b5cf6;--soft:#f3e8ff;flex:1">
+<span class="badge">→</span><span class="node-ico"><i class="fa-solid fa-user-tie"></i></span>
+<div class="node-txt"><div class="node-title" style="font-size:11px">Supervisor</div></div>
+</div>
+<div class="node tiny" style="--c:#8b5cf6;--soft:#f3e8ff;flex:1">
+<span class="badge">→</span><span class="node-ico"><i class="fa-solid fa-user-tie"></i></span>
+<div class="node-txt"><div class="node-title" style="font-size:11px">Med. Supt</div></div>
+</div>
+</div>
+
+<div class="node" style="--c:#4f46e5;--soft:#eef2ff;max-width:400px;margin:12px auto 0">
+<span class="badge">3.F</span><span class="node-ico"><i class="fa-solid fa-stethoscope"></i></span>
+<div class="node-txt"><div class="node-title">Provincial Medical Director (PMD)</div><div class="node-sub">Provincial-level review</div></div>
+</div>
+</div>
+
+<!-- LEVEL 4: QUATERNARY -->
+<div style="padding:20px;background:linear-gradient(135deg,#d1fae5,#a7f3d0);border:2px solid #10b981;border-radius:16px;margin-bottom:30px">
+<div style="display:flex;align-items:center;gap:10px;margin-bottom:16px">
+<div style="width:32px;height:32px;border-radius:8px;background:#10b981;color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px">4</div>
+<div style="font-size:16px;font-weight:800;color:#065f46">LEVEL 4: QUATERNARY FACILITIES</div>
+<div style="margin-left:auto;font-size:11px;color:#047857;font-weight:600">Central Hospitals • Specialised Hospitals</div>
+</div>
+
+<div class="node" style="--c:#10b981;--soft:#d1fae5;margin-bottom:12px">
+<span class="badge">4.0</span><span class="node-ico"><i class="fa-solid fa-user-injured"></i></span>
+<div class="node-txt"><div class="node-title">Injury Occurs</div><div class="node-sub">At quaternary facility</div></div>
+</div>
+
+<div style="display:flex;gap:12px;margin:12px 0">
+<div class="node tiny" style="--c:#10b981;--soft:#d1fae5;flex:1">
+<span class="badge">→</span><span class="node-ico"><i class="fa-solid fa-laptop-medical"></i></span>
+<div class="node-txt"><div class="node-title" style="font-size:11px">Register</div></div>
+</div>
+<div class="node tiny" style="--c:#10b981;--soft:#d1fae5;flex:1">
+<span class="badge">→</span><span class="node-ico"><i class="fa-solid fa-user-tie"></i></span>
+<div class="node-txt"><div class="node-title" style="font-size:11px">Supervisor</div></div>
+</div>
+</div>
+
+<div style="text-align:center;margin:12px 0;padding:8px;background:#d1fae5;border:1px dashed #10b981;border-radius:8px;font-size:11px;font-weight:600;color:#065f46">
+<i class="fa-solid fa-code-branch"></i> Splits: Clinical → <strong>Dir. Clinical Services</strong> • Non-Clinical → <strong>Dir. Finance</strong>
+</div>
+
+<div class="node" style="--c:#10b981;--soft:#d1fae5;max-width:400px;margin:12px auto 0">
+<span class="badge">4.F</span><span class="node-ico"><i class="fa-solid fa-user-md"></i></span>
+<div class="node-txt"><div class="node-title">Chief Medical Officer (CMO)</div><div class="node-sub">Central/Specialised hospital head</div></div>
+</div>
+</div>
+
+<!-- FINAL: HSC OVERSIGHT -->
+<div style="margin-top:40px;padding:28px;background:linear-gradient(135deg,#f0fdf4,#dcfce7);border:3px solid #059669;border-radius:20px;text-align:center">
+<div style="display:inline-flex;align-items:center;gap:8px;padding:6px 16px;background:#059669;color:#fff;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:1px;margin-bottom:20px">
+<i class="fa-solid fa-eye"></i> FINAL OVERSIGHT & ACCOUNTABILITY
+</div>
+
+<div class="node" style="--c:#047857;--soft:#ecfdf5;border:3px solid #059669;box-shadow:0 12px 40px rgba(5,150,105,0.3);max-width:600px;margin:0 auto">
+<span class="badge" style="background:#059669;width:48px;height:48px;font-size:20px"><i class="fa-solid fa-landmark"></i></span>
+<span class="node-ico" style="background:#d1fae5;color:#047857;width:56px;height:56px;font-size:24px"><i class="fa-solid fa-users-gear"></i></span>
+<div class="node-txt">
+<div class="node-title" style="font-size:18px;margin-bottom:4px">Health Service Commission (HSC)</div>
+<div class="node-sub" style="color:#047857;font-weight:700;font-size:13px">Accounting Manager of All Cases Across All 4 Levels</div>
+</div>
+</div>
+
+<div style="max-width:600px;margin:20px auto 0;padding:16px;background:#fff;border:2px solid #a7f3d0;border-radius:12px;text-align:left">
+<div style="font-size:12px;font-weight:700;color:#047857;margin-bottom:8px"><i class="fa-solid fa-shield-halved"></i> HSC Responsibilities</div>
+<ul style="margin:0;padding-left:20px;font-size:11px;line-height:1.8;color:#065f46">
+<li>Monitors cases from <strong>all 4 facility levels</strong> (Primary → Secondary → Tertiary → Quaternary)</li>
+<li>Ensures compliance with reporting procedures and timelines</li>
+<li>Tracks worker compensation and case outcomes</li>
+<li>Provides policy guidance to MoHCC and health facilities</li>
+<li>Maintains oversight from <strong>registration through case closure</strong></li>
+</ul>
+</div>
+</div>
+
+</div>
+</div>
+
+<div style="margin-top:24px;padding:16px;background:#f8fafc;border:1px solid var(--line);border-radius:12px">
+<div style="font-size:12px;font-weight:700;color:var(--ink);margin-bottom:12px"><i class="fa-solid fa-circle-info"></i> Key Workflow Principles</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+<div style="font-size:11px;line-height:1.6;color:var(--text)">
+<strong style="color:var(--brand)">• Hierarchical Routing:</strong> Cases escalate through facility levels based on complexity
+</div>
+<div style="font-size:11px;line-height:1.6;color:var(--text)">
+<strong style="color:var(--brand)">• Multiple Pathways:</strong> Flow varies by facility type (Government vs Mission) and department
+</div>
+<div style="font-size:11px;line-height:1.6;color:var(--text)">
+<strong style="color:var(--brand)">• Central Oversight:</strong> HSC maintains visibility across all levels and facilities
+</div>
+<div style="font-size:11px;line-height:1.6;color:var(--text)">
+<strong style="color:var(--brand)">• Accountability Chain:</strong> Clear reporting structure from facility to national level
+</div>
+</div>
+</div>
+</div>
+</div>
+
 </main>
 </div>
 
