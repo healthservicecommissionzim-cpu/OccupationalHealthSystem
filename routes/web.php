@@ -123,25 +123,36 @@ Route::middleware('auth')->group(function () {
     Route::post('/retry-application', [UserApprovalController::class, 'retryApplication'])->name('retry-application');
 });
 
-// ─── Super Admin Approval Panel (no approval_status check) ─────────────
+// ─── Super Admin Approval Panel (Hybrid: Role + Permission-based) ─────────────
+// Base protection: role:super_admin ensures only super admins can access
+// Additional permission checks: granular control over specific actions
 Route::middleware(['auth', 'role:super_admin', 'prevent_back'])->group(function () {
+    // READ-ONLY ROUTES: Role-based access only (no additional permission needed)
     Route::get('/user-approval/dashboard', [UserApprovalController::class, 'dashboard'])->name('user-approval.dashboard');
     Route::get('/user-approval/audit-logs', [UserApprovalController::class, 'auditLogs'])->name('user-approval.audit_logs');
     Route::get('/user-approval/pending', [UserApprovalController::class, 'pending'])->name('user-approval.pending');
     Route::get('/user-approval/users', [UserApprovalController::class, 'index'])->name('user-approval.index');
-    Route::get('/user-approval/create', [UserApprovalController::class, 'create'])->name('user-approval.create');
-    Route::post('/user-approval/store', [UserApprovalController::class, 'store'])->name('user-approval.store');
     Route::get('/user-approval/{user}', [UserApprovalController::class, 'show'])->name('user-approval.show');
     Route::put('/user-approval/{user}', [UserApprovalController::class, 'show']); // Handle stray PUT requests
-    Route::post('/user-approval/{user}/approve', [UserApprovalController::class, 'approve'])->name('user-approval.approve');
-    Route::post('/user-approval/{user}/reject', [UserApprovalController::class, 'reject'])->name('user-approval.reject');
-    Route::post('/user-approval/{user}/assign-role', [UserApprovalController::class, 'assignRole'])->name('user-approval.assign_role');
-    Route::post('/user-approval/{user}/reset-password', [UserApprovalController::class, 'resetPassword'])->name('user-approval.reset-password');
-    Route::post('/user-approval/{user}/update-personal', [UserApprovalController::class, 'updatePersonal'])->name('user-approval.update-personal');
-    Route::post('/user-approval/{user}/update-org', [UserApprovalController::class, 'updateOrg'])->name('user-approval.update-org');
-    Route::post('/user-approval/{user}/update-status', [UserApprovalController::class, 'updateStatus'])->name('user-approval.update-status');
     Route::get('/user-approval/get-org-options', [UserApprovalController::class, 'getOrgOptions'])->name('user-approval.get-org-options');
     Route::get('/api/audit-detail', [UserApprovalController::class, 'getAuditDetail'])->name('api.audit_detail');
+
+    // CREATE/MODIFY ROUTES: Requires 'manage_users' permission
+    Route::middleware(['permission:manage_users'])->group(function () {
+        Route::get('/user-approval/create', [UserApprovalController::class, 'create'])->name('user-approval.create');
+        Route::post('/user-approval/store', [UserApprovalController::class, 'store'])->name('user-approval.store');
+        Route::post('/user-approval/{user}/update-personal', [UserApprovalController::class, 'updatePersonal'])->name('user-approval.update-personal');
+        Route::post('/user-approval/{user}/update-org', [UserApprovalController::class, 'updateOrg'])->name('user-approval.update-org');
+        Route::post('/user-approval/{user}/update-status', [UserApprovalController::class, 'updateStatus'])->name('user-approval.update-status');
+        Route::post('/user-approval/{user}/reset-password', [UserApprovalController::class, 'resetPassword'])->name('user-approval.reset-password');
+    });
+
+    // APPROVAL ROUTES: Requires 'approve_users' permission
+    Route::middleware(['permission:approve_users'])->group(function () {
+        Route::post('/user-approval/{user}/approve', [UserApprovalController::class, 'approve'])->name('user-approval.approve');
+        Route::post('/user-approval/{user}/reject', [UserApprovalController::class, 'reject'])->name('user-approval.reject');
+        Route::post('/user-approval/{user}/assign-role', [UserApprovalController::class, 'assignRole'])->name('user-approval.assign_role');
+    });
 });
 
 // Profile routes (requires auth but NOT approval_status to allow profile updates)

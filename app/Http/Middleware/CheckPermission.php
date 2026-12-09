@@ -25,17 +25,14 @@ class CheckPermission
                 ->with('error', 'You must be logged in to access this resource.');
         }
 
-        // Allow Super Admin to bypass permission checks
-        if ($user->hasRole('super_admin')) {
-            return $next($request);
-        }
-
         // Check if user has the required permission
+        // NOTE: Removed super_admin bypass to enforce granular permission control
+        // Even super admins must have specific permissions granted to their role
         if ($user->hasPermission($permission)) {
             return $next($request);
         }
 
         // User doesn't have permission - return 403 error
-        abort(403, "You do not have permission to access '{$permission}'.");
+        abort(403, "You do not have permission to perform this action. Required permission: '{$permission}'.");
     }
 }
