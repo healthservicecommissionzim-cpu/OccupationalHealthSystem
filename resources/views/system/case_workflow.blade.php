@@ -610,12 +610,101 @@ body{background:#fff}
 <!-- ================= Level 4 ================= -->
 <div id="quaternary" class="tab-content" role="tabpanel" aria-labelledby="tab-quaternary">
 <div class="cbody">
-<div class="coming-soon">
-<div class="big"><i class="fa-solid fa-building"></i></div>
-<h3>Level 4: Quaternary Level Facilities</h3>
-<div class="chips"><span class="chip">Central Hospitals</span><span class="chip">Specialised Hospitals</span></div>
-<span class="pill-soon"><i class="fa-solid fa-hourglass-half"></i> Official workflow diagram coming soon</span>
-<div class="ghost" aria-hidden="true"><div style="width:200px"></div><div style="width:2px;height:22px"></div><div style="width:240px"></div><div style="width:2px;height:22px"></div><div style="width:180px"></div></div>
+<div class="toolbar">
+<div class="workflow-title">
+<i class="fa-solid fa-building"></i>
+<div>Injury on Duty (IOD) Reporting Flow<small>Quaternary-level facilities: Central Hospitals and Specialised Hospitals</small></div>
+</div>
+<div class="tools">
+<button type="button" class="btn primary" id="playBtn4"><span class="ico">▶</span> <span class="lbl">Walk through</span></button>
+</div>
+</div>
+
+<nav class="stepper" id="stepper4" aria-label="Jump to step">
+<button type="button" class="st" data-go="1"><b>0</b>Emergency</button>
+<button type="button" class="st" data-go="2"><b>1</b>Register</button>
+<button type="button" class="st" data-go="3"><b>2</b>Supervisor</button>
+<button type="button" class="st" data-go="4"><b>3</b>CMO</button>
+<button type="button" class="st" data-go="5" style="background:#d1fae5;border-color:#059669"><b><i class="fa-solid fa-eye" style="font-size:9px"></i></b>HSC</button>
+</nav>
+
+<div class="diagram" id="diagram4">
+<div class="stage-body">
+<div class="node" data-seq="1" data-step="1" style="--c:#3b82f6;--soft:#eff6ff">
+<span class="badge">0</span><span class="node-ico"><i class="fa-solid fa-user-injured"></i></span>
+<div class="node-txt"><div class="node-title">Injury Occurs</div><div class="node-sub">Worker injured at central/specialised hospital</div></div>
+</div>
+<div class="link"><div class="data-packet" style="top:0;left:-3px;animation:dataFlowVertical 2s ease-in-out infinite;animation-delay:.2s"></div></div>
+
+<div class="mid">
+<div class="side l">
+<div class="node parallel-animate" data-seq="3" data-step="1" style="--c:#dc2626;--soft:#fee2e2">
+<span class="badge">0a</span><span class="node-ico"><i class="fa-solid fa-notes-medical"></i></span>
+<div class="node-txt"><div class="node-title" style="font-size:12px">Record First Aid</div><div class="node-sub" style="font-size:10px">Document treatment given</div></div>
+</div>
+<div class="tick"><div class="data-packet" style="top:-3px;left:0"></div></div>
+</div>
+<div class="node" data-seq="2" data-step="2" style="--c:#0ea5e9;--soft:#e0f2fe;position:relative;z-index:2">
+<span class="badge">1</span><span class="node-ico"><i class="fa-solid fa-laptop-medical"></i></span>
+<div class="node-txt"><div class="node-title">Register the Injury</div><div class="node-sub">Logged in system by worker or witness</div></div>
+<div style="position:absolute;left:0;top:50%;width:10px;height:10px;margin:-5px 0 0 -15px;border-radius:50%;background:var(--brand);animation:pulse 2s ease-in-out infinite"></div>
+<div style="position:absolute;right:0;top:50%;width:10px;height:10px;margin:-5px -15px 0 0;border-radius:50%;background:var(--brand);animation:pulse 2s ease-in-out infinite"></div>
+</div>
+<div class="side r">
+<div class="node parallel-animate" data-seq="3" data-step="1" style="--c:#dc2626;--soft:#fee2e2">
+<span class="badge">0b</span><span class="node-ico"><i class="fa-solid fa-users"></i></span>
+<div class="node-txt"><div class="node-title" style="font-size:12px">Witness Statement</div><div class="node-sub" style="font-size:10px">Collect witness accounts</div></div>
+</div>
+<div class="tick"><div class="data-packet" style="top:-3px;left:0;animation-delay:.1s"></div></div>
+</div>
+</div>
+
+<div class="link"><div class="data-packet" style="top:0;left:-3px;animation:dataFlowVertical 2s ease-in-out infinite;animation-delay:.4s"></div></div>
+
+<div style="position:relative;display:flex;justify-content:center">
+<div class="node" data-seq="4" data-step="3" style="--c:#8b5cf6;--soft:#f3e8ff">
+<span class="badge">2</span><span class="node-ico"><i class="fa-solid fa-user-tie"></i></span>
+<div class="node-txt"><div class="node-title">Immediate Supervisor</div><div class="node-sub">Line manager notified</div></div>
+</div>
+<div class="side r" style="top:50%;margin-top:-30px">
+<div class="cc"><i class="fa-solid fa-copy"></i><div><strong>CC: Departmental Head</strong><br><small>Receives a copy only</small></div></div>
+<div style="position:absolute;top:50%;left:-20px;width:20px;border-top:2px dashed #f59e0b"></div>
+</div>
+</div>
+
+<div class="link"><div class="data-packet" style="top:0;left:-3px;animation:dataFlowVertical 2s ease-in-out infinite;animation-delay:.5s"></div></div>
+
+<div class="routebox"><i class="fa-solid fa-route"></i> <span>Routed through relevant departments (HR, Finance, Nursing, etc.)</span></div>
+
+<div class="link"><div class="data-packet" style="top:0;left:-3px;animation:dataFlowVertical 2s ease-in-out infinite;animation-delay:.7s"></div></div>
+
+<div class="node" data-seq="5" data-step="4" style="--c:#10b981;--soft:#d1fae5">
+<span class="badge">3</span><span class="node-ico"><i class="fa-solid fa-user-md"></i></span>
+<div class="node-txt"><div class="node-title">Chief Medical Officer (CMO)</div><div class="node-sub">Central/Specialised hospital head</div></div>
+</div>
+
+<div class="between"><div class="handoff"><div class="link long"><div class="data-packet" style="top:10px;left:-3px;animation:dataFlowVertical 2s ease-in-out infinite;animation-delay:.9s"></div></div></div></div>
+
+<div class="hsc">
+<div class="hsc-badge"><i class="fa-solid fa-eye"></i> Oversight &amp; Accountability</div>
+<div class="hsc-in">
+<div class="node" data-seq="6" data-step="5" style="--c:#047857;--soft:#ecfdf5">
+<span class="badge" style="background:#059669"><i class="fa-solid fa-landmark"></i></span>
+<span class="node-ico" style="background:#d1fae5;color:#047857"><i class="fa-solid fa-users-gear"></i></span>
+<div class="node-txt"><div class="node-title" style="font-size:16px">Health Service Commission (HSC)</div><div class="node-sub" style="color:#047857;font-weight:600">Accounting Manager of All Cases</div></div>
+</div>
+<div class="hsc-desc"><i class="fa-solid fa-circle-info"></i><div><b class="h">Bird's Eye View of All Cases</b>The HSC maintains complete oversight and monitoring of <strong>all cases</strong> from registration through closure. It tracks case progress, ensures compliance, and provides accountability across all facility levels. While shown here for reference, HSC oversight is <strong>continuous throughout the entire workflow</strong>, not a final sequential step.</div></div>
+<div class="hsc-mon"><i class="l"></i><span><i class="fa-solid fa-chart-line"></i> MONITORS FROM REGISTRATION TO CLOSURE</span><i class="r"></i></div>
+</div>
+</div>
+</div>
+
+<div class="legend" aria-label="Legend">
+<span><i class="dot" style="background:#3b82f6"></i> Hospital</span>
+<span><i class="dot" style="background:#8b5cf6"></i> Verification</span>
+<span><i class="dot" style="background:#10b981"></i> Leadership</span>
+<span><i class="dot" style="background:#047857"></i> Oversight</span>
+</div>
 </div>
 </div>
 </div>
@@ -702,7 +791,8 @@ var stops = [];
 var stop1 = setupFlow($('#diagram'), $('#stepper'), $('#playBtn'), 10);
 var stop2 = setupFlow($('#diagram2'), $('#stepper2'), $('#playBtn2'), 9);
 var stop3 = setupFlow($('#diagram3'), $('#stepper3'), $('#playBtn3'), 7);
-stops.push(stop1, stop2, stop3);
+var stop4 = setupFlow($('#diagram4'), $('#stepper4'), $('#playBtn4'), 6);
+stops.push(stop1, stop2, stop3, stop4);
 function stopAll() { stops.forEach(function (s) { s(); }); }
 
 setupPaths($('#diagram'), '#pathSeg', stop1);
