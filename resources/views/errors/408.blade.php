@@ -64,7 +64,7 @@
             letter-spacing: -.04em;
             color: var(--brand);
         }
-        /* The one memorable element: a heartbeat that slows and stretches out, because the request took too long. */
+        /* The one memorable element: a flat line (asystole) sweeping left to right, like a monitor showing no heartbeat. */
         .trace { display: block; width: 100%; height: 90px; margin: 1.25rem auto 2rem; max-width: 600px; }
         h1.title { margin: 0 0 .75rem; font-size: clamp(1.6rem, 4.5vw, 2.25rem); line-height: 1.2; letter-spacing: -.01em; }
         .lede { margin: 0 auto; max-width: 38rem; color: var(--muted); font-size: 1.0625rem; }
@@ -111,7 +111,7 @@
 <body>
     <main>
         <p class="code" aria-hidden="true">408</p>
-        <canvas id="monitor" class="trace" role="img" aria-label="Heart monitor showing a heartbeat that slows down as it sweeps from left to right"></canvas>
+        <canvas id="monitor" class="trace" role="img" aria-label="Heart monitor showing a flat line (asystole), sweeping continuously from left to right"></canvas>
         <h1 class="title">The request took too long</h1>
         <p class="lede">
             The system didn't receive your request in time. This can happen on a slow connection or while sending a large file. Check your connection and try again.
@@ -125,118 +125,39 @@
             If you were uploading a document or photo, try a smaller file or a stronger connection.
         </p>
     </main>
-    <script>
-        (function () {
-            // Buttons that need JavaScript: reload the page, or step back (falling back to the home page).
-            var buttons = document.querySelectorAll('[data-action]');
-            for (var i = 0; i < buttons.length; i++) {
-                buttons[i].addEventListener('click', function () {
-                    if (this.getAttribute('data-action') === 'reload') {
-                        window.location.reload();
-                    } else if (window.history.length > 1) {
-                        window.history.back();
-                    } else {
-                        window.location.href = '/';
-                    }
-                });
-            }
-        })();
-
+        <script>
         (function () {
             var c = document.getElementById('monitor');
             if (!c || !c.getContext) return;
             var ctx = c.getContext('2d');
             var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            var MODE = 'slowing';
-            var BARRIER = 0; // dashed barrier position as a fraction of the width, 0 for none
-            var SPEED = 150;    // pixels per second
-            var GAP = 36;       // erased band ahead of the sweep, like a real monitor
-            var PERIOD = 150;   // pixels per heartbeat
-            var w, h, n, bx, ys, x, wander, last, brand, signal, amps;
-
-            function bump(p, centre, width, amp) {
-                var d = (p - centre) / width;
-                return amp * Math.exp(-d * d);
-            }
-            // One heartbeat: P wave, QRS complex, T wave. Returns a pixel offset from the baseline (negative is up).
-            function beat(px) {
-                var p = (((px % PERIOD) + PERIOD) % PERIOD) / PERIOD;
-                return -(bump(p, 0.14, 0.035, 7) +
-                         bump(p, 0.30, 0.012, -6) +
-                         bump(p, 0.335, 0.014, 38) +
-                         bump(p, 0.37, 0.014, -10) +
-                         bump(p, 0.60, 0.05, 11));
-            }
-            function sample(i) {
-                var mid = h / 2, k = h / 90, lim = mid - 5, off;
-                wander = wander * 0.9 + (Math.random() - 0.5) * 0.7;
-                switch (MODE) {
-                    case 'erratic': // irregular, jittery beats: something is wrong
-                        var idx = Math.floor(i / PERIOD);
-                        if (amps[idx] === undefined) amps[idx] = 0.3 + Math.random() * 1.4;
-                        off = beat(i) * k * amps[idx] + (Math.random() - 0.5) * 5;
-                        break;
-                    case 'standby': // slow, low, calm beat
-                        off = beat(i * 0.55) * k * 0.5;
-                        break;
-                    case 'fast': // rapid beats
-                        off = beat(i * 1.7) * k * 0.8;
-                        break;
-                    case 'gated': // flat until the barrier, then a heartbeat
-                        off = i < bx ? wander : beat(i - bx) * k;
-                        break;
-                    case 'slowing': // beats stretch out and slow down
-                        off = beat(n * Math.log(1 + 1.5 * i / n) / 1.5) * k;
-                        break;
-                    case 'stepped': // blocky, badly formatted trace
-                        off = Math.round(beat(i) * k / 9) * 9;
-                        break;
-                    case 'inverted': // upside down: wrong way round
-                        off = -beat(i) * k;
-                        break;
-                    case 'clipped': // too big: peaks are cut off flat
-                        off = Math.max(-lim, Math.min(lim, beat(i) * k * 3.2));
-                        break;
-                    default:
-                        off = wander;
-                }
-                return mid + off;
-            }
+            var SPEED = 150;   // pixels per second
+            var GAP = 36;      // erased band ahead of the sweep
+            var w, h, n, ys, x, wander, last, brand, signal;
+            
             function readColors() {
                 var st = getComputedStyle(document.documentElement);
                 brand = st.getPropertyValue('--brand').trim() || '#0b6e55';
                 signal = st.getPropertyValue('--signal').trim() || '#c98a00';
             }
+            
             function setup() {
                 var dpr = window.devicePixelRatio || 1;
                 w = c.clientWidth; h = c.clientHeight;
                 c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
                 ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
                 n = Math.max(1, Math.ceil(w));
-                bx = Math.floor(n * BARRIER);
                 ys = new Array(n);
-                x = 0; wander = 0; last = 0; amps = {};
+                x = 0; wander = 0; last = 0;
                 if (reduce) {
-                    for (var i = 0; i < n; i++) ys[i] = sample(i);
+                    for (var i = 0; i < n; i++) ys[i] = h / 2;
                 }
                 readColors();
                 draw();
             }
-            function drawBarrier() {
-                if (!BARRIER) return;
-                ctx.save();
-                ctx.strokeStyle = signal;
-                ctx.lineWidth = 2;
-                ctx.setLineDash([6, 6]);
-                ctx.beginPath();
-                ctx.moveTo(bx + .5, 4);
-                ctx.lineTo(bx + .5, h - 4);
-                ctx.stroke();
-                ctx.restore();
-            }
+            
             function draw() {
                 ctx.clearRect(0, 0, w, h);
-                drawBarrier();
                 ctx.lineWidth = 2.5;
                 ctx.lineJoin = 'round';
                 ctx.strokeStyle = brand;
@@ -260,6 +181,7 @@
                     }
                 }
             }
+            
             function frame(t) {
                 var dt = Math.min((t - (last || t)) / 1000, 0.05);
                 last = t;
@@ -267,13 +189,16 @@
                 x += SPEED * dt;
                 var to = Math.floor(x);
                 for (var i = from; i <= to; i++) {
-                    ys[i % n] = sample(i % n);
+                    // Asystole: a flat baseline with only faint electrical drift.
+                    wander = wander * 0.9 + (Math.random() - 0.5) * 0.7;
+                    ys[i % n] = h / 2 + wander;
                 }
                 for (var k = 1; k <= GAP; k++) ys[(to + k) % n] = null;
-                if (x >= n) { x -= n; amps = {}; }
+                if (x >= n) x -= n;
                 draw();
                 requestAnimationFrame(frame);
             }
+            
             setup();
             if (!reduce) requestAnimationFrame(frame);
             var timer;
