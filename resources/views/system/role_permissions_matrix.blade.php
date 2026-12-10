@@ -12,8 +12,8 @@
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html, body { height: 100%; }
-        body { font-family: Inter, 'Segoe UI', Arial, sans-serif; background: #f7f9fb; padding: 25px 20px; min-height: 100vh; }
-        .container { max-width: 1600px; margin: 0 auto; }
+        body { font-family: Inter, 'Segoe UI', Arial, sans-serif; background: #f7f9fb; padding: 15px; min-height: 100vh; }
+        .container { max-width: 100%; margin: 0 auto; padding: 0 10px; }
         
         /* Header */
         .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding: 20px 24px; background: white; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
