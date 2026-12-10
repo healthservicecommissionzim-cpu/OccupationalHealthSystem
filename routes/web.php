@@ -318,6 +318,9 @@ Route::middleware(['auth', 'approval_status', 'prevent_back', 'must_change_passw
         Route::get('/role-permissions', [DashboardController::class, 'manageRolePermissions'])->name('role_permissions');
         Route::post('/role-permissions', [DashboardController::class, 'storeRolePermission'])->name('role_permissions.store');
         Route::delete('/role-permissions/{role}/{permission}', [DashboardController::class, 'deleteRolePermission'])->name('role_permissions.delete');
+        Route::get('/user-permissions', [DashboardController::class, 'manageUserPermissions'])->name('user_permissions');
+        Route::get('/user-permissions/{user}', [DashboardController::class, 'editUserPermissions'])->name('user_permissions.edit');
+        Route::post('/user-permissions/{user}', [DashboardController::class, 'storeUserPermissions'])->name('user_permissions.store');
         Route::get('/thresholds', [DashboardController::class, 'manageThresholds'])->name('thresholds');
         Route::get('/it-support-tickets', [DashboardController::class, 'itSupportTickets'])->name('it_support_tickets');
         Route::get('/dashboard-mappings', [\App\Http\Controllers\SuperAdmin\DashboardMappingController::class, 'index'])->name('dashboard_mappings.index');
