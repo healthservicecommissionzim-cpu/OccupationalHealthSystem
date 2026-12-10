@@ -106,14 +106,9 @@
                     <div class="sub">Manage permissions across all roles in one view</div>
                 </div>
             </div>
-            <div style="display: flex; gap: 10px; align-items: center;">
-                <a href="{{ route('system.user_permissions') }}" class="back" style="background: #6366f1; color: white; border-color: #6366f1;">
-                    <i class="fa-solid fa-user-gear"></i> Manage Individual Users
-                </a>
-                <a href="{{ route('system.roles') }}" class="back">
-                    <i class="fa-solid fa-arrow-left"></i> Back to Roles
-                </a>
-            </div>
+            <a href="{{ route('system.roles') }}" class="back">
+                <i class="fa-solid fa-arrow-left"></i> Back to Roles
+            </a>
         </div>
 
         <!-- Info Banner -->

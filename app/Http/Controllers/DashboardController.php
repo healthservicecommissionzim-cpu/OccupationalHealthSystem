@@ -3221,57 +3221,6 @@ class DashboardController extends Controller
         }
     }
 
-    // Individual User Permissions Management
-    public function manageUserPermissions()
-    {
-        $users = User::with(['roles.permissions', 'permissions'])
-            ->where('status', 'approved')
-            ->orderBy('name')
-            ->get();
-
-        return view('system.user_permissions', [
-            'users' => $users,
-        ]);
-    }
-
-    public function editUserPermissions($userId)
-    {
-        $user = User::with(['roles.permissions', 'permissions'])->findOrFail($userId);
-        $allPermissions = Permission::orderBy('name')->get();
-
-        return view('system.user_permissions_edit', [
-            'user' => $user,
-            'allPermissions' => $allPermissions,
-        ]);
-    }
-
-    public function storeUserPermissions(Request $request, $userId)
-    {
-        try {
-            $validated = $request->validate([
-                'permission_ids' => 'nullable|array',
-                'permission_ids.*' => 'exists:permissions,id',
-            ]);
-
-            $user = User::findOrFail($userId);
-            $permissionIds = $validated['permission_ids'] ?? [];
-
-            // Sync the user's direct permissions
-            $user->permissions()->sync($permissionIds);
-
-            return response()->json([
-                'success' => true,
-                'message' => "Permissions updated for {$user->name}",
-            ]);
-        } catch (\Exception $e) {
-            \Log::error('User permission save error: ' . $e->getMessage());
-            return response()->json([
-                'success' => false,
-                'message' => 'Error saving permissions: ' . $e->getMessage(),
-            ], 500);
-        }
-    }
-
     public function deleteRolePermission($roleId, $permissionId)
     {
         $role = Role::findOrFail($roleId);
