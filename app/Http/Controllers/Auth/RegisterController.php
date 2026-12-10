@@ -161,6 +161,9 @@ class RegisterController extends Controller
         // Create user
         $user = User::create($userData);
 
+        // Log user registration in audit logs
+        \App\Models\UserApprovalAuditLog::logRegistration($user);
+
         // Send registration confirmation email
         Notification::send($user, new RegistrationConfirmationNotification($user));
 

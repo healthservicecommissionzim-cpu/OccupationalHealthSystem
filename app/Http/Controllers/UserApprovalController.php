@@ -7,6 +7,7 @@ use App\Models\Role;
 use App\Models\RoleAssignment;
 use App\Models\RejectionLog;
 use App\Models\AuditLog;
+use App\Models\UserApprovalAuditLog;
 use App\Models\Organization;
 use App\Models\Department;
 use App\Models\Designation;
@@ -118,6 +119,19 @@ class UserApprovalController extends Controller
             ];
 
             DB::commit();
+
+            // Log to user approval audit logs
+            UserApprovalAuditLog::logAction(
+                auth()->user(),
+                $user,
+                'APPROVED',
+                null,
+                "User approved and assigned role: {$role->name}",
+                $oldData['status'],
+                'approved',
+                null,
+                $role->name
+            );
 
             // Log forensic audit
             \App\Services\ForensicAuditService::logUserApproval([
@@ -231,6 +245,17 @@ class UserApprovalController extends Controller
             ];
 
             DB::commit();
+
+            // Log to user approval audit logs
+            UserApprovalAuditLog::logAction(
+                auth()->user(),
+                $user,
+                'REJECTED',
+                $validated['rejection_reason'],
+                null,
+                $oldData['status'],
+                'rejected'
+            );
 
             // Log forensic audit
             \App\Services\ForensicAuditService::logUserRejection([
@@ -349,6 +374,146 @@ class UserApprovalController extends Controller
             'rejectionLogs',
             'auditLogs'
         ));
+    }
+
+    /**
+     * Display comprehensive user approval audit logs.
+     */
+    public function userApprovalAuditLogs(Request $request)
+    {
+        $query = UserApprovalAuditLog::query();
+
+        // Date range filtering
+        if ($request->filled('date_from')) {
+            $query->whereDate('performed_at', '>=', $request->date_from);
+        }
+        if ($request->filled('date_to')) {
+            $query->whereDate('performed_at', '<=', $request->date_to);
+        }
+
+        // Action type filtering
+        if ($request->filled('action')) {
+            $query->where('action', $request->action);
+        }
+
+        // Admin filtering
+        if ($request->filled('admin_email')) {
+            $query->where('performed_by_email', 'like', '%' . $request->admin_email . '%');
+        }
+
+        // Target user filtering
+        if ($request->filled('target_email')) {
+            $query->where('target_user_email', 'like', '%' . $request->target_email . '%');
+        }
+
+        // Search across multiple fields
+        if ($request->filled('search')) {
+            $search = $request->search;
+            $query->where(function($q) use ($search) {
+                $q->where('target_user_name', 'like', "%{$search}%")
+                  ->orWhere('target_user_email', 'like', "%{$search}%")
+                  ->orWhere('performed_by_name', 'like', "%{$search}%")
+                  ->orWhere('reason', 'like', "%{$search}%");
+            });
+        }
+
+        $logs = $query->orderBy('performed_at', 'desc')->paginate(25);
+        
+        // Get statistics
+        $stats = [
+            'total_approvals' => UserApprovalAuditLog::where('action', 'APPROVED')->count(),
+            'total_rejections' => UserApprovalAuditLog::where('action', 'REJECTED')->count(),
+            'total_registrations' => UserApprovalAuditLog::where('action', 'REGISTERED')->count(),
+            'today_actions' => UserApprovalAuditLog::whereDate('performed_at', today())->count(),
+        ];
+
+        return view('user-approval.audit-logs', compact('logs', 'stats'));
+    }
+
+    /**
+     * Export audit logs to CSV.
+     */
+    public function exportAuditLogs(Request $request)
+    {
+        $query = UserApprovalAuditLog::query();
+
+        // Apply same filters as the view
+        if ($request->filled('date_from')) {
+            $query->whereDate('performed_at', '>=', $request->date_from);
+        }
+        if ($request->filled('date_to')) {
+            $query->whereDate('performed_at', '<=', $request->date_to);
+        }
+        if ($request->filled('action')) {
+            $query->where('action', $request->action);
+        }
+        if ($request->filled('admin_email')) {
+            $query->where('performed_by_email', 'like', '%' . $request->admin_email . '%');
+        }
+        if ($request->filled('target_email')) {
+            $query->where('target_user_email', 'like', '%' . $request->target_email . '%');
+        }
+        if ($request->filled('search')) {
+            $search = $request->search;
+            $query->where(function($q) use ($search) {
+                $q->where('target_user_name', 'like', "%{$search}%")
+                  ->orWhere('target_user_email', 'like', "%{$search}%")
+                  ->orWhere('performed_by_name', 'like', "%{$search}%");
+            });
+        }
+
+        $logs = $query->orderBy('performed_at', 'desc')->get();
+
+        $filename = 'user_approval_audit_logs_' . now()->format('Y-m-d_His') . '.csv';
+        
+        $headers = [
+            'Content-Type' => 'text/csv',
+            'Content-Disposition' => "attachment; filename=\"{$filename}\"",
+        ];
+
+        $callback = function() use ($logs) {
+            $file = fopen('php://output', 'w');
+            
+            // CSV Headers
+            fputcsv($file, [
+                'Timestamp',
+                'Performed By',
+                'Admin Email',
+                'Target User',
+                'Target Email',
+                'Action',
+                'Previous Status',
+                'New Status',
+                'Reason',
+                'Notes',
+                'IP Address',
+                'Previous Role',
+                'New Role'
+            ]);
+
+            // CSV Data
+            foreach ($logs as $log) {
+                fputcsv($file, [
+                    $log->performed_at->format('Y-m-d H:i:s'),
+                    $log->performed_by_name,
+                    $log->performed_by_email,
+                    $log->target_user_name,
+                    $log->target_user_email,
+                    $log->action,
+                    $log->previous_status ?? '',
+                    $log->new_status ?? '',
+                    $log->reason ?? '',
+                    $log->notes ?? '',
+                    $log->ip_address ?? '',
+                    $log->previous_role ?? '',
+                    $log->new_role ?? ''
+                ]);
+            }
+
+            fclose($file);
+        };
+
+        return response()->stream($callback, 200, $headers);
     }
 
     /**

@@ -130,6 +130,8 @@ Route::middleware(['auth', 'role:super_admin', 'prevent_back'])->group(function 
     // READ-ONLY ROUTES: Role-based access only (no additional permission needed)
     Route::get('/user-approval/dashboard', [UserApprovalController::class, 'dashboard'])->name('user-approval.dashboard');
     Route::get('/user-approval/audit-logs', [UserApprovalController::class, 'auditLogs'])->name('user-approval.audit_logs');
+    Route::get('/user-approval/audit-logs-new', [UserApprovalController::class, 'userApprovalAuditLogs'])->name('user-approval.audit-logs');
+    Route::get('/user-approval/audit-logs-export', [UserApprovalController::class, 'exportAuditLogs'])->name('user-approval.audit-logs.export');
     Route::get('/user-approval/pending', [UserApprovalController::class, 'pending'])->name('user-approval.pending');
     Route::get('/user-approval/users', [UserApprovalController::class, 'index'])->name('user-approval.index');
     Route::get('/user-approval/{user}', [UserApprovalController::class, 'show'])->name('user-approval.show');
