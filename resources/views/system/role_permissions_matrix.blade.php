@@ -178,6 +178,12 @@
                 </table>
             </div>
         </div>
+
+        <!-- Info Text -->
+        <div style="text-align: center; padding: 20px 0; color: #6b7280; font-size: 13px; font-weight: 500;">
+            <i class="fa-solid fa-shield-halved" style="color: #10b981; margin-right: 8px;"></i>
+            Managing <strong style="color: #374151;">{{ $permissions->count() }}</strong> permissions across <strong style="color: #374151;">{{ $roles->count() }}</strong> roles — Changes apply instantly to all users in the system
+        </div>
     </div>
 
     <!-- Loading Overlay -->
