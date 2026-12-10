@@ -87,6 +87,14 @@ class User extends Authenticatable
     }
 
     /**
+     * Get the permissions directly assigned to this user (not through roles).
+     */
+    public function permissions(): BelongsToMany
+    {
+        return $this->belongsToMany(Permission::class, 'user_permissions');
+    }
+
+    /**
      * Check if user has a specific role.
      */
     public function hasRole(string $role): bool
@@ -172,16 +180,30 @@ class User extends Authenticatable
     }
 
     /**
-     * Get all permissions for this user through their roles.
+     * Get all permissions for this user through their roles AND direct permissions.
      */
     public function getAllPermissions()
     {
-        return $this->roles()
+        // Get permissions from roles
+        $rolePermissions = $this->roles()
             ->with('permissions')
             ->get()
             ->pluck('permissions')
-            ->flatten()
-            ->unique('id');
+            ->flatten();
+        
+        // Get direct permissions
+        $directPermissions = $this->permissions;
+        
+        // Merge and return unique permissions
+        return $rolePermissions->merge($directPermissions)->unique('id');
+    }
+
+    /**
+     * Get only the direct permissions assigned to this user (not from roles).
+     */
+    public function getDirectPermissions()
+    {
+        return $this->permissions;
     }
 
     /**
@@ -210,6 +232,84 @@ class User extends Authenticatable
     {
         $userPermissions = $this->getAllPermissions()->pluck('slug')->toArray();
         return count($slugs) === count(array_intersect($slugs, $userPermissions));
+    }
+
+    /**
+     * Give a permission directly to this user (not through role).
+     */
+    public function givePermissionTo($permission): void
+    {
+        if (is_string($permission)) {
+            $permission = Permission::where('slug', $permission)->firstOrFail();
+        }
+        
+        if ($permission instanceof Permission) {
+            $this->permissions()->syncWithoutDetaching([$permission->id]);
+        }
+    }
+
+    /**
+     * Give multiple permissions directly to this user.
+     */
+    public function givePermissionsTo(array $permissions): void
+    {
+        $permissionIds = [];
+        
+        foreach ($permissions as $permission) {
+            if (is_string($permission)) {
+                $perm = Permission::where('slug', $permission)->first();
+                if ($perm) {
+                    $permissionIds[] = $perm->id;
+                }
+            } elseif ($permission instanceof Permission) {
+                $permissionIds[] = $permission->id;
+            }
+        }
+        
+        $this->permissions()->syncWithoutDetaching($permissionIds);
+    }
+
+    /**
+     * Remove a permission directly from this user.
+     */
+    public function revokePermissionTo($permission): void
+    {
+        if (is_string($permission)) {
+            $permission = Permission::where('slug', $permission)->first();
+        }
+        
+        if ($permission instanceof Permission) {
+            $this->permissions()->detach($permission->id);
+        }
+    }
+
+    /**
+     * Remove multiple permissions directly from this user.
+     */
+    public function revokePermissionsTo(array $permissions): void
+    {
+        $permissionIds = [];
+        
+        foreach ($permissions as $permission) {
+            if (is_string($permission)) {
+                $perm = Permission::where('slug', $permission)->first();
+                if ($perm) {
+                    $permissionIds[] = $perm->id;
+                }
+            } elseif ($permission instanceof Permission) {
+                $permissionIds[] = $permission->id;
+            }
+        }
+        
+        $this->permissions()->detach($permissionIds);
+    }
+
+    /**
+     * Check if user has a specific direct permission (not from role).
+     */
+    public function hasDirectPermission(string $slug): bool
+    {
+        return $this->permissions()->where('slug', $slug)->exists();
     }
 
     /**
