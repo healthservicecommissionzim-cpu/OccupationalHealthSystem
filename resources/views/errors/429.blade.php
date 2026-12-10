@@ -9,7 +9,7 @@
     {{-- Self-contained on purpose: an error page should still render when the CDN, build assets or a slow connection fail. --}}
     <style>
         :root {
-            --bg: #f5f7f6;
+            --bg: #ffffff;
             --surface: #ffffff;
             --ink: #14302b;
             --muted: #51655f;
@@ -23,15 +23,15 @@
         @media (prefers-color-scheme: dark) {
             :root {
                 --bg: #ffffff;
-                --surface: #14251f;
-                --ink: #e6f0ec;
-                --muted: #9bb2aa;
-                --line: #27413a;
-                --brand: #3fb894;
-                --brand-ink: #06231b;
-                --brand-hover: #5fcaa8;
-                --signal: #f0b429;
-                --focus: #5fcaa8;
+                --surface: #ffffff;
+                --ink: #14302b;
+                --muted: #51655f;
+                --line: #d5dfdb;
+                --brand: #10b981;
+                --brand-ink: #ffffff;
+                --brand-hover: #059669;
+                --signal: #c98a00;
+                --focus: #10b981;
             }
         }
         *, *::before, *::after { box-sizing: border-box; }
@@ -67,7 +67,7 @@
         /* The one memorable element: a flat line (asystole) sweeping left to right, like a monitor showing no heartbeat. */
         .trace { display: block; width: 100%; height: 90px; margin: 1.25rem auto 2rem; max-width: 600px; }
         h1.title { margin: 0 0 .75rem; font-size: clamp(1.6rem, 4.5vw, 2.25rem); line-height: 1.2; letter-spacing: -.01em; }
-        .lede { margin: 0 auto; max-width: 38rem; color: var(--ink); font-size: 1.0625rem; }
+        .lede { margin: 0 auto; max-width: 38rem; color: var(--muted); font-size: 1.0625rem; }
         .reason {
             display: inline-block;
             margin: 1.25rem auto 0;
