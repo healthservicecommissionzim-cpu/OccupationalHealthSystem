@@ -109,7 +109,7 @@
                     <span class="case">System Configuration</span>
                 </div>
             </div>
-            <a href="javascript:history.back()" class="back"><i class="fa-solid fa-arrow-left"></i> Back</a>
+            <a href="{{ route('dashboard') }}" class="back"><i class="fa-solid fa-home"></i> Dashboard</a>
         </div>
 
         <!-- Roles Table -->

@@ -15,6 +15,18 @@
         body { font-family: Inter, 'Segoe UI', Arial, sans-serif; background: #f5f7fa; padding: 35px 25px 70px; min-height: 100vh; }
         .container { max-width: 1400px; margin: 0 auto; }
         
+        /* Header */
+        .page-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 25px; }
+        .head { display: flex; gap: 14px; }
+        .icon { width: 46px; height: 46px; border-radius: 12px; background: #e9f8f3; color: #079b6d; display: grid; place-items: center; font-size: 22px; }
+        .title { margin: 0; color: #101a31; font-size: 24px; font-weight: 750; }
+        .sub { margin-top: 5px; color: #718096; font-size: 13px; }
+        .case { display: inline-block; margin-top: 9px; padding: 5px 10px; border-radius: 6px; background: #eef2f6; color: #5d687b; font-size: 11px; font-weight: 700; }
+        .back { padding: 10px 17px; border: 1px solid #ccd6df; border-radius: 8px; background: white; color: #101a31; font-weight: 650; font-size: 12px; text-decoration: none; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 6px; margin-left: 10px; }
+        .back:hover { background: #f8fafb; }
+        .back.primary { background: #079b6d; color: white; border-color: #079b6d; }
+        .back.primary:hover { background: #067c58; }
+        
         /* Search and Filter */
         .search-box { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: white; border: 1px solid #e4e9ee; border-radius: 8px; min-width: 250px; margin-bottom: 22px; }
         .search-box:focus-within { border-color: #079b6d; box-shadow: 0 0 0 3px rgba(7, 155, 109, 0.1); }
@@ -88,6 +100,26 @@
 </head>
 <body>
     <div class="container">
+        <!-- Header -->
+        <div class="page-header">
+            <div class="head">
+                <div class="icon"><i class="fa-solid fa-list-check"></i></div>
+                <div>
+                    <h1 class="title">Permissions</h1>
+                    <div class="sub">Manage system permissions</div>
+                    <span class="case">System Configuration</span>
+                </div>
+            </div>
+            <div>
+                <a href="{{ route('system.roles') }}" class="back primary">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Roles
+                </a>
+                <a href="{{ route('dashboard') }}" class="back">
+                    <i class="fa-solid fa-home"></i> Dashboard
+                </a>
+            </div>
+        </div>
+
         <!-- Add Permission Modal -->
         <div id="addModal" class="modal">
             <div class="modal-content">
