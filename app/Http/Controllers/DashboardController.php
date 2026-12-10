@@ -3225,7 +3225,7 @@ class DashboardController extends Controller
     public function manageUserPermissions()
     {
         $users = User::with(['role.permissions', 'permissions'])
-            ->where('is_approved', true)
+            ->where('status', 'approved')
             ->orderBy('name')
             ->get();
 
