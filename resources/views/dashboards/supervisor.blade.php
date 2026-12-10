@@ -23,6 +23,13 @@
 </a>
 @endcan
 
+@can('manage_witnesses')
+<a href="{{ route('supervisor.witnesses') }}" class="flex items-center gap-3 px-4 py-2.5 mx-2 rounded-lg text-ink-soft hover:bg-brand-soft border-l-[3px] border-transparent hover:border-brand transition-all font-medium text-[13px]">
+    <i class="fa-solid fa-users-viewfinder w-5 text-center text-ink text-sm"></i>
+    <span>Witness Management</span>
+</a>
+@endcan
+
 <a href="{{ route('supervisor.return_to_work_tracking') }}" class="flex items-center gap-3 px-4 py-2.5 mx-2 rounded-lg text-ink-soft hover:bg-brand-soft border-l-[3px] border-transparent hover:border-brand transition-all font-medium text-[13px]">
     <i class="fa-solid fa-person-hiking w-5 text-center text-ink text-sm"></i>
     <span>Return-to-Work Tracking</span>
