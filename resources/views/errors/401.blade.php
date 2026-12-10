@@ -67,7 +67,7 @@
         /* The one memorable element: a flat line (asystole) sweeping left to right, like a monitor showing no heartbeat. */
         .trace { display: block; width: 100%; height: 90px; margin: 1.25rem auto 2rem; max-width: 600px; }
         h1.title { margin: 0 0 .75rem; font-size: clamp(1.6rem, 4.5vw, 2.25rem); line-height: 1.2; letter-spacing: -.01em; }
-        .lede { margin: 0 auto; max-width: 38rem; color: var(--muted); font-size: 1.0625rem; }
+        .lede { margin: 0 auto; max-width: 38rem; color: var(--ink); font-size: 1.0625rem; }
         .reason {
             display: inline-block;
             margin: 1.25rem auto 0;

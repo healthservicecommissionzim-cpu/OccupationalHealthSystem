@@ -67,7 +67,7 @@
         /* The one memorable element: a heartbeat that weakens as the sweep moves right and fades to a flat line, like a session timing out. */
         .trace { display: block; width: 100%; height: 90px; margin: 1.25rem auto 2rem; max-width: 600px; }
         h1.title { margin: 0 0 .75rem; font-size: clamp(1.6rem, 4.5vw, 2.25rem); line-height: 1.2; letter-spacing: -.01em; }
-        .lede { margin: 0 auto; max-width: 38rem; color: var(--muted); font-size: 1.0625rem; }
+        .lede { margin: 0 auto; max-width: 38rem; color: var(--ink); font-size: 1.0625rem; }
         .actions {
             display: flex;
             flex-wrap: wrap;
