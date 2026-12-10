@@ -121,6 +121,9 @@
                         <i class="fa-solid fa-magnifying-glass"></i>
                         <input type="text" id="tableSearch" placeholder="Search by role name..." />
                     </div>
+                    <button class="btn-add" onclick="window.location.href='{{ route('system.role_permissions') }}'" style="background: #6366f1;">
+                        <i class="fa-solid fa-shield-halved"></i> Permission Matrix
+                    </button>
                     <button class="btn-add" onclick="openAddRoleModal()">
                         <i class="fa-solid fa-plus"></i> Add Role
                     </button>

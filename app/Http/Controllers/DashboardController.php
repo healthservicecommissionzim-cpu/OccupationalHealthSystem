@@ -3147,7 +3147,7 @@ class DashboardController extends Controller
             ])
             ->keyBy('role_id');
 
-        return view('system.role_permissions', [
+        return view('system.role_permissions_matrix', [
             'roles' => $roles,
             'permissions' => $permissions,
             'rolePermissions' => $rolePermissions,
