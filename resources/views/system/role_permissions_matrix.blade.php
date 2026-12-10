@@ -41,23 +41,23 @@
         .matrix-wrapper { overflow-x: auto; }
         .matrix-table { width: 100%; border-collapse: collapse; min-width: 800px; }
         .matrix-table thead { background: #f9fafb; position: sticky; top: 0; z-index: 10; }
-        .matrix-table th { padding: 14px 12px; font-size: 11px; font-weight: 700; color: #6b7280; text-transform: uppercase; border-bottom: 2px solid #e5e7eb; white-space: nowrap; letter-spacing: 0.03em; }
-        .matrix-table th:first-child { text-align: left; padding-left: 24px; min-width: 220px; }
-        .matrix-table th.role-col { text-align: center; background: white; border-left: 1px solid #e5e7eb; min-width: 100px; }
+        .matrix-table th { padding: 8px 10px; font-size: 10px; font-weight: 700; color: #6b7280; text-transform: uppercase; border-bottom: 2px solid #e5e7eb; white-space: nowrap; letter-spacing: 0.03em; }
+        .matrix-table th:first-child { text-align: left; padding-left: 20px; min-width: 200px; }
+        .matrix-table th.role-col { text-align: center; background: white; border-left: 1px solid #e5e7eb; min-width: 85px; padding: 8px 6px; }
         
         .matrix-table tbody tr { transition: background-color 0.15s ease; }
         .matrix-table tbody tr:hover { background: #f9fafb; }
         .matrix-table tbody tr:nth-child(even) { background: #fafbfc; }
         .matrix-table tbody tr:nth-child(even):hover { background: #f3f4f6; }
         
-        .matrix-table td { padding: 12px; border-bottom: 1px solid #f3f4f6; }
-        .matrix-table td:first-child { padding-left: 24px; font-size: 13px; color: #374151; font-weight: 500; }
-        .matrix-table td.checkbox-cell { text-align: center; border-left: 1px solid #f3f4f6; }
+        .matrix-table td { padding: 8px 10px; border-bottom: 1px solid #f3f4f6; }
+        .matrix-table td:first-child { padding-left: 20px; font-size: 12px; color: #374151; font-weight: 500; }
+        .matrix-table td.checkbox-cell { text-align: center; border-left: 1px solid #f3f4f6; padding: 8px 6px; }
         
-        .matrix-table td i.fa-check { color: #10b981; font-size: 12px; opacity: 0.5; }
+        .matrix-table td i.fa-check { color: #10b981; font-size: 11px; opacity: 0.5; }
         
         /* Checkbox Styling */
-        .perm-checkbox { width: 18px; height: 18px; cursor: pointer; accent-color: #10b981; border: 2px solid #d1d5db; border-radius: 4px; }
+        .perm-checkbox { width: 16px; height: 16px; cursor: pointer; accent-color: #10b981; border: 2px solid #d1d5db; border-radius: 4px; }
         .perm-checkbox:checked { background: #10b981; border-color: #10b981; }
         .perm-checkbox:hover { border-color: #10b981; }
         
