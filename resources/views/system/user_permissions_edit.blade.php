@@ -92,7 +92,10 @@
                 <div class="title-block">
                     <h1 class="title">{{ $user->name }}</h1>
                     <div class="sub">{{ $user->email }}</div>
-                    <span class="role-badge">{{ $user->role->display_name ?? $user->role->name ?? 'No Role' }}</span>
+                    @php
+                        $primaryRole = $user->getPrimaryRole();
+                    @endphp
+                    <span class="role-badge">{{ $primaryRole ? ($primaryRole->display_name ?? $primaryRole->name) : 'No Role' }}</span>
                 </div>
             </div>
             <a href="{{ route('system.user_permissions') }}" class="back">
@@ -101,11 +104,14 @@
         </div>
 
         <!-- Stats -->
+        @php
+            $rolePermissionsCount = $primaryRole ? $primaryRole->permissions->count() : 0;
+        @endphp
         <div class="stats-grid">
             <div class="stat-card">
                 <div class="stat-icon" style="background: #ede9fe; color: #6366f1;"><i class="fa-solid fa-shield"></i></div>
                 <div class="stat-label">Role Permissions</div>
-                <div class="stat-value" style="color: #6366f1;">{{ $user->role->permissions->count() ?? 0 }}</div>
+                <div class="stat-value" style="color: #6366f1;">{{ $rolePermissionsCount }}</div>
             </div>
             <div class="stat-card">
                 <div class="stat-icon" style="background: #d1fae5; color: #10b981;"><i class="fa-solid fa-user-check"></i></div>
@@ -120,6 +126,9 @@
         </div>
 
         <!-- Permissions Grid -->
+        @php
+            $rolePermissions = $primaryRole ? $primaryRole->permissions : collect();
+        @endphp
         <div class="permissions-container">
             <!-- Role Permissions (Read-Only) -->
             <div class="permission-section">
@@ -128,10 +137,10 @@
                         <i class="fa-solid fa-shield-halved" style="color: #6366f1;"></i>
                         From Role
                     </div>
-                    <span class="section-count">{{ $user->role->permissions->count() ?? 0 }}</span>
+                    <span class="section-count">{{ $rolePermissions->count() }}</span>
                 </div>
                 <div class="permission-list">
-                    @forelse($user->role->permissions ?? [] as $permission)
+                    @forelse($rolePermissions as $permission)
                         <div class="permission-item" style="opacity: 0.7;">
                             <i class="fa-solid fa-lock" style="color: #9ca3af; font-size: 12px;"></i>
                             <span class="permission-label">{{ $permission->name }}</span>
@@ -155,8 +164,8 @@
                 <div class="permission-list">
                     @foreach($allPermissions as $permission)
                         @php
-                            $hasFromRole = $user->role && $user->role->permissions->contains($permission->id);
-                            $hasDirect = $user->permissions->contains($permission->id);
+                            $hasFromRole = $rolePermissions->contains('id', $permission->id);
+                            $hasDirect = $user->permissions->contains('id', $permission->id);
                         @endphp
                         
                         @if(!$hasFromRole)

@@ -3224,7 +3224,7 @@ class DashboardController extends Controller
     // Individual User Permissions Management
     public function manageUserPermissions()
     {
-        $users = User::with(['role.permissions', 'permissions'])
+        $users = User::with(['roles.permissions', 'permissions'])
             ->where('status', 'approved')
             ->orderBy('name')
             ->get();
@@ -3236,7 +3236,7 @@ class DashboardController extends Controller
 
     public function editUserPermissions($userId)
     {
-        $user = User::with(['role.permissions', 'permissions'])->findOrFail($userId);
+        $user = User::with(['roles.permissions', 'permissions'])->findOrFail($userId);
         $allPermissions = Permission::orderBy('name')->get();
 
         return view('system.user_permissions_edit', [

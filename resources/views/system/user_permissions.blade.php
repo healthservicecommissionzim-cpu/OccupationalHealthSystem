@@ -125,6 +125,10 @@
         <!-- Users Grid -->
         <div class="users-grid" id="usersGrid">
             @forelse($users as $user)
+                @php
+                    $primaryRole = $user->getPrimaryRole();
+                    $rolePermissionsCount = $primaryRole ? $primaryRole->permissions->count() : 0;
+                @endphp
                 <div class="user-card" onclick="window.location.href='{{ route('system.user_permissions.edit', $user->id) }}'">
                     <div class="user-header">
                         <div class="user-avatar">{{ strtoupper(substr($user->name, 0, 1)) }}</div>
@@ -134,16 +138,16 @@
                         </div>
                     </div>
                     <div style="margin-bottom: 8px;">
-                        <span class="user-role">{{ $user->role->display_name ?? $user->role->name ?? 'No Role' }}</span>
+                        <span class="user-role">{{ $primaryRole ? ($primaryRole->display_name ?? $primaryRole->name) : 'No Role' }}</span>
                     </div>
                     <div class="user-stats">
                         <div class="user-stat">
                             <div class="user-stat-label">Role Perms</div>
-                            <div class="user-stat-value" style="color: #6366f1;">{{ $user->role->permissions->count() ?? 0 }}</div>
+                            <div class="user-stat-value" style="color: #6366f1;">{{ $rolePermissionsCount }}</div>
                         </div>
                         <div class="user-stat">
                             <div class="user-stat-label">Direct Perms</div>
-                            <div class="user-stat-value" style="color: #10b981;">{{ $user->permissions->count() ?? 0 }}</div>
+                            <div class="user-stat-value" style="color: #10b981;">{{ $user->permissions->count() }}</div>
                         </div>
                         <div class="user-stat">
                             <div class="user-stat-label">Total</div>
